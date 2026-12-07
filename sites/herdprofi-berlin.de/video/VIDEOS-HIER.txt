@@ -1,0 +1,5 @@
+Hier ablegen (MP4, ohne Ton), Links in ANLEITUNG-UPLOAD.md:
+herd.mp4 = beide Meister: Elektro schaltet Ceranfeld ein, SHK zündet Gaskochfeld (läuft einmal)
+ruhe.mp4 = danach Dauerschleife: beide stehen ruhig, atmen, blinzeln, Zonen glühen, Flammen brennen
+Fehlt ruhe.mp4, wiederholt die Seite automatisch das Ende von herd.mp4.
+Fehlt herd.mp4, zeigt die Seite das Standbild img/hero.webp.
