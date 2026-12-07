@@ -1,0 +1,333 @@
+#!/usr/bin/env python3
+"""Erzeugt alle HTML-Seiten. Aufruf: python3 _build/build.py  (aus dem Seitenordner)
+Texte hier ändern, dann neu bauen. Kopf, Menü, Fuß und Handy-Leiste sind überall gleich."""
+import os, html, json
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOMAIN = 'https://www.hauptstadt-thermendienst.de'
+TEL, TELH = 'tel:+493045977067', '030 4597 7067'
+WA, WAH = 'https://wa.me/4915754481414', '0157 5448 1414'
+MAIL = 'service@hauptstadt-thermendienst.de'
+FIRMA = 'Hauptstadt Haustechniker GmbH'
+ETA = '<p class="eta">ab 30 Min. vor Ort. Bei Verkehr, Baustellen oder gesperrten Straßen kann es länger dauern.</p>'
+LOGO = '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="url(#g)"/><path d="M17 6s6 5.5 6 11a6 6 0 0 1-12 0c0-2.4 1.2-4.2 2.4-5.4 0 2.4 1.2 3.6 2.4 3.6 0-3.6 1.2-6.6 1.2-9.2z" fill="#fff"/><defs><linearGradient id="g" x1="0" y1="0" x2="34" y2="34"><stop stop-color="#ff7a2f"/><stop offset="1" stop-color="#e83a10"/></linearGradient></defs></svg>'
+
+SVC = [  # slug, kurz, kicker, h1, lead, preise, foto, text1, text2, liste, faq, title
+ ('gastherme-berlin','Gastherme','Therme und Warmwasser','Gastherme Reparatur und Wartung in Berlin',
+  'Kein warmes Wasser, Fehlercode im Display oder der Druck fällt ab? Wir reparieren Ihre Gastherme schnell, in ganz Berlin.',
+  ['Thermen-Notdienst ab 149 €','Thermenwartung ab 129 €'],'therme',
+  'Unsere Installateur- und Heizungsbauermeister reparieren und warten Gasthermen und Kombithermen aller gängigen Hersteller. Sie sprechen direkt mit dem Betrieb, der auch zu Ihnen kommt, und erfahren den Preis vor Arbeitsbeginn.',
+  'Eine jährliche Thermenwartung spart Gas, verhindert Ausfälle im Winter und sichert die Herstellergarantie. Sie bekommen ein Wartungsprotokoll, das Sie auch für Vermieter, Hausverwaltung oder Versicherung nutzen können.',
+  ['Thermen-Notdienst rund um die Uhr','Fehlercodes und Störungen beheben','Thermenwartung mit Abgasmessung','Wasserdruck einstellen und nachfüllen','Zündung, Brenner und Pumpe reparieren','Ausdehnungsgefäß prüfen und tauschen','Thermentausch mit Angebot','Protokoll für Vermieter und Hausverwaltung'],
+  [('Was kostet eine Thermenwartung in Berlin?','Die Thermenwartung gibt es ab 129 € inklusive Protokoll. Den Gesamtpreis nennen wir vor Arbeitsbeginn.'),
+   ('Was kostet der Thermen-Notdienst?','Ab 149 €. Im Notdienst berechnen wir An- und Abfahrt als Fahrzeit, abends, nachts und an Feiertagen kommen Zuschläge dazu.'),
+   ('Wer zahlt die Thermenwartung in der Mietwohnung?','Das regelt der Mietvertrag. Ist sie vereinbart, kann der Vermieter die Wartung als Betriebskosten umlegen. Den Auftrag erteilt in der Regel der Vermieter oder die Hausverwaltung.')],
+  'Gastherme Berlin: Notdienst, Reparatur, Wartung','ab 129 €'),
+ ('boiler-berlin','Boiler','Boiler und Speicher','Boiler und Warmwasserspeicher in Berlin',
+  'Boiler heizt nicht mehr, tropft oder macht Geräusche? Wir reparieren, entkalken oder tauschen Ihren Warmwasserspeicher.',
+  ['Boiler entkalken ab 149 €','Boiler tauschen ab 299 €'],'sanitaer',
+  'Ob kleiner Untertischspeicher in der Küche oder großer Wandspeicher im Bad: Wir prüfen Heizstab, Thermostat, Sicherheitsventil und Anode und sagen Ihnen ehrlich, ob sich die Reparatur noch lohnt.',
+  'Lohnt sie sich nicht, bekommen Sie ein Angebot für ein neues Gerät mit Montage. Den alten Boiler nehmen wir mit.',
+  ['Boiler reparieren','Entkalken und Anode tauschen','Heizstab und Thermostat tauschen','Sicherheitsventil erneuern','Neuen Boiler montieren','Untertischspeicher in Küche und Bad','Altgerät entsorgen','Prüfprotokoll'],
+  [('Was kostet ein neuer Boiler mit Montage?','Die Montage beginnt ab 299 €. Das Gerät richtet sich nach Größe und Leistung, Sie bekommen vorher ein Angebot.'),
+   ('Lohnt sich Entkalken?','Ja, wenn der Boiler noch intakt ist. Kalk kostet Strom und verkürzt die Lebensdauer. Entkalken gibt es ab 149 €.')],
+  'Boiler Berlin: Reparatur, Entkalken, Austausch','ab 149 €'),
+ ('durchlauferhitzer-berlin','Durchlauferhitzer','Durchlauferhitzer','Durchlauferhitzer tauschen in Berlin',
+  'Wasser bleibt kalt, Sicherung fliegt oder der Durchlauferhitzer tropft? Unsere Elektromeister tauschen ihn zum Festpreis.',
+  ['Durchlauferhitzer tauschen 199 € Festpreis','0 € Anfahrt'],'durchlauferhitzer',
+  'Ein Durchlauferhitzer hängt am Starkstrom. Den Anschluss darf nur ein eingetragener Elektrofachbetrieb machen. Wir sind Elektro-Meisterbetrieb und prüfen Leitung, Absicherung und Anschluss, bevor das neue Gerät läuft.',
+  'Der Austausch kostet 199 € als Festpreis für Montage und Prüfung an einem vorhandenen Anschluss, ohne Anfahrtskosten in Berlin. Das Gerät besorgen wir auf Wunsch gleich mit oder montieren Ihres.',
+  ['Durchlauferhitzer austauschen','Fehlersuche und Reparatur','Elektronischen Durchlauferhitzer nachrüsten','Gas-Durchlauferhitzer (Gastherme) reparieren','Starkstromanschluss prüfen','Absicherung und Leitung prüfen','Altgerät entsorgen','Prüfprotokoll für Vermieter'],
+  [('Was kostet der Austausch eines Durchlauferhitzers?','199 € Festpreis für Montage und Prüfung an einem vorhandenen, intakten Anschluss mit bis zu 60 Minuten Arbeitszeit. 0 € Anfahrt in Berlin. Das Gerät kommt dazu.'),
+   ('Darf ich den Durchlauferhitzer selbst anschließen?','Nein. Der Anschluss an Starkstrom ist Sache eines eingetragenen Elektrofachbetriebs. Sonst riskieren Sie Brand und Versicherungsschutz.'),
+   ('Bringen Sie das Gerät mit?','Auf Wunsch ja. Wir empfehlen ein elektronisch geregeltes Gerät, das spart Strom.')],
+  'Durchlauferhitzer Berlin: Austausch 199 € Festpreis','199 € fest'),
+ ('heizung-berlin','Heizung','Heizung','Heizung reparieren in Berlin',
+  'Heizung kalt, Heizkörper gluckern oder Druck weg? Wir bringen Ihre Heizung schnell wieder zum Laufen.',
+  ['Heizungsnotdienst ab 149 €','Wartung ab 129 €'],'heizung',
+  'Wir reparieren Gas-, Öl- und Brennwertheizungen aller gängigen Hersteller sowie Heizkörper, Thermostate und Pumpen. Im Notdienst kommen wir sofort, sonst am selben oder nächsten Tag.',
+  'Jeder Einsatz wird mit Fotos und Bericht dokumentiert. Das hilft Ihnen gegenüber Vermieter, Hausverwaltung und Versicherung.',
+  ['Heizungsnotdienst rund um die Uhr','Störungen und Fehlercodes beheben','Heizungswartung mit Protokoll','Heizkörper entlüften und Druck einstellen','Thermostate, Ventile und Pumpen tauschen','Hydraulischer Abgleich','Heizkörper versetzen oder tauschen','Gutachten bei Heizungsschäden'],
+  [('Was kostet der Heizungsnotdienst?','Ab 149 €. An- und Abfahrt berechnen wir als Fahrzeit, abends, nachts und an Feiertagen kommen Zuschläge dazu. Den Gesamtpreis erfahren Sie vor Arbeitsbeginn.'),
+   ('Welche Heizungen reparieren Sie?','Gas-, Öl- und Brennwertheizungen, Gasthermen, Heizkörper und Warmwasserbereiter.')],
+  'Heizung reparieren Berlin, Notdienst ab 149 €','ab 149 €'),
+ ('ofen-berlin','Öfen','Öfen und Elektroheizung','Nachtspeicher und Öfen in Berlin',
+  'Der Nachtspeicher wird nicht warm oder der Gasofen geht aus? Wir reparieren, prüfen und tauschen Ihre Öfen.',
+  ['Nachtspeicher und Öfen ab 149 €'],'ofen',
+  'In vielen Berliner Altbauwohnungen heizen noch Nachtspeicheröfen oder Gas-Außenwandheizer. Wir reparieren Laderegler, Heizelemente und Thermostate und prüfen die Sicherheit.',
+  'Wenn sich die Reparatur nicht mehr lohnt, beraten wir Sie zu sparsamen Alternativen wie modernen Elektro-Speicherheizungen oder Infrarotheizungen und bauen sie ein.',
+  ['Nachtspeicherofen reparieren','Laderegler und Heizelemente tauschen','Gasofen und Außenwandheizer reparieren','Sicherheitsprüfung mit Protokoll','Austausch gegen moderne Elektroheizung','Infrarotheizung montieren','Altgeräte fachgerecht entsorgen','Beratung für Vermieter'],
+  [('Was kostet die Reparatur eines Nachtspeicherofens?','Ab 149 €. Den Gesamtpreis nennen wir vor Arbeitsbeginn.'),
+   ('Enthalten alte Nachtspeicheröfen Asbest?','Geräte bis etwa 1984 können Asbest enthalten. Dann öffnen wir sie nicht und beraten Sie zum fachgerechten Ausbau durch eine zugelassene Fachfirma.')],
+  'Nachtspeicherofen und Gasofen Berlin: Reparatur','ab 149 €'),
+]
+ETA_FAQ = ('Wie schnell sind Sie da?','Im Notfall sind wir ab 30 Minuten vor Ort. Bei Verkehr, Baustellen oder gesperrten Straßen kann es länger dauern.')
+THEMEN = ['Gastherme','Boiler','Durchlauferhitzer','Heizung','Öfen','Notdienst oder Schaden','Anfrage als Hausverwaltung','Gewerbe oder Bauprojekt']
+
+def ph(img, alt=''):
+    return f'<div class="ph"><img src="/img/{img}.webp" alt="{html.escape(alt)}" loading="lazy" onerror="this.remove()"></div>'
+
+def page(path, title, desc, body, active='', noindex=False, schema=None):
+    nav = [('/#leistungen','Leistungen'),('/#preise','Preise'),('/fehlercode','Fehlercode'),('/termin','Termin'),('/wartungsabo','Wartungs-Abo'),('/status','Status')]
+    navh = ''.join(f'<a href="{h}"{" aria-current=page" if h==active else ""}>{t}</a>' for h,t in nav)
+    canon = DOMAIN + ('/' if path=='index' else '/'+path)
+    sch = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ''
+    svc_links = ''.join(f'<a href="/{s[0]}">{s[1]}</a>' for s in SVC)
+    return f'''<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{html.escape(title)} | Hauptstadt Thermendienst</title><meta name="description" content="{html.escape(desc)}">
+{'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">'}
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="{DOMAIN}/img/og.jpg"><meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#121418"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css">{sch}
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">{LOGO}<span>Hauptstadt Thermendienst<small>Meisterbetrieb · Berlin</small></span></a>
+<nav class="nav">{navh}</nav><a class="hcall" href="{TEL}">{TELH}</a><button class="menu" aria-label="Menü" aria-expanded="false">☰</button></div></header>
+<main>{body}</main>
+<footer><div class="wrap">
+<div><a class="logo" href="/" style="color:#fff">{LOGO}<span>Hauptstadt Thermendienst</span></a><p style="margin-top:12px">Ein Service der {FIRMA}. Meisterbetrieb für Heizung, Sanitär und Elektro. Berlin, alle 12 Bezirke.</p></div>
+<div><h3>Leistungen</h3>{svc_links}<a href="/wartung">Wartung</a><a href="/hausverwaltungen">Hausverwaltungen</a></div>
+<div><h3>Service</h3><a href="/fehlercode">Fehlercode-Finder</a><a href="/termin">Termin buchen</a><a href="/status">Auftrag verfolgen</a><a href="/wartungsabo">Wartungs-Abo</a></div>
+<div><h3>Kontakt</h3><a href="{TEL}">{TELH}</a><a href="{WA}">WhatsApp {WAH}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="/kontakt">Anfrage senden</a></div>
+<div class="legal"><span>© {FIRMA}</span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/agb">AGB</a><a href="/widerruf">Widerruf</a><a href="/kuendigen">Verträge hier kündigen</a></div>
+</div></footer>
+<nav class="bar" aria-label="Schnellkontakt"><a class="c" href="{TEL}">Anrufen<small>24/7 Sofortdienst</small></a><a class="w" href="{WA}">WhatsApp<small>Foto senden</small></a><a href="/termin">Termin<small>online buchen</small></a></nav>
+<script src="/js/site.js" defer></script>
+</body></html>
+'''
+
+def form(title='Jetzt Anfrage senden', thema='', intro=''):
+    opts = ''.join(f'<option{" selected" if t==thema else ""}>{t}</option>' for t in THEMEN)
+    return f'''<section class="band" id="anfrage"><div class="wrap split">
+<div><p class="kick">Anfrage</p><h2>{title}</h2><p class="lead" style="margin-top:14px">{intro or 'Wir melden uns schnellstmöglich. Sie bekommen sofort einen Auftragscode, mit dem Sie den Status live verfolgen.'}</p>
+<p>Im Notfall bitte direkt anrufen: <a href="{TEL}"><b>{TELH}</b></a><br>Fotos vom Schaden? Am schnellsten per <a href="{WA}">WhatsApp an {WAH}</a>.</p></div>
+<form class="f" data-send action="/api/anfrage.php" method="post">
+<label>Name<input name="name" autocomplete="name" required></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+<label>E-Mail (optional)<input name="email" type="email" autocomplete="email"></label><label>PLZ<input name="plz" inputmode="numeric" autocomplete="postal-code" maxlength="5"></label>
+<label class="full">Worum geht es?<select name="thema">{'' if thema else '<option value="">Bitte wählen</option>'}{opts}</select></label>
+<label class="full">Ihre Nachricht<textarea name="nachricht" rows="4" placeholder="Gerät, Marke, Fehlercode, was ist passiert?"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk full"><input type="checkbox" name="datenschutz" value="1" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</span></label>
+<button class="btn btn-fire full" type="submit">Anfrage senden</button><div class="msg" hidden></div>
+</form></div></section>'''
+
+CTA = f'''<section class="band" style="padding-top:0"><div class="wrap"><div class="cta"><div><h2>Problem jetzt lösen lassen</h2><p>Rund um die Uhr erreichbar, ab 30 Min. vor Ort.</p></div>
+<div class="btns"><a class="btn btn-white" href="{TEL}">Anrufen {TELH}</a><a class="btn btn-line" href="/termin">Termin buchen</a></div></div></div></section>'''
+
+def faq(items):
+    return ''.join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(items))
+
+def faq_schema(items):
+    return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in items]}
+
+BUSINESS = {"@context":"https://schema.org","@type":"HVACBusiness","name":"Hauptstadt Thermendienst","url":DOMAIN,"telephone":"+49 30 45977067","priceRange":"€€","areaServed":"Berlin","openingHours":"Mo-Su 00:00-23:59","parentOrganization":{"@type":"Organization","name":FIRMA}}
+
+TRUST = '''<section class="band dark"><div class="wrap">
+<div class="head"><div><p class="kick">Warum wir</p><h2 style="color:#fff">Prüfen Sie uns, bevor Sie uns reinlassen</h2></div><p style="color:#b9b5ae">Ein echter Meisterbetrieb mit Eintrag bei der Handwerkskammer, festen Preisen und Nachweisen zu jedem Einsatz. Keine Vermittlung, kein Callcenter.</p></div>
+<div class="facts"><div><b>Meister</b><span>Elektro, Heizung, Sanitär im eigenen Betrieb</span></div><div><b>Preis vorab</b><span>Gesamtpreis vor Arbeitsbeginn, schriftlich</span></div><div><b>24/7</b><span>Notdienst, ab 30 Min. vor Ort</span></div><div><b>12</b><span>Berliner Bezirke, ohne Ausnahme</span></div></div>
+<div class="proof">
+<div><h3>Eingetragen bei der HWK Berlin</h3><p>Elektrotechnikermeister sowie Installateur- und Heizungsbauermeister. Den Meisterbrief zeigen wir Ihnen vor Ort.</p></div>
+<div><h3>Bericht und Fotos zu jedem Einsatz</h3><p>Sie bekommen Rechnung, Fotos und Protokoll digital. Das hilft bei Vermieter, Hausverwaltung und Versicherung.</p></div>
+<div><h3>Code statt Warteschleife</h3><p>Jede Anfrage bekommt einen Auftragscode. Damit sehen Sie live, wann der Monteur losfährt.</p></div>
+</div>
+<div class="reviews"><span class="stars">★★★★★</span><div><b data-g="rating"></b> von 5 bei Google · <span data-g="count"></span> Bewertungen</div><a class="btn btn-line" style="margin-left:auto;color:#fff" href="#">Bewertungen lesen</a></div>
+</div></section>'''
+
+PRICE_BLOCK = '''<section class="band mist" id="preise"><div class="wrap split">
+<div><p class="kick">Preisgarantie</p><h2>Sie kennen den Preis, bevor wir anfangen</h2>
+<p class="lead" style="margin-top:14px">Festpreise gelten wie angegeben. Alles andere rechnen wir nach tatsächlicher Arbeitszeit ab und nennen Ihnen den Gesamtpreis vor Arbeitsbeginn. Wird es teurer, fragen wir vorher.</p>
+<ul class="ticks"><li>Thermen- und Heizungsnotdienst ab 149 €</li><li>Thermenwartung ab 129 €</li><li>Durchlauferhitzer tauschen 199 € Festpreis, 0 € Anfahrt</li><li>Boiler entkalken ab 149 €, tauschen ab 299 €</li><li>Öfen und Nachtspeicher ab 149 €</li></ul>
+<p style="font-size:15px;color:var(--mut);margin-top:16px">Alle Preise inkl. 19 % MwSt. Im Notdienst zählen An- und Abfahrt als Fahrzeit. Abends, nachts, am Wochenende und an Feiertagen kommen Zuschläge dazu. Geräte und Material extra.</p></div>
+<div class="bill desk"><span class="stamp">Musterrechnung</span><h3 style="margin-bottom:10px">Durchlauferhitzer tauschen</h3><table>
+<tr><td>Montage und Prüfung am vorhandenen Anschluss (bis 60 Min.)</td><td>167,23 €</td></tr><tr><td>Anfahrt Berlin</td><td>0,00 €</td></tr><tr><td>Netto</td><td>167,23 €</td></tr><tr><td>19 % MwSt.</td><td>31,77 €</td></tr><tr class="sum"><td>Gesamt</td><td>199,00 €</td></tr></table>
+<p style="font-size:14px;color:var(--mut);margin:12px 0 0">Gerät nach Wahl zusätzlich. Keine versteckten Posten.</p></div>
+</div></section>'''
+
+def build():
+    out = {}
+    # Startseite
+    cards = ''.join(f'<a class="card" href="/{s[0]}">{ph(s[6], s[1])}<div class="in"><h3>{s[1]}</h3><p>{s[2]}</p><span class="pr">{s[12]}</span></div></a>' for s in SVC)
+    home_faq = [('Was kostet eine Thermenwartung?','Ab 129 € inklusive Protokoll.'),
+        ('Meine Therme zeigt einen Fehlercode. Was tun?','Code im <a href="/fehlercode">Fehlercode-Finder</a> eingeben oder ein Foto per WhatsApp schicken. Wir sagen Ihnen kostenlos, was los ist.'),
+        ('Dürfen Sie Durchlauferhitzer anschließen?','Ja. Als eingetragener Elektro-Meisterbetrieb schließen wir Starkstromgeräte an und prüfen Leitung und Absicherung.'),
+        ETA_FAQ]
+    body = f'''<section class="hero"><div class="wrap">
+<div><p class="kick">Meisterbetrieb · Berlin · 24/7</p><h1>Therme kaputt?<br><em>Preis in 10 Sekunden.</em></h1>
+<p class="lead">Gasthermen, Boiler, Durchlauferhitzer, Heizungen und Öfen. Reparatur, Wartung und Austausch vom Meisterbetrieb, in allen Berliner Bezirken.</p>
+<div class="btns desk"><a class="btn btn-fire" href="{TEL}">Jetzt anrufen</a><a class="btn btn-line" href="{WA}">Foto per WhatsApp</a></div>
+<ul class="chips"><li>Preis vor Arbeitsbeginn</li><li>Ab 30 Min. vor Ort</li><li>Kein Callcenter</li></ul></div>
+<div class="calc" id="calc"><h2>Was kostet meine Reparatur?</h2><p class="sub">Drei Klicks, ehrlicher Richtpreis inkl. MwSt.</p>
+<div class="step"><b>1. Gerät</b><div class="opts" id="c-dev"></div></div>
+<div class="step" id="s-iss"><b>2. Problem</b><div class="opts" id="c-iss"></div></div>
+<div class="step"><b>3. Wann?</b><div class="opts" id="c-when"></div></div>
+<div class="result" hidden><div class="price"></div><p></p><div class="btns"><a class="btn btn-fire go-call" href="{TEL}">Jetzt anrufen</a><a class="btn btn-fire go-termin" href="/termin">Termin buchen</a><a class="btn btn-wa" href="{WA}">WhatsApp</a></div></div>
+</div></div></section>
+<div class="brands desk"><div class="wrap"><span>Wir reparieren alle gängigen Marken</span>Vaillant Junkers&nbsp;Bosch Viessmann Buderus Wolf Brötje Stiebel&nbsp;Eltron AEG Clage</div></div>
+<section class="band" id="leistungen"><div class="wrap"><div class="head"><div><p class="kick">Leistungen</p><h2>Gas und Strom aus einer Hand</h2></div><p>Heizungsbauer und Elektromeister arbeiten im selben Betrieb. Sie brauchen nur eine Nummer.</p></div>
+<div class="svc">{cards}</div></div></section>
+{TRUST}
+<section class="band"><div class="wrap split">
+<div><p class="kick">Foto-Diagnose</p><h2>Foto schicken, Antwort bekommen</h2><p class="lead" style="margin-top:14px">Sie wissen nicht, was kaputt ist? Schicken Sie uns per WhatsApp ein Foto. Ein Meister schaut drauf und sagt Ihnen kostenlos, was es ist und was es kostet.</p>
+<a class="btn btn-wa" href="{WA}?text=Hallo%2C%20hier%20ein%20Foto%20von%20meinem%20Ger%C3%A4t%3A">Foto per WhatsApp senden</a></div>
+<div class="steps"><div><h3>Display oder Gerät fotografieren</h3><p>Fehlercode, tropfende Stelle oder das ganze Gerät.</p></div><div><h3>Typenschild fotografieren</h3><p>Damit wissen wir Marke, Modell und Baujahr.</p></div><div><h3>Antwort mit Preis</h3><p>Meist in wenigen Minuten, im Notfall rufen wir zurück.</p></div></div>
+</div></section>
+{PRICE_BLOCK}
+<section class="band desk"><div class="wrap"><div class="head"><div><p class="kick">Selbst erledigen</p><h2>Online, ohne Warteschleife</h2></div><p>Alles, was Sie sonst am Telefon klären, geht auch hier.</p></div>
+<div class="tools"><a class="tool" href="/fehlercode"><i>⚠️</i><h3>Fehlercode-Finder</h3><p>Vaillant, Junkers, Viessmann, Buderus, Wolf: Was der Code bedeutet.</p><b>Code prüfen →</b></a>
+<a class="tool" href="/termin"><i>📅</i><h3>Termin buchen</h3><p>Tag und Zeitfenster wählen, wir bestätigen telefonisch.</p><b>Termin wählen →</b></a>
+<a class="tool" href="/status"><i>📍</i><h3>Auftrag verfolgen</h3><p>Mit Ihrem Code sehen Sie live, wann der Monteur kommt.</p><b>Status ansehen →</b></a>
+<a class="tool" href="/wartungsabo"><i>🛡️</i><h3>Wartungs-Abo</h3><p>Jährliche Wartung automatisch, Vorrang im Notdienst.</p><b>ab 12,90 € mtl. →</b></a></div></div></section>
+<section class="band mist"><div class="wrap split"><div><p class="kick">Fragen</p><h2>Kurz beantwortet</h2><p class="lead" style="margin-top:14px">Für Hausverwaltungen gibt es <a href="/hausverwaltungen">Rahmenverträge mit festen Preisen</a>.</p></div><div>{faq(home_faq)}</div></div></section>
+{form()}{CTA}'''
+    out['index'] = page('index','Thermen-Notdienst Berlin: Preis in 10 Sekunden','Gastherme, Boiler, Durchlauferhitzer, Heizung und Öfen in Berlin. Meisterbetrieb, Preis vor Arbeitsbeginn, 24/7 Notdienst ab 30 Min. vor Ort. Durchlauferhitzer-Tausch 199 € Festpreis.', body, schema=[BUSINESS, faq_schema([(q, a.split('<')[0]) for q,a in home_faq])])
+
+    # Leistungsseiten
+    for s in SVC:
+        slug,kurz,kick,h1,lead,prices,img,t1,t2,liste,fq,title,_ = s
+        fq = fq + [ETA_FAQ]
+        others = ''.join(f'<a class="card" href="/{o[0]}">{ph(o[6], o[1])}<div class="in"><h3>{o[1]}</h3><span class="pr">{o[12]}</span></div></a>' for o in SVC if o[0]!=slug)
+        body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">{kick}</p><h1>{h1}</h1><p class="lead">{lead}</p>
+<div class="btns"><a class="btn btn-fire" href="{TEL}">Sofort anrufen {TELH}</a><a class="btn btn-line" href="/termin?thema={kurz}">Termin buchen</a></div>
+<ul class="pills">{''.join(f'<li>{p}</li>' for p in prices)}</ul>{ETA}</div>{ph(img, h1)}</div></section>
+<section class="band"><div class="wrap split"><div><p class="kick">Meisterbetrieb</p><h2>{kurz} vom Meisterbetrieb</h2><p class="lead" style="margin-top:14px">{t1}</p><p>{t2}</p>
+<ul class="ticks"><li>Geprüfte Monteure, ein Meister verantwortet jeden Einsatz</li><li>Preis vor Arbeitsbeginn</li><li>Bericht, Fotos und Rechnung digital</li></ul></div>
+<div><h3 style="font-size:22px;margin-bottom:16px">Das erledigen wir</h3><ul class="ticks two">{''.join(f'<li>{x}</li>' for x in liste)}</ul></div></div></section>
+<section class="band mist"><div class="wrap split"><div><p class="kick">Fragen</p><h2>Häufige Fragen zum Thema {kurz}</h2></div><div>{faq(fq)}</div></div></section>
+{form(f'{kurz}: jetzt Anfrage senden', 'Öfen' if kurz=='Öfen' else kurz)}
+<section class="band desk" style="padding-top:0"><div class="wrap"><h2 style="font-size:24px;margin-bottom:16px">Weitere Leistungen</h2><div class="svc" style="grid-template-columns:repeat(4,minmax(0,1fr))">{others}</div></div></section>{CTA}'''
+        out[slug] = page(slug, title, lead, body, schema=[BUSINESS, faq_schema(fq)])
+
+    # Wartung
+    wfaq = [('Was kostet eine Thermenwartung?','Die Thermenwartung gibt es ab 129 € inklusive Protokoll.'),('Wie oft sollte gewartet werden?','Thermen und Heizungen einmal im Jahr, Boiler je nach Wasserhärte alle ein bis zwei Jahre.'),('Erinnern Sie mich an den nächsten Termin?','Ja. Mit dem <a href="/wartungsabo">Wartungs-Abo</a> melden wir uns rechtzeitig und schlagen einen Termin vor.'),('Bieten Sie Wartungsverträge für Hausverwaltungen an?','Ja. Für alle Objekte zu festen Preisen, mit Protokollen pro Objekt und Wohnung.')]
+    body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Wartung und Prüfung</p><h1>Thermenwartung in Berlin</h1><p class="lead">Regelmäßig gewartet heißt: weniger Ausfälle, sichere Anlagen und alle Nachweise griffbereit. Für Privatkunden, Hausverwaltungen und Gewerbe.</p>
+<div class="btns"><a class="btn btn-fire" href="/termin?thema=Wartung">Wartung buchen</a><a class="btn btn-line" href="/wartungsabo">Wartungs-Abo</a></div><ul class="pills"><li>Thermenwartung ab 129 €</li><li>Boiler entkalken ab 149 €</li></ul></div>{ph('technikraum','Wartung')}</div></section>
+<section class="band"><div class="wrap"><div class="head"><div><p class="kick">Leistungen</p><h2>Was wir regelmäßig für Sie prüfen</h2></div><p>Alle Preise inkl. 19 % MwSt.</p></div>
+<div class="tools"><div class="tool"><h3>Thermenwartung</h3><p>Gastherme reinigen, Brenner und Zündung einstellen, Abgas und Dichtheit prüfen, Wartungsprotokoll. Einmal im Jahr, am besten vor dem Winter.</p></div>
+<div class="tool"><h3>Heizungswartung</h3><p>Gas-, Öl- und Brennwertheizungen: Reinigung, Einstellung, Sicherheitsprüfung und Protokoll.</p></div>
+<div class="tool"><h3>Boiler und Speicher</h3><p>Entkalken, Anode und Sicherheitsventil prüfen, damit der Speicher lange hält und weniger Strom braucht.</p></div>
+<div class="tool"><h3>Durchlauferhitzer und Öfen</h3><p>Anschluss, Absicherung und Funktion prüfen, mit Prüfprotokoll als Nachweis für Vermieter und Versicherung.</p></div></div></div></section>
+<section class="band mist"><div class="wrap split"><div><p class="kick">Warum Wartung?</p><h2>Fünf Gründe, warum sich Wartung lohnt</h2></div>
+<ul class="ticks"><li><b>Weniger Ausfälle:</b> Die Heizung fällt nicht im Januar aus, sondern wird im Herbst geprüft.</li><li><b>Nachweise:</b> Protokolle für Vermieter, Hausverwaltung, Versicherung und Hersteller-Garantie.</li><li><b>Sicherheit:</b> Gas, Strom und Abgase werden fachgerecht geprüft.</li><li><b>Planbare Kosten:</b> fester Preis je Wartung, Termin kommt automatisch.</li><li><b>Für Vermieter:</b> Die Thermenwartung ist umlagefähig, wenn der Mietvertrag es vorsieht.</li></ul></div></section>
+<section class="band"><div class="wrap split"><div><p class="kick">Fragen</p><h2>Häufige Fragen zur Wartung</h2></div><div>{faq(wfaq)}</div></div></section>{form('Wartung anfragen','Gastherme')}{CTA}'''
+    out['wartung'] = page('wartung','Thermenwartung Berlin ab 129 €','Thermenwartung, Heizungswartung, Boiler entkalken in Berlin. Mit Protokoll für Vermieter und Versicherung. Ab 129 €.', body, schema=[BUSINESS, faq_schema([(q,a.split('<')[0]) for q,a in wfaq])])
+
+    # Hausverwaltungen
+    hfaq = [('Bieten Sie Rahmenverträge an?','Ja. Sie bekommen feste Preise pro Leistung, feste Reaktionszeiten und einen festen Ansprechpartner für alle Objekte.'),('Wie bekommen wir die Dokumente?','Digital pro Objekt und Wohnung: Einsatzbericht, Fotos, Prüfprotokolle und Rechnung.'),('Stimmen Sie Termine mit den Mietern ab?','Ja. Wir rufen die Mieter direkt an und melden Ihnen nur das Ergebnis.'),('Welche Kosten sind auf Mieter umlagefähig?','Zum Beispiel die Thermen- und Heizungswartung, wenn der Mietvertrag es vorsieht. Wir weisen umlagefähige Positionen auf der Rechnung getrennt aus.')]
+    body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Für Hausverwaltungen</p><h1>Warmwasser und Heizung für alle Objekte</h1><p class="lead">Wir erledigen die Technik in Ihren Objekten und liefern die Dokumente gleich mit. Ein Partner statt fünf Handwerksfirmen.</p>
+<div class="btns"><a class="btn btn-fire" href="#anfrage">Rahmenvertrag anfragen</a><a class="btn btn-line" href="{TEL}">{TELH}</a></div>{ETA}</div>{ph('verwaltung','Hausverwaltung')}</div></section>
+<section class="band"><div class="wrap split"><div><p class="kick">Ihr Vorteil</p><h2>Weniger Telefonate, mehr Nachweise</h2><p class="lead" style="margin-top:14px">Jeder Auftrag bekommt einen Code. Ihre Mieter und Sie sehen den Status live, ohne nachzufragen.</p></div>
+<ul class="ticks"><li>Ein Ansprechpartner für Thermen, Boiler, Durchlauferhitzer, Heizung und Öfen</li><li>Rahmenvertrag mit festen Preisen pro Leistung</li><li>Notdienst rund um die Uhr für Ihre Mieter</li><li>Terminabsprache direkt mit den Mietern</li><li>Einsatzbericht, Fotos und Rechnung pro Objekt und Wohnung</li><li>Prüfprotokolle und Wartungspläne für Ihre Nachweise</li><li>Gutachten und Unterlagen für die Gebäudeversicherung</li><li>Umlagefähige Leistungen getrennt ausgewiesen</li></ul></div></section>
+<section class="band mist"><div class="wrap split"><div><p class="kick">Fragen</p><h2>Häufige Fragen von Hausverwaltungen</h2></div><div>{faq(hfaq)}</div></div></section>
+{form('Gespräch vereinbaren','Anfrage als Hausverwaltung','Nennen Sie uns kurz Ihre Objekte. Wir melden uns mit einem Vorschlag für Ihren Rahmenvertrag.')}'''
+    out['hausverwaltungen'] = page('hausverwaltungen','Hausverwaltungen: Thermen und Heizung mit Rahmenvertrag','Rahmenvertrag für Hausverwaltungen in Berlin: Thermen, Boiler, Durchlauferhitzer, Heizung. Feste Preise, Notdienst 24/7, Dokumente pro Wohnung.', body, schema=[BUSINESS, faq_schema(hfaq)])
+
+    # Fehlercode
+    body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Fehlercode-Finder</p><h1>Was bedeutet der Code an meiner Therme?</h1><p class="lead">Marke wählen, Code eingeben. Sie sehen sofort, was er bedeutet, was Sie selbst prüfen können und wann ein Fachbetrieb ran muss.</p></div></div></section>
+<section class="band"><div class="wrap" style="max-width:820px"><form class="fc f" id="fc"><label>Marke<select id="fc-brand"></select></label><label>Code im Display<input id="fc-code" placeholder="z. B. F.28" autocomplete="off"></label><button class="btn btn-fire full" type="submit">Code prüfen</button><div class="fc-res full" hidden></div></form>
+<p class="gas"><b>Gasgeruch?</b> Keine Schalter, kein Licht, kein Handy im Raum. Fenster auf, Gashahn zu, Haus verlassen und von draußen 112 anrufen.</p>
+<p style="color:var(--mut);font-size:15px">Die Angaben sind allgemeine Hinweise der Hersteller-Codes und ersetzen keine Prüfung vor Ort. Gasgeräte dürfen nur Fachbetriebe öffnen.</p></div></section>{CTA}'''
+    out['fehlercode'] = page('fehlercode','Fehlercode Therme: Vaillant, Junkers, Viessmann, Buderus, Wolf','Fehlercode Ihrer Gastherme eingeben und sofort sehen, was er bedeutet: Vaillant F.28, Junkers EA, Viessmann F4 und mehr.', body, active='/fehlercode')
+
+    # Termin
+    body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Termin online</p><h1>Termin buchen in 1 Minute</h1><p class="lead">Tag und Zeitfenster wählen. Wir bestätigen telefonisch. Notfall? Bitte anrufen: <a href="{TEL}" style="color:#fff"><b>{TELH}</b></a></p></div></div></section>
+<section class="band"><div class="wrap" style="max-width:860px"><form class="f" id="termin" action="/api/anfrage.php" method="post" style="display:block">
+<fieldset><legend>1. Tag wählen</legend><div class="days"></div></fieldset>
+<fieldset><legend>2. Zeitfenster</legend><div class="slots"></div></fieldset>
+<fieldset><legend>3. Ihre Daten</legend><div class="f" style="display:grid"><label>Name<input name="name" autocomplete="name" required></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+<label>Straße und Hausnummer<input name="adresse" autocomplete="street-address"></label><label>PLZ<input name="plz" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
+<label class="full">Worum geht es?<textarea name="nachricht" rows="3" placeholder="Gerät, Marke, Problem"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk full"><input type="checkbox" name="datenschutz" value="1" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung gespeichert werden (<a href="/datenschutz">Datenschutz</a>).</span></label>
+<button class="btn btn-fire full" type="submit">Termin anfragen</button><div class="msg" hidden></div></div></fieldset></form></div></section>'''
+    out['termin'] = page('termin','Termin online buchen','Termin für Therme, Boiler, Durchlauferhitzer, Heizung oder Ofen in Berlin online buchen. Tag und Zeitfenster wählen.', body, active='/termin')
+
+    # Status
+    body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Live-Status</p><h1>Wo ist mein Monteur?</h1><p class="lead">Geben Sie Ihren Auftragscode ein. Sie finden ihn nach der Anfrage auf dem Bildschirm und in unserer SMS oder E-Mail.</p></div></div></section>
+<section class="band"><div class="wrap" style="max-width:720px"><form class="f" id="status"><label class="full">Auftragscode<input name="code" maxlength="6" placeholder="z. B. K7M2QX" style="text-transform:uppercase;font:800 24px Archivo;letter-spacing:.12em" autocomplete="off"></label><button class="btn btn-fire full" type="submit">Status anzeigen</button></form>
+<div class="st-out" hidden style="margin-top:24px"></div></div></section>'''
+    out['status'] = page('status','Auftrag live verfolgen','Mit Ihrem Auftragscode sehen Sie live, wann der Monteur kommt.', body, active='/status', noindex=True)
+
+    # Monteur
+    body = '''<section class="band"><div class="wrap" style="max-width:900px" id="monteur"><h1 style="font-size:34px;margin-bottom:20px">Monteur-Bereich</h1>
+<form class="f" id="m-login"><label class="full">Zugangsschlüssel<input name="key" type="password" autocomplete="current-password" required></label><button class="btn btn-fire full" type="submit">Anmelden</button></form>
+<div id="m-app" hidden><h2 style="font-size:22px;margin:10px 0">Telefonauftrag anlegen</h2><form class="f" id="m-new" style="margin-bottom:28px"><label>Name<input name="name" required></label><label>Telefon<input name="telefon"></label><label>PLZ<input name="plz"></label><label>Thema<input name="thema"></label><label class="full">Termin<input name="termin"></label><button class="btn btn-fire full" type="submit">Anlegen</button></form>
+<h2 style="font-size:22px;margin:10px 0">Aufträge</h2><div id="m-list"></div></div></div></section>'''
+    out['monteur'] = page('monteur','Monteur','', body, noindex=True)
+
+    # Wartungs-Abo
+    plans = [('Basis','12,90',['Jährliche Wartung einer Therme oder Heizung','Wartungsprotokoll','Erinnerung an den Termin']),
+             ('Plus','19,90',['Alles aus Basis','Vorrang im Notdienst','Keine Anfahrtskosten bei Reparaturen','10 % auf Arbeitszeit bei Reparaturen']),
+             ('Komplett','29,90',['Alles aus Plus','Zusätzlich Boiler oder Durchlauferhitzer prüfen','Notdienst ohne Nacht- und Wochenendzuschlag (Arbeitszeit)'])]
+    ph_ = ''.join(f'''<div class="plan{' hot' if n=='Plus' else ''}">{'<span class="tag">Beliebt</span>' if n=='Plus' else ''}<h3>{n}</h3><div class="price">{p} €<small> / Monat</small></div><ul>{''.join(f'<li>{x}</li>' for x in l)}</ul><button class="btn {'btn-fire' if n=='Plus' else 'btn-line'}" data-plan="{n} ({p} € mtl.)">{n} wählen</button></div>''' for n,p,l in plans)
+    body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Wartungs-Abo</p><h1>Nie wieder im Januar ohne Warmwasser</h1><p class="lead">Ihre Therme wird jedes Jahr gewartet, ohne dass Sie daran denken müssen. Dazu Vorrang im Notdienst.</p></div>{ph('therme','Wartung')}</div></section>
+<section class="band"><div class="wrap"><div class="plans">{ph_}</div>
+<p style="font-size:15px;color:var(--mut);margin-top:18px">Preise inkl. 19 % MwSt. Mindestlaufzeit 12 Monate, danach monatlich kündbar. Ersatzteile und Material werden gesondert berechnet. Details in den <a href="/agb">AGB</a>. Kündigen geht jederzeit online: <a href="/kuendigen">Verträge hier kündigen</a>.</p>
+<form class="f" id="abo-form" data-send action="/api/anfrage.php" method="post" hidden style="margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px">
+<h2 class="full" style="font-size:26px">Abo abschließen</h2><label class="full">Tarif<input name="tarif" readonly></label>
+<label>Name<input name="name" autocomplete="name" required></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+<label>E-Mail<input name="email" type="email" autocomplete="email" required></label><label>PLZ<input name="plz" inputmode="numeric" maxlength="5"></label>
+<label class="full">Straße und Hausnummer<input name="adresse" autocomplete="street-address" required></label>
+<label class="full">Gerät (Marke, Typ)<input name="nachricht" placeholder="z. B. Vaillant ecoTEC plus"></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk full"><input type="checkbox" name="agb" value="1" required><span>Ich akzeptiere die <a href="/agb">AGB</a> und habe die <a href="/widerruf">Widerrufsbelehrung</a> gelesen.</span></label>
+<label class="chk full"><input type="checkbox" name="datenschutz" value="1" required><span>Ich bin einverstanden, dass meine Angaben zur Vertragsabwicklung gespeichert werden (<a href="/datenschutz">Datenschutz</a>).</span></label>
+<button class="btn btn-fire full" type="submit">Zahlungspflichtig bestellen</button><p class="full" style="font-size:14px;color:var(--mut);margin:0">Der Vertrag kommt zustande, wenn wir Ihre Bestellung schriftlich bestätigen. Wir melden uns zum ersten Wartungstermin.</p><div class="msg" hidden></div></form></div></section>
+<section class="band mist"><div class="wrap split"><div><p class="kick">Fragen</p><h2>Zum Wartungs-Abo</h2></div><div>{faq([('Wie kündige ich?','Nach 12 Monaten jederzeit zum Monatsende, online über <a href="/kuendigen">Verträge hier kündigen</a>, per E-Mail oder Telefon.'),('Was ist nicht enthalten?','Ersatzteile, Material und neue Geräte. Die Preise dafür nennen wir vor Arbeitsbeginn.'),('Gilt das Abo für Mietwohnungen?','Ja. Wenn der Vermieter die Wartung beauftragt, sprechen Sie bitte vorher mit ihm.')])}</div></div></section>'''
+    out['wartungsabo'] = page('wartungsabo','Wartungs-Abo für Gasthermen ab 12,90 € im Monat','Jährliche Thermenwartung im Abo, Vorrang im Notdienst. Ab 12,90 € im Monat, nach 12 Monaten monatlich kündbar.', body, active='/wartungsabo')
+
+    # Kontakt, Danke, 404, Kündigen
+    out['kontakt'] = page('kontakt','Kontakt und Anfrage','Anfrage an den Hauptstadt Thermendienst: Telefon, WhatsApp oder Formular.', form('Anfrage senden') + CTA)
+    out['danke'] = page('danke','Danke','', f'''<section class="band"><div class="wrap" style="max-width:720px"><h1 style="font-size:40px">Danke, Ihre Anfrage ist da.</h1><p class="lead" style="margin-top:14px">Wir melden uns schnellstmöglich. Im Notfall bitte anrufen: <a href="{TEL}">{TELH}</a></p><p>Mit Ihrem Auftragscode können Sie den <a href="/status">Status live verfolgen</a>.</p><a class="btn btn-fire" href="/">Zur Startseite</a></div></section>''', noindex=True)
+    out['404'] = page('404','Seite nicht gefunden','', f'''<section class="band"><div class="wrap" style="max-width:720px"><h1 style="font-size:40px">Diese Seite gibt es nicht.</h1><p class="lead" style="margin-top:14px">Vielleicht hilft das hier:</p><div class="btns"><a class="btn btn-fire" href="/">Startseite</a><a class="btn btn-line" href="{TEL}">Anrufen</a></div></div></section>''', noindex=True)
+    out['kuendigen'] = page('kuendigen','Verträge hier kündigen','Wartungs-Abo online kündigen.', f'''<section class="band"><div class="wrap" style="max-width:820px"><h1 style="font-size:40px;margin-bottom:12px">Vertrag kündigen</h1><p class="lead">Hier kündigen Sie Ihr Wartungs-Abo. Sie bekommen eine Bestätigung per E-Mail.</p>
+<form class="f" data-send action="/api/anfrage.php" method="post"><input type="hidden" name="thema" value="Kündigung Wartungs-Abo">
+<label>Name<input name="name" autocomplete="name" required></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+<label>E-Mail für die Bestätigung<input name="email" type="email" autocomplete="email" required></label><label>Auftrags- oder Kundennummer (falls zur Hand)<input name="plz"></label>
+<label class="full">Adresse der Wartung<input name="adresse" autocomplete="street-address"></label>
+<label class="full">Kündigung zum<select name="termin"><option>Nächstmöglicher Zeitpunkt</option><option>Außerordentlich (Grund unten angeben)</option></select></label>
+<label class="full">Grund (freiwillig)<textarea name="nachricht" rows="3"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk full"><input type="checkbox" name="datenschutz" value="1" required><span>Meine Angaben dürfen zur Bearbeitung der Kündigung gespeichert werden.</span></label>
+<button class="btn btn-fire full" type="submit">Jetzt kündigen</button><div class="msg" hidden></div></form></div></section>''', noindex=True)
+
+    # Rechtstexte
+    def legal(slug, title, inner):
+        out[slug] = page(slug, title, title, f'<section class="band"><div class="wrap text"><h1 style="font-size:40px">{title}</h1>{inner}</div></section>', noindex=slug in ('impressum','datenschutz'))
+    legal('impressum','Impressum', f'''<h2>Angaben gemäß § 5 DDG</h2><p>{FIRMA}<br>[Straße und Hausnummer]<br>[PLZ] Berlin</p>
+<h2>Vertreten durch</h2><p>Geschäftsführung: [Name]</p><h2>Kontakt</h2><p>Telefon: {TELH}<br>E-Mail: {MAIL}</p>
+<h2>Registereintrag</h2><p>Registergericht: Amtsgericht Charlottenburg<br>Registernummer: [HRB]</p><h2>Umsatzsteuer-ID</h2><p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [USt-ID]</p>
+<h2>Berufsrechtliche Angaben</h2><p>Zuständige Kammer: Handwerkskammer Berlin, Blücherstraße 68, 10961 Berlin. Berufsbezeichnungen: Elektrotechnikermeister sowie Installateur- und Heizungsbauermeister, verliehen in Deutschland. Berufsrechtliche Regelung: Handwerksordnung (HwO).</p>
+<h2>Berufshaftpflichtversicherung</h2><p>[Versicherer, Anschrift], Geltungsraum: Deutschland</p>
+<h2>Verbraucherstreitbeilegung</h2><p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>''')
+    legal('datenschutz','Datenschutzerklärung', f'''<h2>Verantwortlicher</h2><p>{FIRMA}, [Anschrift], Berlin. Telefon {TELH}, E-Mail {MAIL}.</p>
+<h2>Hosting und Aufruf der Website</h2><p>Die Website liegt bei der ALL-INKL.COM – Neue Medien Münnich, Friedersdorf (Deutschland). Beim Aufruf speichert der Server technisch notwendige Daten wie IP-Adresse, Datum, Uhrzeit und aufgerufene Seite, um die Website sicher und stabil bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden nach spätestens 14 Tagen gelöscht. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung.</p>
+<h2>Schriftarten</h2><p>Die Schriftarten werden von unserem eigenen Server geladen. Es findet keine Verbindung zu Google oder anderen Anbietern statt.</p>
+<h2>Anfrage, Termin, Wartungs-Abo, Telefon, E-Mail und WhatsApp</h2><p>Wenn Sie uns kontaktieren, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu bearbeiten und den Auftrag durchzuführen (Art. 6 Abs. 1 lit. b DSGVO). Anfragen aus den Formularen speichern wir mit einem Auftragscode auf unserem Server und senden sie per E-Mail an unseren Betrieb. Zur Auftragsplanung nutzen wir unser Auftragssystem (Celebit). Über den Auftragscode sind nur Status, Termin, Vorname des Monteurs und ungefähre Ankunftszeit abrufbar, keine Namen oder Adressen. Bei WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp. Wir löschen die Daten, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungsfristen bestehen.</p>
+<h2>Cookies und Analyse</h2><p>Diese Website setzt derzeit keine Cookies und keine Analyse-Werkzeuge ein.</p>
+<h2>Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem können Sie sich bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit beschweren.</p>''')
+    legal('agb','Allgemeine Geschäftsbedingungen', f'''<p>Stand: Dezember 2026. Anbieter: {FIRMA}, [Anschrift], Berlin („wir“).</p>
+<h2>1. Geltung</h2><p>Diese AGB gelten für Reparatur-, Wartungs- und Montageaufträge sowie für das Wartungs-Abo, die über diese Website, telefonisch oder per WhatsApp vereinbart werden.</p>
+<h2>2. Preise</h2><p>Alle Preise sind Endpreise inkl. 19 % MwSt. Festpreise gelten für den beschriebenen Umfang. Alle anderen Arbeiten berechnen wir nach tatsächlicher Arbeitszeit vor Ort. Im Notdienst zählen An- und Abfahrt als Fahrzeit. Abends, nachts, am Wochenende und an Feiertagen kommen Zuschläge dazu. Material, Ersatzteile und Geräte berechnen wir gesondert. Den voraussichtlichen Gesamtpreis nennen wir vor Arbeitsbeginn. Wird absehbar, dass er überschritten wird, holen wir vorher Ihre Zustimmung ein.</p>
+<h2>3. Wartungs-Abo</h2><p>(1) Das Abo umfasst die im gewählten Tarif genannten Leistungen für ein Gerät an einer Adresse in Berlin. Basis 12,90 €, Plus 19,90 €, Komplett 29,90 € pro Monat.<br>(2) Der Vertrag kommt zustande, wenn wir Ihre Bestellung schriftlich oder per E-Mail bestätigen.<br>(3) Die Mindestlaufzeit beträgt 12 Monate ab Vertragsbeginn. Danach läuft der Vertrag auf unbestimmte Zeit und ist mit einer Frist von einem Monat kündbar. Das Recht zur außerordentlichen Kündigung bleibt unberührt.<br>(4) Kündigen können Sie in Textform (E-Mail), telefonisch bestätigt oder online über die Schaltfläche „<a href="/kuendigen">Verträge hier kündigen</a>“.<br>(5) Der Beitrag wird monatlich im Voraus fällig. Die Zahlungsweise vereinbaren wir bei der Bestätigung.<br>(6) Nicht abgerufene Wartungen verfallen nicht innerhalb der Laufzeit, werden aber nicht erstattet.<br>(7) Ist eine Anlage nicht mehr sicher wartbar, informieren wir Sie. Beide Seiten können das Abo dann für dieses Gerät außerordentlich kündigen.</p>
+<h2>4. Termine</h2><p>Online gebuchte Termine sind Anfragen. Verbindlich werden sie mit unserer Bestätigung. Angaben „ab 30 Min. vor Ort“ sind Erfahrungswerte und keine Zusage.</p>
+<h2>5. Zahlung</h2><p>Rechnungen sind ohne Abzug sofort fällig, soweit nichts anderes vereinbart ist.</p>
+<h2>6. Gewährleistung und Haftung</h2><p>Es gelten die gesetzlichen Vorschriften. Wir haften unbeschränkt bei Vorsatz, grober Fahrlässigkeit und bei Verletzung von Leben, Körper oder Gesundheit. Im Übrigen haften wir nur für die Verletzung wesentlicher Vertragspflichten, begrenzt auf den vorhersehbaren, vertragstypischen Schaden.</p>
+<h2>7. Widerrufsrecht</h2><p>Verbraucher haben bei Verträgen, die über die Website, per Telefon, E-Mail oder WhatsApp oder außerhalb unserer Geschäftsräume geschlossen werden, ein Widerrufsrecht. Einzelheiten in der <a href="/widerruf">Widerrufsbelehrung</a>.</p>
+<h2>8. Schlussbestimmungen</h2><p>Es gilt deutsches Recht. Bei Verbrauchern gilt diese Rechtswahl nur, soweit dadurch nicht zwingende Schutzvorschriften entzogen werden.</p>''')
+    legal('widerruf','Widerrufsbelehrung', f'''<h2>Widerrufsrecht</h2><p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.</p>
+<p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns ({FIRMA}, [Anschrift], Berlin, Telefon {TELH}, E-Mail {MAIL}) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+<p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+<h2>Folgen des Widerrufs</h2><p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
+<p>Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen sollen, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht.</p>
+<h2>Vorzeitiges Erlöschen</h2><p>Das Widerrufsrecht erlischt bei einem Vertrag über Dienstleistungen, wenn wir die Dienstleistung vollständig erbracht haben und mit der Ausführung erst begonnen haben, nachdem Sie dazu Ihre ausdrückliche Zustimmung gegeben und gleichzeitig Ihre Kenntnis davon bestätigt haben, dass Sie Ihr Widerrufsrecht bei vollständiger Vertragserfüllung verlieren. Bei Verträgen, bei denen Sie uns ausdrücklich zu einem Besuch aufgefordert haben, um dringende Reparatur- oder Instandhaltungsarbeiten vorzunehmen, besteht kein Widerrufsrecht für diese dringenden Arbeiten.</p>
+<h2>Muster-Widerrufsformular</h2><p>(Wenn Sie den Vertrag widerrufen wollen, füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
+<p>An {FIRMA}, [Anschrift], Berlin, E-Mail {MAIL}:<br>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung (*)<br>Bestellt am (*) / erhalten am (*)<br>Name des/der Verbraucher(s)<br>Anschrift des/der Verbraucher(s)<br>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)<br>Datum<br>(*) Unzutreffendes streichen.</p>''')
+
+    for k, v in out.items():
+        with open(os.path.join(ROOT, k + '.html'), 'w', encoding='utf-8') as f:
+            f.write(v)
+    urls = [k for k in out if k not in ('404','danke','monteur','status','kuendigen','impressum','datenschutz')]
+    with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{DOMAIN}{"/" if u=="index" else "/"+u}</loc></url>\n' for u in urls) + '</urlset>\n')
+    print(len(out), 'Seiten gebaut')
+
+build()

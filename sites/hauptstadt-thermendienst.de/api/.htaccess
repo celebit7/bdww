@@ -1,0 +1,3 @@
+<FilesMatch "^(_lib|config.*)\.php$">
+  Require all denied
+</FilesMatch>
