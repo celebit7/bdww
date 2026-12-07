@@ -1,5 +1,3 @@
-Hier ablegen (MP4, ohne Ton), Links in ANLEITUNG-UPLOAD.md:
-herd.mp4 = beide Meister: Elektro schaltet Ceranfeld ein, SHK zündet Gaskochfeld (läuft einmal)
-ruhe.mp4 = danach Dauerschleife: beide stehen ruhig, atmen, blinzeln, Zonen glühen, Flammen brennen
-Fehlt ruhe.mp4, wiederholt die Seite automatisch das Ende von herd.mp4.
-Fehlt herd.mp4, zeigt die Seite das Standbild img/hero.webp.
+herd.mp4 = Einschalt-Video v4 (jede Zone erst nach ihrem Knebel), liegt auf dem Server (07.12.2026 per Einmal-Helfer geladen)
+ruhe.mp4 = Ruhe-Video (Atmen, Blinzeln), danach Dauerschleife
+Die MP4-Dateien sind NICHT im GitHub-Repo. Fehlen sie auf dem Server, spielt die Seite automatisch die Kopie vom Higgsfield-CDN.
