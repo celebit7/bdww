@@ -53,3 +53,9 @@ for(var q=0;q<2;q++){var r=R[q];
  r.g.putImageData(d,0,0)}}
 requestAnimationFrame(loop);
 })();
+
+/* Autostart absichern: iPhone (z. B. Stromsparmodus) startet sonst nicht. Bei erster Berührung/Scrollen starten. */
+(function(){var v=document.querySelector('.stage video');if(!v)return;v.muted=true;v.setAttribute('muted','');v.playsInline=true;v.removeAttribute('controls');
+function go(){if(v.paused&&!v.ended){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+go();v.addEventListener('loadeddata',go);document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});
+['touchstart','touchend','scroll','click','keydown'].forEach(function(e){window.addEventListener(e,function h(){go();if(!v.paused)window.removeEventListener(e,h)},{passive:true})});})();

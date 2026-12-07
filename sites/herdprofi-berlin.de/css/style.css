@@ -259,3 +259,12 @@ form label,form h3,.bstep{color:#fff}
 /* Celebit-App */
 .app{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap;color:var(--onm,#b8c2cf);font-size:.95rem}.appi{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#fff;color:#000;transition:transform .2s}a.appi:hover{transform:translateY(-2px)}.appi svg{width:24px;height:24px;fill:currentColor}.appi.off{background:rgba(255,255,255,.08);color:#3ddc84;opacity:.55;cursor:default}.app-f{justify-content:flex-start;margin-top:14px}
 .bar{grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:calc(10px + env(safe-area-inset-bottom))}.bar a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Fix mobil: keine Überbreite */
+html{overflow-x:hidden}body{overflow-x:clip}
+input[type=checkbox],input[type=radio]{width:auto}
+.chips label{position:relative}.chips input{width:1px;height:1px;left:0;top:0;pointer-events:none}
+.consent span{flex:1;min-width:0}
+form *{min-width:0;max-width:100%}
+/* iPhone: nie das Play-Symbol zeigen */
+video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0!important}
