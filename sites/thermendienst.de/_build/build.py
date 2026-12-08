@@ -206,11 +206,21 @@ def build():
 <div class="steps"><div><h3>Display oder Gerät fotografieren</h3><p>Fehlercode, tropfende Stelle oder das ganze Gerät.</p></div><div><h3>Typenschild fotografieren</h3><p>Damit wissen wir Marke, Modell und Baujahr.</p></div><div><h3>Antwort mit Preis</h3><p>Meist in wenigen Minuten, im Notfall rufen wir zurück.</p></div></div>
 </div></section>
 {PRICE_BLOCK}
-<section class="band desk"><div class="wrap"><div class="head"><div><p class="kick">Selbst erledigen</p><h2>Online, ohne Warteschleife</h2></div><p>Alles, was Sie sonst am Telefon klären, geht auch hier.</p></div>
-<div class="tools"><a class="tool" href="/fehlercode"><i>⚠️</i><h3>Fehlercode-Finder</h3><p>Vaillant, Junkers, Viessmann, Buderus, Wolf: Was der Code bedeutet.</p><b>Code prüfen →</b></a>
-<a class="tool" href="/termin"><i>📅</i><h3>Termin buchen</h3><p>Tag und Zeitfenster wählen, wir bestätigen telefonisch.</p><b>Termin wählen →</b></a>
-<a class="tool" href="/status"><i>📍</i><h3>Auftrag verfolgen</h3><p>Mit Ihrem Code sehen Sie live, wann der Monteur kommt.</p><b>Status ansehen →</b></a>
-<a class="tool" href="/wartungsabo"><i>🛡️</i><h3>Wartungs-Abo</h3><p>Jährliche Wartung automatisch, Vorrang im Notdienst.</p><b>ab 12,90 € mtl. →</b></a></div></div></section>
+<section class="band desk"><div class="wrap">
+<div class="dk-h"><p class="kick">Selbst erledigen</p><h2>Online, ohne Warteschleife</h2><p>Fehlercode eintippen, Termin wählen, Auftrag verfolgen. Rund um die Uhr.</p></div>
+<form class="fcs" data-fcs role="search" autocomplete="off" action="/fehlercode">
+<div class="fcs-bar"><svg class="fcs-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input name="q" type="search" placeholder="Fehlercode suchen, z. B. Vaillant F.28" aria-label="Fehlercode oder Gerät suchen" role="combobox" aria-expanded="false" aria-controls="fcs-list" aria-autocomplete="list" enterkeyhint="search">
+<button class="fcs-go" type="submit">Suchen</button></div>
+<ul class="fcs-list" id="fcs-list" role="listbox" hidden></ul>
+<div class="fcs-chips"><span>Häufig:</span><button type="button" data-q="Vaillant F.28">Vaillant F.28</button><button type="button" data-q="Junkers EA">Junkers EA</button><button type="button" data-q="Viessmann F4">Viessmann F4</button><button type="button" data-q="Buderus 6A">Buderus 6A</button><button type="button" data-q="Wolf 4">Wolf 4</button><a href="/termin" class="dunno">Code unklar? Monteur beauftragen →</a></div>
+</form>
+<div class="tools2">
+<a class="t2" href="/fehlercode"><span class="t2i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><span><b>Fehlercode-Finder</b><small>Marke, Serie, Code: Bedeutung sofort</small></span></a>
+<a class="t2" href="/termin"><span class="t2i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Termin buchen</b><small>Tag und Zeitfenster wählen</small></span></a>
+<a class="t2" href="/status"><span class="t2i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Auftrag verfolgen</b><small>Live sehen, wann der Monteur kommt</small></span></a>
+<a class="t2" href="/wartungsabo"><span class="t2i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.6 3.4 8.3 8 9 4.6-.7 8-4.4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Wartungs-Abo</b><small>ab 12,90 € mtl., Vorrang im Notdienst</small></span></a>
+</div></div></section>
 <section class="band mist"><div class="wrap split"><div><p class="kick">Fragen</p><h2>Kurz beantwortet</h2><p class="lead" style="margin-top:14px">Für Hausverwaltungen gibt es <a href="/hausverwaltungen">Rahmenverträge mit festen Preisen</a>.</p></div><div>{faq(home_faq)}</div></div></section>
 {form()}{CTA}'''
     out['index'] = page('index','Thermen-Notdienst Berlin: Richtpreis in 10 Sekunden','Gastherme, Boiler, Durchlauferhitzer, Heizung und Öfen in Berlin. Meisterbetrieb, Preis vor Arbeitsbeginn, 24/7 Notdienst ab 30 Min. vor Ort. Durchlauferhitzer-Tausch ab 380 €.', body, schema=[BUSINESS, faq_schema([(q, a.split('<')[0]) for q,a in home_faq])])
@@ -360,7 +370,6 @@ def build():
     # --- SEO: Fehlercode-Seiten je Marke und Code ---
     import re as _re
     FCJ = json.load(open(os.path.join(ROOT,'_build','fehlercodes.json'),encoding='utf-8'))
-    with open(os.path.join(ROOT,'js','fehlercodes.json'),'w',encoding='utf-8') as f: json.dump(FCJ,f,ensure_ascii=False,separators=(',',':'))
     FCD = {b:v['codes'] for b,v in FCJ['brands'].items()}
     def slug(t): return _re.sub(r'[^a-z0-9]+','-',t.lower().replace('ä','ae').replace('ö','oe').replace('ü','ue').replace('ß','ss')).strip('-')
     links = []
@@ -371,8 +380,9 @@ def build():
             bed,tun,gas = ent.get('bedeutung',''),ent.get('kunde',''),ent.get('gas',0)
             urs,loe = ent.get('ursachen',[]) or [],ent.get('loesung','')
             bed = bed.rstrip('.')
-            sl = f'fehlercode-{slug(brand.split()[0])}-{slug(code)}'
-            if sl in out: continue
+            base = f'fehlercode-{slug(brand.split()[0])}-{slug(code) or "anzeige"}'; sl, n = base, 2
+            while sl in out: sl, n = f'{base}-{n}', n+1
+            if isinstance(codes[code],dict): codes[code]['u'] = sl
             links.append((bname,code,sl,bed))
             warn = '<p class="gas"><b>Gasgeruch?</b> Keine Schalter, kein Licht, kein Handy im Raum. Fenster auf, Gashahn zu, Haus verlassen und von draußen 112 anrufen.</p>' if gas else ''
             q = [(f'Was bedeutet {code} bei {bname}?', f'{bed}. {tun}'),
@@ -392,6 +402,7 @@ def build():
 <p style="margin-top:24px"><a href="/fehlercode">Anderen Code prüfen →</a></p></div></section>{fc_form(bname, code, f'{bname} {code}: Meister fragen')}{CTA}'''
             out[sl] = page(sl, f'{bname} Fehler {code}: {bed}', f'{bname}-Therme zeigt {code}? Bedeutung: {bed}. Was Sie selbst prüfen können und wann ein Meister in Berlin kommt.', body, active='/fehlercode', schema=[BUSINESS, faq_schema(q)])
     from itertools import groupby
+    with open(os.path.join(ROOT,'js','fehlercodes.json'),'w',encoding='utf-8') as f: json.dump(FCJ,f,ensure_ascii=False,separators=(',',':'))
     lst = ''.join(f'<details class="cbrand"><summary>{b} <small>{len(g2)} Codes</small></summary><ul class="codes">'+''.join(f'<li><a href="/{sl}"><b>{c}</b> {d}</a></li>' for _,c,sl,d in g2)+'</ul></details>' for b,g2 in ((b,list(g)) for b,g in groupby(links,key=lambda x:x[0])))
     out['fehlercode'] = out['fehlercode'].replace('</div></section><section class="band" style="padding-top:0"><div class="wrap"><div class="cta">', f'<h2 style="margin-top:36px">Alle Codes nach Marke</h2>{lst}</div></section><section class="band" style="padding-top:0"><div class="wrap"><div class="cta">',1)
 
