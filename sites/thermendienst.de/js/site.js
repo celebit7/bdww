@@ -3,6 +3,9 @@
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var TEL='tel:+493025559736',WA='https://wa.me/493075666759';
+/* Daten einmal laden */
+var FCP=null;var fcData=function(){return FCP||(FCP=fetch('/js/fehlercodes.json').then(function(r){return r.json()}).then(function(j){return j.brands}))};
+var fcSlug=function(t){return String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 
 /* Menü */
@@ -161,12 +164,33 @@ if(mp){
     var k=Object.keys(x.codes).filter(function(y){return N(y)===N(c.value)})[0];
     if(k){r.innerHTML='<span class="lcd sm"><span>'+esc(k)+'</span></span> <b>'+esc(H(x.codes[k]).bedeutung)+'</b> <a href="/fehlercode?marke='+encodeURIComponent(b.value)+'&code='+encodeURIComponent(k)+'">Mehr dazu</a>';return k}
     r.innerHTML='Code '+esc(c.value)+' ist noch nicht gelistet. Senden Sie ihn per WhatsApp, ein Meister schaut kostenlos drauf. Oder: <a href="/termin">Monteur beauftragen</a>';return null};
-  b.addEventListener('focus',function(){if(D)return;fetch('/js/fehlercodes.json').then(function(x){return x.json()}).then(function(j){D=j.brands;var v=b.value;
-    b.innerHTML='<option value="">Marke</option>'+Object.keys(D).map(function(k){return '<option>'+esc(k)+'</option>'}).join('')+'<option>Andere</option><option value="?">Weiß ich nicht</option>';b.value=v;fill()})},{once:true});
+  var load=function(){if(D)return;fcData().then(function(j){D=j;var v=b.value;
+    b.innerHTML='<option value="">Marke</option>'+Object.keys(D).map(function(k){return '<option>'+esc(k)+'</option>'}).join('')+'<option>Andere</option><option value="?">Weiß ich nicht</option>';b.value=v;fill()})};b.addEventListener('focus',load);
   var dunno=function(){r.innerHTML='<b>Kein Problem.</b> Wollen Sie einen Monteur beauftragen? <span class="ff-x"><a class="btn btn-fire" href="/termin">Ja, Monteur beauftragen</a><a class="btn btn-line" href="'+TEL+'">Anrufen</a></span>'};
   $('#fcf-x',f).addEventListener('click',dunno);
   b.addEventListener('change',function(){if(b.value==='?'){dunno();return}fill()});c.addEventListener('input',look);
-  f.addEventListener('submit',function(e){e.preventDefault();if(!D){b.focus();return}var k=look();if(k)location.href='/fehlercode?marke='+encodeURIComponent(b.value)+'&code='+encodeURIComponent(k)});
+  f.addEventListener('submit',function(e){e.preventDefault();if(!D){load();return}var k=look();if(k)location.href='/fehlercode?marke='+encodeURIComponent(b.value)+'&code='+encodeURIComponent(k)});
   w.addEventListener('click',function(e){e.preventDefault();location.href=WA+'?text='+encodeURIComponent('Fehlercode-Anfrage\nGerät/Marke: '+(b.value||'-')+'\nSerie: '+(s.value||'-')+'\nFehlercode: '+(c.value||'-')+'\n(Foto vom Display folgt)')});
-  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){b.dispatchEvent(new Event('focus'));o.disconnect()}});o.observe(f)}
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){load();o.disconnect()}});o.observe(f)}
 })();
+/* Suchfeld Fehlercode */
+$$('form[data-fcs]').forEach(function(f){var q=$('input',f),L=$('.fcs-list',f),IX=null,sel=-1,hits=[],
+  N=function(x){return String(x).replace(/[\s.\-]/g,'').toUpperCase()},
+  AL={vaillant:'Vaillant',junkers:'Junkers / Bosch',bosch:'Junkers / Bosch',viessmann:'Viessmann',buderus:'Buderus',wolf:'Wolf','brötje':'Brötje',broetje:'Brötje',remeha:'Remeha',stiebel:'Stiebel Eltron',aeg:'AEG',clage:'Clage'},
+  build=function(D){IX=[];Object.keys(D).forEach(function(b){Object.keys(D[b].codes||{}).forEach(function(k){var h=D[b].codes[k];IX.push({b:b,k:k,n:N(k),u:h.u,m:Array.isArray(h)?h[0]:h.bedeutung})})})},
+  url=function(h){return h.u?'/'+h.u:'/fehlercode-'+fcSlug(h.b.split(' ')[0])+'-'+fcSlug(h.k)},
+  run=function(){var v=q.value.trim().toLowerCase();if(!IX||!v){L.hidden=true;q.setAttribute('aria-expanded','false');return}
+    var br=null,rest=[];v.split(/\s+/).forEach(function(t){var m=Object.keys(AL).filter(function(a){return a.indexOf(t)===0&&t.length>=3})[0];if(m&&!br)br=AL[m];else rest.push(t)});
+    var c=N(rest.join('')),w=rest.join(' ');
+    hits=IX.filter(function(h){return (!br||h.b===br)&&(!c||h.n.indexOf(c)===0||(w.length>3&&h.m.toLowerCase().indexOf(w)>=0))}).sort(function(a,b){return (a.n===c?0:1)-(b.n===c?0:1)||a.n.length-b.n.length}).slice(0,7);sel=-1;
+    L.innerHTML=hits.length?hits.map(function(h,i){return '<li role="option" id="fcs-o'+i+'"><a href="'+url(h)+'"><span class="lcd xs"><span>'+esc(h.k)+'</span></span><span><b>'+esc(h.b)+' '+esc(h.k)+'</b><small>'+esc(h.m)+'</small></span></a></li>'}).join('')
+      :'<li class="none"><b>Nichts gefunden.</b> Senden Sie uns den Code, ein Meister schaut kostenlos drauf.<span><a class="btn btn-wa" href="'+WA+'?text='+encodeURIComponent('Fehlercode: '+q.value)+'">Per WhatsApp senden</a><a class="btn btn-line" href="/termin">Monteur beauftragen</a></span></li>';
+    L.hidden=false;q.setAttribute('aria-expanded','true')},
+  mark=function(){$$('li',L).forEach(function(li,i){li.classList.toggle('on',i===sel)});q.setAttribute('aria-activedescendant',sel>=0?'fcs-o'+sel:'')};
+  q.addEventListener('focus',function(){fcData().then(function(D){if(!IX){build(D);run()}})});
+  q.addEventListener('input',function(){if(IX)run();else fcData().then(function(D){build(D);run()})});
+  q.addEventListener('keydown',function(e){if(L.hidden||!hits.length)return;if(e.key==='ArrowDown'){sel=Math.min(sel+1,hits.length-1);mark();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);mark();e.preventDefault()}else if(e.key==='Escape'){L.hidden=true}});
+  f.addEventListener('submit',function(e){e.preventDefault();var h=hits[sel>=0?sel:0];if(h)location.href=url(h);else run()});
+  $$('[data-q]',f).forEach(function(b){b.addEventListener('click',function(){q.value=b.dataset.q;q.focus();fcData().then(function(D){if(!IX)build(D);run()})})});
+  document.addEventListener('click',function(e){if(!f.contains(e.target))L.hidden=true});
+});
