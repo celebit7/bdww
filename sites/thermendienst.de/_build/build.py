@@ -158,7 +158,7 @@ def build():
     body = f'''<section class="hero h3"><div class="htop">
 <p class="pill">Meisterbetrieb · Berlin · 24/7</p><h1>Therme kaputt? <em>Preis in 10 Sekunden.</em></h1>
 <p class="lead">Gasthermen, Boiler, Durchlauferhitzer, Heizungen und Öfen. Reparatur, Wartung und Austausch vom Meisterbetrieb, in allen Berliner Bezirken.</p>
-<div class="btns ctr"><a class="btn btn-fire" href="#calc">Preis berechnen</a><a class="btn btn-line" href="{TEL}"><span class="dot"></span>030 4597 7067</a><a class="btn btn-line" href="{WA}">Foto per WhatsApp</a></div></div>
+<div class="btns ctr"><a class="btn btn-fire" href="#calc">Preis berechnen</a><a class="btn btn-line" href="{TEL}"><span class="dot"></span>{TELH}</a><a class="btn btn-line" href="{WA}">Foto per WhatsApp</a></div></div>
 <div class="stage"><video class="v1" muted playsinline autoplay preload="auto" poster="{CREW_POSTER}" aria-label="Drei Meister mit Durchlauferhitzer, Gastherme und Warmwasserspeicher"><source src="/assets/video/hero-aktion.mp4" type="video/mp4"><source src="{CREW_AKTION}" type="video/mp4"></video><video class="v2" muted playsinline loop preload="auto" aria-hidden="true"><source src="/assets/video/hero-loop.mp4" type="video/mp4"><source src="{CREW_LOOP}" type="video/mp4"></video>
 <a class="ptag l" href="/durchlauferhitzer-berlin"><small>Durchlauferhitzer tauschen</small><b>ab 380 €</b><span>Anfahrt 0 € · Gerät extra</span></a>
 <a class="ptag r" href="/wartung"><small>Thermenwartung</small><b>ab 129 €</b><span>inkl. Protokoll</span></a></div>
