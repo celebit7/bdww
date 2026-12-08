@@ -29,11 +29,11 @@ SVC = [  # slug, kurz, kicker, h1, lead, preise, foto, text1, text2, liste, faq,
   'Gastherme Berlin: Notdienst, Reparatur, Wartung','ab 129 €'),
  ('boiler-berlin','Boiler','Boiler und Speicher','Boiler und Warmwasserspeicher in Berlin',
   'Boiler heizt nicht mehr, tropft oder macht Geräusche? Wir reparieren, entkalken oder tauschen Ihren Warmwasserspeicher.',
-  ['Boiler entkalken ab 250 €','Boiler tauschen ab 299 €'],'sanitaer',
+  ['Boiler entkalken ab 250 €','Boiler tauschen ab 700 € (nur Montage)'],'sanitaer',
   'Ob kleiner Untertischspeicher in der Küche oder großer Wandspeicher im Bad: Wir prüfen Heizstab, Thermostat, Sicherheitsventil und Anode und sagen Ihnen ehrlich, ob sich die Reparatur noch lohnt.',
   'Lohnt sie sich nicht, bekommen Sie ein Angebot für ein neues Gerät mit Montage. Den alten Boiler nehmen wir mit.',
   ['Boiler reparieren','Entkalken und Anode tauschen','Heizstab und Thermostat tauschen','Sicherheitsventil erneuern','Neuen Boiler montieren','Untertischspeicher in Küche und Bad','Altgerät entsorgen','Prüfprotokoll'],
-  [('Was kostet ein neuer Boiler mit Montage?','Die Montage beginnt ab 299 €. Das Gerät richtet sich nach Größe und Leistung, Sie bekommen vorher ein Angebot.'),
+  [('Was kostet ein neuer Boiler mit Montage?','Die Montage kostet ab 700 €, das Gerät kommt dazu. Das Gerät richtet sich nach Größe und Leistung, Sie bekommen vorher ein Angebot.'),
    ('Lohnt sich Entkalken?','Ja, wenn der Boiler noch intakt ist. Kalk kostet Strom und verkürzt die Lebensdauer. Entkalken gibt es ab 250 €.')],
   'Boiler Berlin: Reparatur, Entkalken, Austausch','ab 149 €'),
  ('durchlauferhitzer-berlin','Durchlauferhitzer','Durchlauferhitzer','Durchlauferhitzer tauschen in Berlin',
@@ -140,7 +140,7 @@ TRUST = '''<section class="band dark"><div class="wrap">
 PRICE_BLOCK = '''<section class="band mist" id="preise"><div class="wrap split">
 <div><p class="kick">Preisgarantie</p><h2>Sie kennen den Preis, bevor wir anfangen</h2>
 <p class="lead" style="margin-top:14px">Ab-Preise sind Mindestpreise für den beschriebenen Umfang. Alles darüber rechnen wir nach tatsächlicher Arbeitszeit ab und nennen Ihnen den Gesamtpreis vor Arbeitsbeginn. Wird es teurer, fragen wir vorher.</p>
-<ul class="ticks"><li>Thermen- und Heizungsnotdienst ab 149 €</li><li>Thermenwartung ab 129 €</li><li>Durchlauferhitzer tauschen ab 380 €, 0 € Anfahrt</li><li>Boiler entkalken ab 250 €, tauschen ab 299 €</li><li>Öfen und Nachtspeicher ab 149 €</li></ul>
+<ul class="ticks"><li>Thermen- und Heizungsnotdienst ab 149 €</li><li>Thermenwartung ab 129 €</li><li>Durchlauferhitzer tauschen ab 380 €, 0 € Anfahrt</li><li>Boiler entkalken ab 250 €, tauschen ab 700 € (nur Montage)</li><li>Öfen und Nachtspeicher ab 149 €</li></ul>
 <p style="font-size:15px;color:var(--mut);margin-top:16px">Alle Preise inkl. 19 % MwSt. Im Notdienst zählen An- und Abfahrt als Fahrzeit. Abends, nachts, am Wochenende und an Feiertagen kommen Zuschläge dazu. Geräte und Material extra.</p></div>
 <div class="bill desk"><span class="stamp">Musterrechnung</span><h3 style="margin-bottom:10px">Durchlauferhitzer tauschen</h3><table>
 <tr><td>Montage und Prüfung am vorhandenen Anschluss (bis 60 Min.)</td><td>319,33 €</td></tr><tr><td>Anfahrt Berlin</td><td>0,00 €</td></tr><tr><td>Netto</td><td>319,33 €</td></tr><tr><td>19 % MwSt.</td><td>60,67 €</td></tr><tr class="sum"><td>Gesamt</td><td>380,00 €</td></tr></table>
