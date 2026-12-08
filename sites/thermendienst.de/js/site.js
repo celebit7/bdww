@@ -72,14 +72,15 @@ if(calc){
 /* Fehlercode-Finder */
 
 var fc=$('#fc');
+var NE=function(h){return Array.isArray(h)?{bedeutung:h[0],kunde:h[1],gas:h[2],ursachen:[],loesung:''}:h};
 if(fc){
   var bs=$('#fc-brand',fc),ss=$('#fc-serie',fc),cs=$('#fc-code',fc),o=$('.fc-res',fc),D=null,norm=function(x){return String(x).replace(/[\s.]/g,'').toUpperCase()};
   var fill=function(){var b=D[bs.value]||{};ss.innerHTML='<option value="">Alle Serien</option>'+(b.series||[]).map(function(x){return '<option>'+esc(x)+'</option>'}).join('');
-    var ks=Object.keys(b.codes||{});cs.innerHTML='<option value="">Code wählen ('+ks.length+')</option>'+ks.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+' – '+esc(b.codes[c][0])+'</option>'}).join('');
+    var ks=Object.keys(b.codes||{});cs.innerHTML='<option value="">Code wählen ('+ks.length+')</option>'+ks.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+' – '+esc(NE(b.codes[c]).bedeutung)+'</option>'}).join('');
     $('.fc-where',fc).textContent=b.where||'';o.hidden=true};
-  var show=function(c){var b=D[bs.value];if(!b||!c){o.hidden=true;return}var key=Object.keys(b.codes).filter(function(k){return norm(k)===norm(c)})[0];var h=key&&b.codes[key];o.hidden=false;
+  var show=function(c){var b=D[bs.value];if(!b||!c){o.hidden=true;return}var key=Object.keys(b.codes).filter(function(k){return norm(k)===norm(c)})[0];var h=key&&NE(b.codes[key]);o.hidden=false;
     var send='<a class="btn btn-fire" href="#fc-anfrage" data-take>Mit diesem Code an Meister senden</a><a class="btn btn-line" href="'+TEL+'">Anrufen</a>';
-    o.innerHTML=h?'<div class="lcd" aria-hidden="true"><span>'+esc(key)+'</span></div><h3>'+esc(bs.value)+' '+esc(key)+': '+esc(h[0])+'</h3><p>'+esc(h[1])+'</p>'+(h[2]?'<p class="warn">Bei Gasgeruch: nichts schalten, Fenster auf, Haus verlassen, 112 rufen.</p>':'')+'<div class="btns">'+send+'</div>'
+    o.innerHTML=h?'<div class="lcd" aria-hidden="true"><span>'+esc(key)+'</span></div><h3>'+esc(bs.value)+' '+esc(key)+': '+esc(h.bedeutung)+'</h3><p><b>Selbst prüfen:</b> '+esc(h.kunde)+'</p>'+((h.ursachen&&h.ursachen.length)?'<p><b>Mögliche Ursachen:</b> '+h.ursachen.map(esc).join(', ')+'</p>':'')+(h.gas?'<p class="warn">Bei Gasgeruch: nichts schalten, Fenster auf, Haus verlassen, 112 rufen.</p>':'')+'<div class="btns">'+send+'</div>'
       :'<h3>Code '+esc(c)+' ist hier nicht gelistet</h3><p>Senden Sie uns Marke, Serie und Code. Ein Meister sagt Ihnen kostenlos, was los ist.</p><div class="btns">'+send+'</div>';
     var t=$('[data-take]',o);t.addEventListener('click',function(){var f=$('form[data-fc]');if(!f)return;$('[name=marke]',f).value=bs.value;$('[name=fehlercode]',f).value=key||c;$('[name=modell]',f).value=ss.value||''})};
   fetch('/js/fehlercodes.json').then(function(r){return r.json()}).then(function(j){D=j.brands;bs.innerHTML=Object.keys(D).map(function(b){return '<option>'+esc(b)+'</option>'}).join('');
