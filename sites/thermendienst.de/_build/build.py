@@ -5,7 +5,7 @@ import os, html, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = 'https://www.thermendienst.de'
 TEL, TELH = 'tel:+493045977067', '030 4597 7067'
-WA, WAH = 'https://wa.me/4915754481414', '0157 5448 1414'
+WA, WAH = 'https://wa.me/4915161279874', '0151 6127 9874'
 MAIL = 'service@thermendienst.de'
 FIRMA = 'Hauptstadt Haustechniker GmbH'
 HERO = '/assets/img/meister.webp'  # altes Meister-Foto (Reserve)
