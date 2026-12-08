@@ -45,7 +45,7 @@ var CALC={
   dle:['ab','380 €','Montage und Prüfung am vorhandenen Anschluss, bis 60 Min. Arbeitszeit. 0 € Anfahrt. Gerät extra. Gesamtpreis vor Arbeitsbeginn.'],
   bk:['ab','250 €','Reinigen, Anode und Sicherheitsventil prüfen.'],
   bt:['ab','700 €','Nur Montage, Gerät extra. Das Gerät richtet sich nach Größe, Sie bekommen vorher ein Angebot.'],
-  of:['ab','149 €','Laderegler, Heizelemente, Thermostat. Gesamtpreis vor Arbeitsbeginn.'],
+  of:['ab','399 €','Preis auf Anfrage, je nach Modell. Gesamtpreis vor Arbeitsbeginn.'],
   ang:['Angebot','0 €','Besichtigung und schriftliches Angebot sind kostenlos.']
  }
 };
