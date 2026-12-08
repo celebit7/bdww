@@ -64,7 +64,7 @@ ETA_FAQ = ('Wie schnell sind Sie da?','Im Notfall sind wir ab 30 Minuten vor Ort
 THEMEN = ['Gastherme','Boiler','Durchlauferhitzer','Heizung','Öfen','Notdienst oder Schaden','Anfrage als Hausverwaltung','Gewerbe oder Bauprojekt']
 
 def ph(img, alt=''):
-    return f'<div class="ph"><img src="/img/{img}.webp" alt="{html.escape(alt)}" loading="lazy" onerror="this.remove()"></div>'
+    return f'<div class="ph"><img src="/assets/img/{img}.webp" alt="{html.escape(alt)}" loading="lazy" onerror="this.remove()"></div>'
 
 def page(path, title, desc, body, active='', noindex=False, schema=None):
     nav = [('/#leistungen','Leistungen'),('/#preise','Preise'),('/fehlercode','Fehlercode'),('/termin','Termin'),('/wartungsabo','Wartungs-Abo'),('/status','Status')]
