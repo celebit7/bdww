@@ -254,3 +254,4 @@ input::placeholder,textarea::placeholder{color:#7d7972}
 @media(max-width:560px){.tools2{grid-template-columns:1fr}.fcs-bar{padding-left:16px}.fcs-bar input{font-size:16px}.fcs-go{padding:12px 16px}.fcs-chips{justify-content:flex-start}}
 footer .wrap.fcfoot{display:block}
 @media(max-width:640px){.desk{display:block}.desk .tools2{display:none}.desk .dk-h p:last-child{display:none}}
+footer .ff .btn{display:inline-flex;padding:13px 22px}footer .ff .btn-wa:hover,footer .ff .btn-fire:hover{color:#fff}footer .ff-r a{display:inline}
