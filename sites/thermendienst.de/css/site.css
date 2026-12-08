@@ -252,3 +252,5 @@ input::placeholder,textarea::placeholder{color:#7d7972}
 .t2 b{display:block;font-size:16px}.t2 small{display:block;color:#a9a59e;font-size:13.5px;margin-top:2px;line-height:1.35}
 @media(max-width:900px){.tools2{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.tools2{grid-template-columns:1fr}.fcs-bar{padding-left:16px}.fcs-bar input{font-size:16px}.fcs-go{padding:12px 16px}.fcs-chips{justify-content:flex-start}}
+footer .wrap.fcfoot{display:block}
+@media(max-width:640px){.desk{display:block}.desk .tools2{display:none}.desk .dk-h p:last-child{display:none}}
