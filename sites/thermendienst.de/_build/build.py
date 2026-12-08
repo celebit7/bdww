@@ -37,15 +37,15 @@ SVC = [  # slug, kurz, kicker, h1, lead, preise, foto, text1, text2, liste, faq,
    ('Lohnt sich Entkalken?','Ja, wenn der Boiler noch intakt ist. Kalk kostet Strom und verkürzt die Lebensdauer. Entkalken gibt es ab 149 €.')],
   'Boiler Berlin: Reparatur, Entkalken, Austausch','ab 149 €'),
  ('durchlauferhitzer-berlin','Durchlauferhitzer','Durchlauferhitzer','Durchlauferhitzer tauschen in Berlin',
-  'Wasser bleibt kalt, Sicherung fliegt oder der Durchlauferhitzer tropft? Unsere Elektromeister tauschen ihn zum Festpreis.',
-  ['Durchlauferhitzer tauschen 199 € Festpreis','0 € Anfahrt'],'durchlauferhitzer',
+  'Wasser bleibt kalt, Sicherung fliegt oder der Durchlauferhitzer tropft? Unsere Elektromeister tauschen ihn sauber und sicher.',
+  ['Durchlauferhitzer tauschen ab 249 €','0 € Anfahrt'],'durchlauferhitzer',
   'Ein Durchlauferhitzer hängt am Starkstrom. Den Anschluss darf nur ein eingetragener Elektrofachbetrieb machen. Wir sind Elektro-Meisterbetrieb und prüfen Leitung, Absicherung und Anschluss, bevor das neue Gerät läuft.',
-  'Der Austausch kostet 199 € als Festpreis für Montage und Prüfung an einem vorhandenen Anschluss, ohne Anfahrtskosten in Berlin. Das Gerät besorgen wir auf Wunsch gleich mit oder montieren Ihres.',
+  'Der Austausch kostet ab 249 € für Montage und Prüfung an einem vorhandenen, intakten Anschluss, ohne Anfahrtskosten in Berlin. Den Gesamtpreis nennen wir vor Arbeitsbeginn. Das Gerät besorgen wir auf Wunsch gleich mit oder montieren Ihres.',
   ['Durchlauferhitzer austauschen','Fehlersuche und Reparatur','Elektronischen Durchlauferhitzer nachrüsten','Gas-Durchlauferhitzer (Gastherme) reparieren','Starkstromanschluss prüfen','Absicherung und Leitung prüfen','Altgerät entsorgen','Prüfprotokoll für Vermieter'],
-  [('Was kostet der Austausch eines Durchlauferhitzers?','199 € Festpreis für Montage und Prüfung an einem vorhandenen, intakten Anschluss mit bis zu 60 Minuten Arbeitszeit. 0 € Anfahrt in Berlin. Das Gerät kommt dazu.'),
+  [('Was kostet der Austausch eines Durchlauferhitzers?','Ab 249 € für Montage und Prüfung an einem vorhandenen, intakten Anschluss mit bis zu 60 Minuten Arbeitszeit. 0 € Anfahrt in Berlin. Das Gerät kommt dazu. Muss Leitung oder Absicherung erneuert werden, nennen wir den Preis vorher.'),
    ('Darf ich den Durchlauferhitzer selbst anschließen?','Nein. Der Anschluss an Starkstrom ist Sache eines eingetragenen Elektrofachbetriebs. Sonst riskieren Sie Brand und Versicherungsschutz.'),
    ('Bringen Sie das Gerät mit?','Auf Wunsch ja. Wir empfehlen ein elektronisch geregeltes Gerät, das spart Strom.')],
-  'Durchlauferhitzer Berlin: Austausch 199 € Festpreis','199 € fest'),
+  'Durchlauferhitzer Berlin: Austausch ab 249 €','ab 249 €'),
  ('heizung-berlin','Heizung','Heizung','Heizung reparieren in Berlin',
   'Heizung kalt, Heizkörper gluckern oder Druck weg? Wir bringen Ihre Heizung schnell wieder zum Laufen.',
   ['Heizungsnotdienst ab 149 €','Wartung ab 129 €'],'heizung',
@@ -139,11 +139,11 @@ TRUST = '''<section class="band dark"><div class="wrap">
 
 PRICE_BLOCK = '''<section class="band mist" id="preise"><div class="wrap split">
 <div><p class="kick">Preisgarantie</p><h2>Sie kennen den Preis, bevor wir anfangen</h2>
-<p class="lead" style="margin-top:14px">Festpreise gelten wie angegeben. Alles andere rechnen wir nach tatsächlicher Arbeitszeit ab und nennen Ihnen den Gesamtpreis vor Arbeitsbeginn. Wird es teurer, fragen wir vorher.</p>
-<ul class="ticks"><li>Thermen- und Heizungsnotdienst ab 149 €</li><li>Thermenwartung ab 129 €</li><li>Durchlauferhitzer tauschen 199 € Festpreis, 0 € Anfahrt</li><li>Boiler entkalken ab 149 €, tauschen ab 299 €</li><li>Öfen und Nachtspeicher ab 149 €</li></ul>
+<p class="lead" style="margin-top:14px">Ab-Preise sind Mindestpreise für den beschriebenen Umfang. Alles darüber rechnen wir nach tatsächlicher Arbeitszeit ab und nennen Ihnen den Gesamtpreis vor Arbeitsbeginn. Wird es teurer, fragen wir vorher.</p>
+<ul class="ticks"><li>Thermen- und Heizungsnotdienst ab 149 €</li><li>Thermenwartung ab 129 €</li><li>Durchlauferhitzer tauschen ab 249 €, 0 € Anfahrt</li><li>Boiler entkalken ab 149 €, tauschen ab 299 €</li><li>Öfen und Nachtspeicher ab 149 €</li></ul>
 <p style="font-size:15px;color:var(--mut);margin-top:16px">Alle Preise inkl. 19 % MwSt. Im Notdienst zählen An- und Abfahrt als Fahrzeit. Abends, nachts, am Wochenende und an Feiertagen kommen Zuschläge dazu. Geräte und Material extra.</p></div>
 <div class="bill desk"><span class="stamp">Musterrechnung</span><h3 style="margin-bottom:10px">Durchlauferhitzer tauschen</h3><table>
-<tr><td>Montage und Prüfung am vorhandenen Anschluss (bis 60 Min.)</td><td>167,23 €</td></tr><tr><td>Anfahrt Berlin</td><td>0,00 €</td></tr><tr><td>Netto</td><td>167,23 €</td></tr><tr><td>19 % MwSt.</td><td>31,77 €</td></tr><tr class="sum"><td>Gesamt</td><td>199,00 €</td></tr></table>
+<tr><td>Montage und Prüfung am vorhandenen Anschluss (bis 60 Min.)</td><td>209,24 €</td></tr><tr><td>Anfahrt Berlin</td><td>0,00 €</td></tr><tr><td>Netto</td><td>209,24 €</td></tr><tr><td>19 % MwSt.</td><td>39,76 €</td></tr><tr class="sum"><td>Gesamt</td><td>249,00 €</td></tr></table>
 <p style="font-size:14px;color:var(--mut);margin:12px 0 0">Gerät nach Wahl zusätzlich. Keine versteckten Posten.</p></div>
 </div></section>'''
 
@@ -160,7 +160,7 @@ def build():
 <p class="lead">Gasthermen, Boiler, Durchlauferhitzer, Heizungen und Öfen. Reparatur, Wartung und Austausch vom Meisterbetrieb, in allen Berliner Bezirken.</p>
 <div class="btns ctr"><a class="btn btn-fire" href="#calc">Preis berechnen</a><a class="btn btn-line" href="{TEL}"><span class="dot"></span>030 4597 7067</a><a class="btn btn-line" href="{WA}">Foto per WhatsApp</a></div></div>
 <div class="stage"><video class="v1" muted playsinline autoplay preload="auto" poster="{CREW_POSTER}" aria-label="Drei Meister mit Durchlauferhitzer, Gastherme und Warmwasserspeicher"><source src="/assets/video/hero-aktion.mp4" type="video/mp4"><source src="{CREW_AKTION}" type="video/mp4"></video><video class="v2" muted playsinline loop preload="auto" aria-hidden="true"><source src="/assets/video/hero-loop.mp4" type="video/mp4"><source src="{CREW_LOOP}" type="video/mp4"></video>
-<a class="ptag l" href="/durchlauferhitzer-berlin"><small>Durchlauferhitzer tauschen</small><b>199 €</b><span>Festpreis · Anfahrt 0 €</span></a>
+<a class="ptag l" href="/durchlauferhitzer-berlin"><small>Durchlauferhitzer tauschen</small><b>ab 249 €</b><span>Anfahrt 0 € · Gerät extra</span></a>
 <a class="ptag r" href="/wartung"><small>Thermenwartung</small><b>ab 129 €</b><span>inkl. Protokoll</span></a></div>
 <div class="claims"><span>✓ Elektro- und Gas-Meister</span><span>✓ Preis vor Arbeitsbeginn</span><span>✓ Ab 30 Min. vor Ort</span><span>✓ Kein Callcenter</span></div>
 <script>(()=>{{const f=document.querySelector('.stage'),a=f.querySelector('.v1'),b=f.querySelector('.v2');if(matchMedia('(prefers-reduced-motion: reduce)').matches){{a.removeAttribute('autoplay');a.pause();return}}a.addEventListener('ended',()=>{{b.currentTime=0;b.play().then(()=>f.classList.add('looping')).catch(()=>{{}})}});}})()</script></section>
@@ -187,7 +187,7 @@ def build():
 <a class="tool" href="/wartungsabo"><i>🛡️</i><h3>Wartungs-Abo</h3><p>Jährliche Wartung automatisch, Vorrang im Notdienst.</p><b>ab 12,90 € mtl. →</b></a></div></div></section>
 <section class="band mist"><div class="wrap split"><div><p class="kick">Fragen</p><h2>Kurz beantwortet</h2><p class="lead" style="margin-top:14px">Für Hausverwaltungen gibt es <a href="/hausverwaltungen">Rahmenverträge mit festen Preisen</a>.</p></div><div>{faq(home_faq)}</div></div></section>
 {form()}{CTA}'''
-    out['index'] = page('index','Thermen-Notdienst Berlin: Preis in 10 Sekunden','Gastherme, Boiler, Durchlauferhitzer, Heizung und Öfen in Berlin. Meisterbetrieb, Preis vor Arbeitsbeginn, 24/7 Notdienst ab 30 Min. vor Ort. Durchlauferhitzer-Tausch 199 € Festpreis.', body, schema=[BUSINESS, faq_schema([(q, a.split('<')[0]) for q,a in home_faq])])
+    out['index'] = page('index','Thermen-Notdienst Berlin: Preis in 10 Sekunden','Gastherme, Boiler, Durchlauferhitzer, Heizung und Öfen in Berlin. Meisterbetrieb, Preis vor Arbeitsbeginn, 24/7 Notdienst ab 30 Min. vor Ort. Durchlauferhitzer-Tausch ab 249 €.', body, schema=[BUSINESS, faq_schema([(q, a.split('<')[0]) for q,a in home_faq])])
 
     # Leistungsseiten
     for s in SVC:
@@ -315,7 +315,7 @@ def build():
 <h2>Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem können Sie sich bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit beschweren.</p>''')
     legal('agb','Allgemeine Geschäftsbedingungen', f'''<p>Stand: Dezember 2026. Anbieter: {FIRMA}, [Anschrift], Berlin („wir“).</p>
 <h2>1. Geltung</h2><p>Diese AGB gelten für Reparatur-, Wartungs- und Montageaufträge sowie für das Wartungs-Abo, die über diese Website, telefonisch oder per WhatsApp vereinbart werden.</p>
-<h2>2. Preise</h2><p>Alle Preise sind Endpreise inkl. 19 % MwSt. Festpreise gelten für den beschriebenen Umfang. Alle anderen Arbeiten berechnen wir nach tatsächlicher Arbeitszeit vor Ort. Im Notdienst zählen An- und Abfahrt als Fahrzeit. Abends, nachts, am Wochenende und an Feiertagen kommen Zuschläge dazu. Material, Ersatzteile und Geräte berechnen wir gesondert. Den voraussichtlichen Gesamtpreis nennen wir vor Arbeitsbeginn. Wird absehbar, dass er überschritten wird, holen wir vorher Ihre Zustimmung ein.</p>
+<h2>2. Preise</h2><p>Alle Preise sind Endpreise inkl. 19 % MwSt. Ab-Preise gelten für den beschriebenen Umfang. Alle anderen Arbeiten berechnen wir nach tatsächlicher Arbeitszeit vor Ort. Im Notdienst zählen An- und Abfahrt als Fahrzeit. Abends, nachts, am Wochenende und an Feiertagen kommen Zuschläge dazu. Material, Ersatzteile und Geräte berechnen wir gesondert. Den voraussichtlichen Gesamtpreis nennen wir vor Arbeitsbeginn. Wird absehbar, dass er überschritten wird, holen wir vorher Ihre Zustimmung ein.</p>
 <h2>3. Wartungs-Abo</h2><p>(1) Das Abo umfasst die im gewählten Tarif genannten Leistungen für ein Gerät an einer Adresse in Berlin. Basis 12,90 €, Plus 19,90 €, Komplett 29,90 € pro Monat.<br>(2) Der Vertrag kommt zustande, wenn wir Ihre Bestellung schriftlich oder per E-Mail bestätigen.<br>(3) Die Mindestlaufzeit beträgt 12 Monate ab Vertragsbeginn. Danach läuft der Vertrag auf unbestimmte Zeit und ist mit einer Frist von einem Monat kündbar. Das Recht zur außerordentlichen Kündigung bleibt unberührt.<br>(4) Kündigen können Sie in Textform (E-Mail), telefonisch bestätigt oder online über die Schaltfläche „<a href="/kuendigen">Verträge hier kündigen</a>“.<br>(5) Der Beitrag wird monatlich im Voraus fällig. Die Zahlungsweise vereinbaren wir bei der Bestätigung.<br>(6) Nicht abgerufene Wartungen verfallen nicht innerhalb der Laufzeit, werden aber nicht erstattet.<br>(7) Ist eine Anlage nicht mehr sicher wartbar, informieren wir Sie. Beide Seiten können das Abo dann für dieses Gerät außerordentlich kündigen.</p>
 <h2>4. Termine</h2><p>Online gebuchte Termine sind Anfragen. Verbindlich werden sie mit unserer Bestätigung. Angaben „ab 30 Min. vor Ort“ sind Erfahrungswerte und keine Zusage.</p>
 <h2>5. Zahlung</h2><p>Rechnungen sind ohne Abzug sofort fällig, soweit nichts anderes vereinbart ist.</p>
