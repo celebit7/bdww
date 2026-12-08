@@ -115,6 +115,25 @@ def form(title='Jetzt Anfrage senden', thema='', intro=''):
 <button class="btn btn-fire full" type="submit">Anfrage senden</button><div class="msg" hidden></div>
 </form></div></section>'''
 
+FC_BRANDS = ['Vaillant','Junkers / Bosch','Viessmann','Buderus','Wolf','Brötje','Remeha','Stiebel Eltron','AEG','Clage','Andere']
+def fc_form(marke='', code='', title='Fehlercode an uns senden'):
+    bo = ''.join(f'<option{" selected" if b==marke else ""}>{b}</option>' for b in FC_BRANDS)
+    return f'''<section class="band" id="fc-anfrage"><div class="wrap split">
+<div><p class="kick">Code-Check vom Meister</p><h2>{title}</h2><p class="lead" style="margin-top:14px">Marke, Serie und Fehlercode eintragen. Ein Meister schaut drauf und meldet sich mit Einschätzung und Preis. Kostenlos und unverbindlich.</p>
+<ul class="ticks"><li>Serie steht vorne auf dem Gerät oder auf dem Typenschild, z. B. ecoTEC plus, Cerapur, Vitodens</li><li>Den Code genau so abschreiben, wie er im Display steht, z. B. F.28 oder 6A</li><li>Foto vom Display? Einfach per WhatsApp senden</li></ul></div>
+<form class="f" data-send data-fc action="/api/anfrage.php" method="post">
+<label>Marke<select name="marke" required><option value="">Bitte wählen</option>{bo}</select></label>
+<label>Serie / Modell<input name="modell" placeholder="z. B. ecoTEC plus VCW 246" autocomplete="off"></label>
+<label>Fehlercode im Display<input name="fehlercode" value="{code}" placeholder="z. B. F.28" autocomplete="off" required></label>
+<label>PLZ<input name="plz" inputmode="numeric" autocomplete="postal-code" maxlength="5"></label>
+<label>Name<input name="name" autocomplete="name" required></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+<label class="full">Was passiert genau? (optional)<textarea name="nachricht" rows="3" placeholder="z. B. kein warmes Wasser, Heizung kalt, Code kommt nach Entstören wieder"></textarea></label>
+<input type="hidden" name="thema" value="Fehlercode">
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk full"><input type="checkbox" name="datenschutz" value="1" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</span></label>
+<button class="btn btn-fire" type="submit">Code an Meister senden</button><a class="btn btn-wa fc-wa" href="{WA}">Per WhatsApp senden</a><div class="msg" hidden></div>
+</form></div></section>'''
+
 CTA = f'''<section class="band" style="padding-top:0"><div class="wrap"><div class="cta"><div><h2>Problem jetzt lösen lassen</h2><p>Rund um die Uhr erreichbar, ab 30 Min. vor Ort.</p></div>
 <div class="btns"><a class="btn btn-white" href="{TEL}">Anrufen {TELH}</a><a class="btn btn-line" href="/termin">Termin buchen</a></div></div></div></section>'''
 
@@ -231,9 +250,9 @@ def build():
 
     # Fehlercode
     body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Fehlercode-Finder</p><h1>Was bedeutet der Code an meiner Therme?</h1><p class="lead">Marke wählen, Code eingeben. Sie sehen sofort, was er bedeutet, was Sie selbst prüfen können und wann ein Fachbetrieb ran muss.</p></div></div></section>
-<section class="band"><div class="wrap" style="max-width:820px"><form class="fc f" id="fc"><label>Marke<select id="fc-brand"></select></label><label>Code im Display<input id="fc-code" placeholder="z. B. F.28" autocomplete="off"></label><button class="btn btn-fire full" type="submit">Code prüfen</button><div class="fc-res full" hidden></div></form>
+<section class="band"><div class="wrap" style="max-width:820px"><form class="fc f" id="fc"><label>Marke<select id="fc-brand"></select></label><label>Serie<select id="fc-serie"><option value="">Alle Serien</option></select></label><p class="fc-where full"></p><label class="full">Code aus der Liste wählen<select id="fc-code"><option value="">Lade Codes …</option></select></label><label class="full">oder Code eintippen<input id="fc-type" placeholder="z. B. F.28" autocomplete="off"></label><div class="fc-res full" hidden></div></form>
 <p class="gas"><b>Gasgeruch?</b> Keine Schalter, kein Licht, kein Handy im Raum. Fenster auf, Gashahn zu, Haus verlassen und von draußen 112 anrufen.</p>
-<p style="color:var(--mut);font-size:15px">Die Angaben sind allgemeine Hinweise der Hersteller-Codes und ersetzen keine Prüfung vor Ort. Gasgeräte dürfen nur Fachbetriebe öffnen.</p></div></section>{CTA}'''
+<p style="color:var(--mut);font-size:15px">Die Angaben sind allgemeine Hinweise der Hersteller-Codes und ersetzen keine Prüfung vor Ort. Gasgeräte dürfen nur Fachbetriebe öffnen.</p></div></section>{fc_form()}{CTA}'''
     out['fehlercode'] = page('fehlercode','Fehlercode Therme: Vaillant, Junkers, Viessmann, Buderus, Wolf','Fehlercode Ihrer Gastherme eingeben und sofort sehen, was er bedeutet: Vaillant F.28, Junkers EA, Viessmann F4 und mehr.', body, active='/fehlercode')
 
     # Termin
@@ -333,33 +352,36 @@ def build():
 
     # --- SEO: Fehlercode-Seiten je Marke und Code ---
     import re as _re
-    js = open(os.path.join(ROOT,'js','site.js'),encoding='utf-8').read()
-    blk = js[js.index('var FC={')+7:js.index('};',js.index('var FC={'))+1]
-    FCD = json.loads(_re.sub(r"'", '"', blk))
+    FCJ = json.load(open(os.path.join(ROOT,'_build','fehlercodes.json'),encoding='utf-8'))
+    with open(os.path.join(ROOT,'js','fehlercodes.json'),'w',encoding='utf-8') as f: json.dump(FCJ,f,ensure_ascii=False,separators=(',',':'))
+    FCD = {b:v['codes'] for b,v in FCJ['brands'].items()}
     def slug(t): return _re.sub(r'[^a-z0-9]+','-',t.lower().replace('ä','ae').replace('ö','oe').replace('ü','ue').replace('ß','ss')).strip('-')
     links = []
     for brand, codes in FCD.items():
-        bname = brand.replace('Junkers Bosch','Junkers/Bosch')
+        bname = brand; binfo = FCJ['brands'][brand]
         for code,(bed,tun,gas) in codes.items():
             sl = f'fehlercode-{slug(brand.split()[0])}-{slug(code)}'
+            if sl in out: continue
             links.append((bname,code,sl,bed))
             warn = '<p class="gas"><b>Gasgeruch?</b> Keine Schalter, kein Licht, kein Handy im Raum. Fenster auf, Gashahn zu, Haus verlassen und von draußen 112 anrufen.</p>' if gas else ''
             q = [(f'Was bedeutet {code} bei {bname}?', f'{bed}. {tun}'),
                  (f'Darf ich die {bname}-Therme bei {code} selbst reparieren?', 'Nein. Gasgeräte darf nur ein eingetragener Fachbetrieb öffnen. Entstören und Wasserdruck prüfen dürfen Sie selbst.'),
                  (f'Was kostet die Reparatur bei {code}?', 'Der Notdienst beginnt ab 149 €. Den Gesamtpreis nennen wir vor Arbeitsbeginn. Schicken Sie vorher gern ein Foto vom Display per WhatsApp.'),
                  ETA_FAQ]
-            body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Fehlercode {bname}</p><h1>{bname} {code}: {bed}</h1><p class="lead">Was der Code {code} an Ihrer {bname}-Therme bedeutet, was Sie selbst prüfen können und wann ein Meister kommen sollte.</p></div></div></section>
+            body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Fehlercode {bname}</p><h1>{bname} {code}: {bed}</h1><p class="lead">Was der Code {code} an Ihrer {bname}-Therme bedeutet, was Sie selbst prüfen können und wann ein Meister kommen sollte.</p></div><div class="lcd big" aria-hidden="true"><small>{bname}</small><span>{code}</span></div></div></section>
 <section class="band"><div class="wrap" style="max-width:820px">
 <h2>Was bedeutet {code}?</h2><p>{bed}. Die Therme hat sich zur Sicherheit abgeschaltet oder meldet eine Störung. Das ist kein Grund zur Panik, sollte aber nicht dauerhaft ignoriert werden.</p>
+{('<p class="muted">Gilt für: '+', '.join(binfo.get('series',[]))+'. '+binfo.get('where','')+'</p>') if binfo.get('series') or binfo.get('where') else ''}
 <h2>Das können Sie selbst prüfen</h2><p>{tun}</p><p>Wichtig: Eine Therme nicht mehr als einmal entstören. Kommt der Code wieder, sucht die Elektronik einen echten Fehler. Mehrfaches Entstören kann Bauteile beschädigen.</p>
 {warn}
 <h2>Wann ein Fachbetrieb ran muss</h2><p>Kommt {code} nach dem Entstören zurück, bleibt die Heizung kalt oder fehlt warmes Wasser, kommen wir in ganz Berlin ab 30 Minuten vorbei. Unsere Meister kennen {bname}-Geräte und haben gängige Ersatzteile im Wagen.</p>
 <div class="btns" style="margin:22px 0"><a class="btn btn-fire" href="{TEL}">Meister anrufen</a><a class="btn btn-wa" href="{WA}?text=Fehlercode%20{code}%20bei%20{bname}">Foto vom Display senden</a></div>
 <h2>Häufige Fragen</h2>{faq(q)}
-<p style="margin-top:24px"><a href="/fehlercode">Anderen Code prüfen →</a></p></div></section>{CTA}'''
+<p style="margin-top:24px"><a href="/fehlercode">Anderen Code prüfen →</a></p></div></section>{fc_form(bname, code, f'{bname} {code}: Meister fragen')}{CTA}'''
             out[sl] = page(sl, f'{bname} Fehler {code}: {bed}', f'{bname}-Therme zeigt {code}? Bedeutung: {bed}. Was Sie selbst prüfen können und wann ein Meister in Berlin kommt.', body, active='/fehlercode', schema=[BUSINESS, faq_schema(q)])
-    lst = ''.join(f'<li><a href="/{sl}"><b>{b} {c}</b> – {d}</a></li>' for b,c,sl,d in links)
-    out['fehlercode'] = out['fehlercode'].replace('</div></section><section class="band" style="padding-top:0"><div class="wrap"><div class="cta">', f'<h2 style="margin-top:36px">Alle Codes im Überblick</h2><ul class="codes">{lst}</ul></div></section><section class="band" style="padding-top:0"><div class="wrap"><div class="cta">',1)
+    from itertools import groupby
+    lst = ''.join(f'<details class="cbrand"><summary>{b} <small>{len(g2)} Codes</small></summary><ul class="codes">'+''.join(f'<li><a href="/{sl}"><b>{c}</b> {d}</a></li>' for _,c,sl,d in g2)+'</ul></details>' for b,g2 in ((b,list(g)) for b,g in groupby(links,key=lambda x:x[0])))
+    out['fehlercode'] = out['fehlercode'].replace('</div></section><section class="band" style="padding-top:0"><div class="wrap"><div class="cta">', f'<h2 style="margin-top:36px">Alle Codes nach Marke</h2>{lst}</div></section><section class="band" style="padding-top:0"><div class="wrap"><div class="cta">',1)
 
     # --- SEO: Bezirksseiten ---
     BEZ = [('mitte','Mitte','Mitte, Moabit, Wedding und Gesundbrunnen','viele Altbauten mit Gasetagenheizung'),

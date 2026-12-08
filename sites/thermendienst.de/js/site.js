@@ -70,22 +70,32 @@ if(calc){
 }
 
 /* Fehlercode-Finder */
-var FC={
- 'Vaillant':{'F22':['Wassermangel, Anlagendruck zu niedrig','Druck am Manometer prüfen (Soll 1,2–2 bar). Nachfüllen nur, wenn Sie wissen wie.',0],'F28':['Keine Zündung beim Start','Ist der Gashahn offen? Einmal entstören. Kommt der Fehler wieder: Fachbetrieb.',1],'F29':['Flamme geht im Betrieb aus','Gashahn und Gaszähler prüfen. Nicht mehrfach entstören.',1],'F75':['Pumpe oder Drucksensor meldet keinen Druckanstieg','Druck prüfen, Heizung entlüften. Danach Fachbetrieb.',0],'F00':['Vorlauf-Temperaturfühler unterbrochen','Fühler oder Kabel defekt. Fachbetrieb nötig.',0],'F61':['Gasventil-Ansteuerung gestört','Bitte nicht selbst öffnen. Fachbetrieb nötig.',1]},
- 'Junkers Bosch':{'EA':['Keine Flamme erkannt','Gashahn prüfen, einmal entstören. Wiederholt: Fachbetrieb.',1],'E9':['Überhitzungsschutz ausgelöst','Druck zu niedrig oder Pumpe hängt. Fachbetrieb.',0],'CE':['Anlagendruck zu niedrig','Wasser nachfüllen auf 1,2–2 bar.',0],'C6':['Gebläse oder Luftdruckwächter','Abgasweg oder Gebläse prüfen lassen.',1],'A7':['Warmwasser-Fühler defekt','Fühler tauschen. Fachbetrieb.',0]},
- 'Viessmann':{'F4':['Kein Flammensignal','Gashahn prüfen, einmal entstören. Wiederholt: Fachbetrieb.',1],'F2':['Brenner zu heiß, Sicherheitsabschaltung','Nicht wiederholt entstören. Fachbetrieb.',1],'F9':['Gebläsedrehzahl zu niedrig','Gebläse prüfen lassen.',0]},
- 'Buderus':{'6A':['Keine Flammenbildung','Gashahn prüfen, einmal entstören. Wiederholt: Fachbetrieb.',1],'4C':['Sicherheits-Temperaturbegrenzer ausgelöst','Druck und Pumpe prüfen lassen.',0]},
- 'Wolf':{'4':['Keine Flammenbildung','Gashahn prüfen, einmal entstören. Wiederholt: Fachbetrieb.',1],'11':['Flammenvortäuschung','Elektronik oder Flammenüberwachung defekt. Fachbetrieb.',1]}
-};
+
 var fc=$('#fc');
 if(fc){
-  var bs=$('#fc-brand',fc);bs.innerHTML=Object.keys(FC).map(function(b){return '<option>'+b+'</option>'}).join('');
-  var go=function(e){if(e)e.preventDefault();var b=bs.value,c=$('#fc-code',fc).value.replace(/[\s.]/g,'').toUpperCase();var o=$('.fc-res',fc);if(!c){o.hidden=true;return}
-    var h=FC[b][c];o.hidden=false;
-    o.innerHTML=h?'<h3>'+esc(b)+' '+esc(c)+': '+esc(h[0])+'</h3><p>'+esc(h[1])+'</p>'+(h[2]?'<p class="warn">Bei Gasgeruch: nichts schalten, Fenster auf, Haus verlassen, 112 rufen.</p>':'')+'<div class="btns"><a class="btn btn-fire" href="'+TEL+'">Jetzt anrufen</a><a class="btn btn-line" href="/termin?thema='+encodeURIComponent('Fehlercode '+b+' '+c)+'">Termin buchen</a></div>'
-      :'<h3>Code '+esc(c)+' kennen wir hier noch nicht</h3><p>Schicken Sie uns ein Foto vom Display und vom Typenschild. Wir sagen Ihnen kostenlos, was los ist.</p><div class="btns"><a class="btn btn-wa" href="'+WA+'?text='+encodeURIComponent('Fehlercode '+b+' '+c)+'">Foto per WhatsApp</a><a class="btn btn-line" href="'+TEL+'">Anrufen</a></div>';
-  };
-  fc.addEventListener('submit',go);$('#fc-code',fc).addEventListener('input',function(){if(this.value.length>=2)go()});
+  var bs=$('#fc-brand',fc),ss=$('#fc-serie',fc),cs=$('#fc-code',fc),o=$('.fc-res',fc),D=null,norm=function(x){return String(x).replace(/[\s.]/g,'').toUpperCase()};
+  var fill=function(){var b=D[bs.value]||{};ss.innerHTML='<option value="">Alle Serien</option>'+(b.series||[]).map(function(x){return '<option>'+esc(x)+'</option>'}).join('');
+    var ks=Object.keys(b.codes||{});cs.innerHTML='<option value="">Code wählen ('+ks.length+')</option>'+ks.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+' – '+esc(b.codes[c][0])+'</option>'}).join('');
+    $('.fc-where',fc).textContent=b.where||'';o.hidden=true};
+  var show=function(c){var b=D[bs.value];if(!b||!c){o.hidden=true;return}var key=Object.keys(b.codes).filter(function(k){return norm(k)===norm(c)})[0];var h=key&&b.codes[key];o.hidden=false;
+    var send='<a class="btn btn-fire" href="#fc-anfrage" data-take>Mit diesem Code an Meister senden</a><a class="btn btn-line" href="'+TEL+'">Anrufen</a>';
+    o.innerHTML=h?'<div class="lcd" aria-hidden="true"><span>'+esc(key)+'</span></div><h3>'+esc(bs.value)+' '+esc(key)+': '+esc(h[0])+'</h3><p>'+esc(h[1])+'</p>'+(h[2]?'<p class="warn">Bei Gasgeruch: nichts schalten, Fenster auf, Haus verlassen, 112 rufen.</p>':'')+'<div class="btns">'+send+'</div>'
+      :'<h3>Code '+esc(c)+' ist hier nicht gelistet</h3><p>Senden Sie uns Marke, Serie und Code. Ein Meister sagt Ihnen kostenlos, was los ist.</p><div class="btns">'+send+'</div>';
+    var t=$('[data-take]',o);t.addEventListener('click',function(){var f=$('form[data-fc]');if(!f)return;$('[name=marke]',f).value=bs.value;$('[name=fehlercode]',f).value=key||c;$('[name=modell]',f).value=ss.value||''})};
+  fetch('/js/fehlercodes.json').then(function(r){return r.json()}).then(function(j){D=j.brands;bs.innerHTML=Object.keys(D).map(function(b){return '<option>'+esc(b)+'</option>'}).join('');
+    var q=new URLSearchParams(location.search);if(q.get('marke')&&D[q.get('marke')])bs.value=q.get('marke');fill();if(q.get('code')){cs.value=q.get('code');show(q.get('code'))}});
+  bs.addEventListener('change',fill);cs.addEventListener('change',function(){show(cs.value)});
+  var ci=$('#fc-type',fc);ci.addEventListener('input',function(){if(this.value.length>=1)show(this.value)});
+  fc.addEventListener('submit',function(e){e.preventDefault();show(ci.value||cs.value)});
+}
+/* Fehlercode-Formular: auch per WhatsApp */
+$$('form[data-fc]').forEach(function(f){var w=$('.fc-wa',f);if(w)w.addEventListener('click',function(e){e.preventDefault();var v=function(n){var x=$('[name='+n+']',f);return x?x.value:''};
+  location.href=WA+'?text='+encodeURIComponent('Fehlercode-Anfrage\nMarke: '+v('marke')+'\nSerie/Modell: '+v('modell')+'\nFehlercode: '+v('fehlercode')+'\nPLZ: '+v('plz')+'\nName: '+v('name')+(v('nachricht')?'\n'+v('nachricht'):''))})});
+
+/* Einblenden beim Scrollen */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  $$('main .band .wrap>*,main .card,main .tool,main .steps>div,main details,main .codes li,main .areas a,.ph-head .wrap>div').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
 }
 
 /* Termin buchen */

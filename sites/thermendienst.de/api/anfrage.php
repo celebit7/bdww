@@ -10,6 +10,11 @@ $d = [
   'tarif'=>clean($_POST['tarif']??'',40), 'adresse'=>clean($_POST['adresse']??'',160),
   'nachricht'=>mb_substr(trim(strip_tags((string)($_POST['nachricht']??''))),0,3000),
 ];
+$fc = ['marke'=>clean($_POST['marke']??'',60),'modell'=>clean($_POST['modell']??'',100),'fehlercode'=>clean($_POST['fehlercode']??'',30)];
+if ($fc['marke']!=='' || $fc['fehlercode']!=='') {
+  $d['thema'] = trim("Fehlercode {$fc['marke']} {$fc['fehlercode']}");
+  $d['nachricht'] = "Marke: {$fc['marke']}\nSerie/Modell: {$fc['modell']}\nFehlercode: {$fc['fehlercode']}\n".($d['nachricht']!==''?"\n".$d['nachricht']:'');
+}
 if ($d['name']==='' || $d['telefon']==='') $fail('Name und Telefon fehlen');
 if (empty($_POST['datenschutz'])) $fail('Bitte Datenschutz bestätigen');
 if ($d['tarif']!=='') { if (empty($_POST['agb'])) $fail('Bitte AGB und Widerrufsbelehrung bestätigen'); $d['thema']='Wartungs-Abo '.$d['tarif']; }
@@ -18,7 +23,7 @@ $code = '';
 try { $code = create_auftrag($d); } catch (Throwable $e) { error_log('auftrag: '.$e->getMessage()); } // E-Mail geht trotzdem raus
 $art = $d['tarif']!=='' ? 'ABO' : (stripos($d['thema'],'Kündigung')!==false ? 'KÜNDIGUNG' : ($d['termin']!=='' ? 'TERMIN' : 'Anfrage'));
 $text = "Webanfrage Hauptstadt Thermendienst ($art)\n\nCode: $code\nThema: {$d['thema']}\n".($d['tarif']?"Tarif: {$d['tarif']}\n":'')."Termin: {$d['termin']}\n\nName: {$d['name']}\nTelefon: {$d['telefon']}\nE-Mail: {$d['email']}\nPLZ: {$d['plz']}\n\nNachricht:\n{$d['nachricht']}\n\nZeit: ".date('d.m.Y H:i')."\nStatus ändern: https://www.thermendienst.de/monteur";
-$json = ['quelle'=>'thermendienst.de','betrieb'=>'Hauptstadt Haustechniker GmbH','art'=>$art,'code'=>$code,'name'=>$d['name'],'telefon'=>$d['telefon'],'email'=>$d['email'],'plz'=>$d['plz'],'leistung'=>$d['thema'],'termin'=>$d['termin'],'nachricht'=>$d['nachricht'],'zeit'=>date('c')];
+$json = ['quelle'=>'thermendienst.de','betrieb'=>'Hauptstadt Haustechniker GmbH','art'=>$art,'code'=>$code,'name'=>$d['name'],'telefon'=>$d['telefon'],'email'=>$d['email'],'plz'=>$d['plz'],'leistung'=>$d['thema'],'marke'=>$fc['marke'],'modell'=>$fc['modell'],'fehlercode'=>$fc['fehlercode'],'termin'=>$d['termin'],'nachricht'=>$d['nachricht'],'zeit'=>date('c')];
 $text .= "\n\n--- CELEBIT-DATEN (nicht ändern) ---\n".json_encode($json, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)."\n--- ENDE ---";
 $from = cfg('mail_from'); $h = "From: Hauptstadt Thermendienst <$from>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 if (filter_var($d['email'], FILTER_VALIDATE_EMAIL)) $h .= "Reply-To: {$d['email']}\r\n";
