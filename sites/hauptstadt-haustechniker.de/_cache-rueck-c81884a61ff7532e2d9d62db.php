@@ -6,10 +6,8 @@ $root = __DIR__; $bak = $root . '/_backup-wa-20261208'; $n = 0;
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($bak, FilesystemIterator::SKIP_DOTS));
 foreach ($it as $f) {
   $p = $f->getPathname(); $rel = substr($p, strlen($bak) + 1);
-  $base = basename($rel);
-  if (strpos($base, 'cache2-') !== 0) continue;
-  $ziel = $root . '/' . dirname($rel) . '/' . substr($base, 7);
-  $ziel = str_replace('/./', '/', $ziel);
+  if (strpos($rel, 'cache2-') !== 0) continue;
+  $ziel = $root . '/' . substr($rel, 7);
   copy($p, $ziel); $n++; echo "zurueck: " . substr($ziel, strlen($root) + 1) . "\n";
 }
 echo "fertig: $n\n";
