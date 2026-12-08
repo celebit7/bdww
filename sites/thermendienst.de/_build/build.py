@@ -4,7 +4,7 @@ Texte hier ändern, dann neu bauen. Kopf, Menü, Fuß und Handy-Leiste sind übe
 import os, html, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = 'https://www.thermendienst.de'
-TEL, TELH = 'tel:+493045977067', '030 4597 7067'
+TEL, TELH = 'tel:+493025559736', '030 2555 9736'
 WA, WAH = 'https://wa.me/493075666759', '030 7566 6759'
 MAIL = 'service@thermendienst.de'
 FIRMA = 'Hauptstadt Haustechniker GmbH'
@@ -124,7 +124,7 @@ def faq(items):
 def faq_schema(items):
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in items]}
 
-BUSINESS = {"@context":"https://schema.org","@type":"HVACBusiness","name":"Hauptstadt Thermendienst","url":DOMAIN,"telephone":"+49 30 45977067","priceRange":"€€","areaServed":"Berlin","openingHours":"Mo-Su 00:00-23:59","parentOrganization":{"@type":"Organization","name":FIRMA}}
+BUSINESS = {"@context":"https://schema.org","@type":"HVACBusiness","name":"Hauptstadt Thermendienst","url":DOMAIN,"telephone":"+49 30 25559736","priceRange":"€€","areaServed":"Berlin","openingHours":"Mo-Su 00:00-23:59","parentOrganization":{"@type":"Organization","name":FIRMA}}
 
 TRUST = '''<section class="band dark"><div class="wrap">
 <div class="head"><div><p class="kick">Warum wir</p><h2 style="color:#fff">Prüfen Sie uns, bevor Sie uns reinlassen</h2></div><p style="color:#b9b5ae">Ein echter Meisterbetrieb mit Eintrag bei der Handwerkskammer, festen Preisen und Nachweisen zu jedem Einsatz. Keine Vermittlung, kein Callcenter.</p></div>
