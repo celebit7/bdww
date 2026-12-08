@@ -255,3 +255,7 @@ input::placeholder,textarea::placeholder{color:#7d7972}
 footer .wrap.fcfoot{display:block}
 @media(max-width:640px){.desk{display:block}.desk .tools2{display:none}.desk .dk-h p:last-child{display:none}}
 footer .ff .btn{display:inline-flex;padding:13px 22px}footer .ff .btn-wa:hover,footer .ff .btn-fire:hover{color:#fff}footer .ff-r a{display:inline}
+.ff input::placeholder{text-transform:none;letter-spacing:0;font-family:Archivo,system-ui,sans-serif;color:#77736c}
+.ff input::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.45}
+@media(max-width:860px){.ff-btn{flex-direction:column}.ff-btn .btn{width:100%;justify-content:center}.ff-r .ff-x{display:flex;margin:10px 0 0}}
+@media(max-width:560px){.fcs-chips button:nth-of-type(n+4){display:none}}
