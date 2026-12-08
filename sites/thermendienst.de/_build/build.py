@@ -359,7 +359,11 @@ def build():
     links = []
     for brand, codes in FCD.items():
         bname = brand; binfo = FCJ['brands'][brand]
-        for code,(bed,tun,gas) in codes.items():
+        for code,ent in codes.items():
+            if isinstance(ent,list): ent={'bedeutung':ent[0],'kunde':ent[1],'gas':ent[2]}
+            bed,tun,gas = ent.get('bedeutung',''),ent.get('kunde',''),ent.get('gas',0)
+            urs,loe = ent.get('ursachen',[]) or [],ent.get('loesung','')
+            bed = bed.rstrip('.')
             sl = f'fehlercode-{slug(brand.split()[0])}-{slug(code)}'
             if sl in out: continue
             links.append((bname,code,sl,bed))
@@ -374,6 +378,7 @@ def build():
 {('<p class="muted">Gilt für: '+', '.join(binfo.get('series',[]))+'. '+binfo.get('where','')+'</p>') if binfo.get('series') or binfo.get('where') else ''}
 <h2>Das können Sie selbst prüfen</h2><p>{tun}</p><p>Wichtig: Eine Therme nicht mehr als einmal entstören. Kommt der Code wieder, sucht die Elektronik einen echten Fehler. Mehrfaches Entstören kann Bauteile beschädigen.</p>
 {warn}
+{('<h2>Mögliche Ursachen</h2><ul class="ticks">'+''.join(f'<li>{u}</li>' for u in urs)+'</ul>') if urs else ''}{('<h2>Was der Meister macht</h2><p>'+loe+'</p>') if loe else ''}
 <h2>Wann ein Fachbetrieb ran muss</h2><p>Kommt {code} nach dem Entstören zurück, bleibt die Heizung kalt oder fehlt warmes Wasser, kommen wir in ganz Berlin ab 30 Minuten vorbei. Unsere Meister kennen {bname}-Geräte und haben gängige Ersatzteile im Wagen.</p>
 <div class="btns" style="margin:22px 0"><a class="btn btn-fire" href="{TEL}">Meister anrufen</a><a class="btn btn-wa" href="{WA}?text=Fehlercode%20{code}%20bei%20{bname}">Foto vom Display senden</a></div>
 <h2>Häufige Fragen</h2>{faq(q)}
