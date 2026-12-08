@@ -8,6 +8,7 @@ TEL, TELH = 'tel:+493045977067', '030 4597 7067'
 WA, WAH = 'https://wa.me/4915754481414', '0157 5448 1414'
 MAIL = 'service@thermendienst.de'
 FIRMA = 'Hauptstadt Haustechniker GmbH'
+HERO = '/assets/img/meister.webp'  # Meister-Foto (von hauptstadt-haustechniker.de übernommen)
 ETA = '<p class="eta">ab 30 Min. vor Ort. Bei Verkehr, Baustellen oder gesperrten Straßen kann es länger dauern.</p>'
 LOGO = '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="url(#g)"/><path d="M17 6s6 5.5 6 11a6 6 0 0 1-12 0c0-2.4 1.2-4.2 2.4-5.4 0 2.4 1.2 3.6 2.4 3.6 0-3.6 1.2-6.6 1.2-9.2z" fill="#fff"/><defs><linearGradient id="g" x1="0" y1="0" x2="34" y2="34"><stop stop-color="#ff7a2f"/><stop offset="1" stop-color="#e83a10"/></linearGradient></defs></svg>'
 
@@ -151,10 +152,11 @@ def build():
         ('Dürfen Sie Durchlauferhitzer anschließen?','Ja. Als eingetragener Elektro-Meisterbetrieb schließen wir Starkstromgeräte an und prüfen Leitung und Absicherung.'),
         ETA_FAQ]
     body = f'''<section class="hero"><div class="wrap">
-<div><p class="kick">Meisterbetrieb · Berlin · 24/7</p><h1>Therme kaputt?<br><em>Preis in 10 Sekunden.</em></h1>
+<div><p class="kick"><img class="ava" src="{HERO}" alt="" width="44" height="44">Meisterbetrieb · Berlin · 24/7</p><h1>Therme kaputt?<br><em>Preis in 10 Sekunden.</em></h1>
 <p class="lead">Gasthermen, Boiler, Durchlauferhitzer, Heizungen und Öfen. Reparatur, Wartung und Austausch vom Meisterbetrieb, in allen Berliner Bezirken.</p>
 <div class="btns desk"><a class="btn btn-fire" href="{TEL}">Jetzt anrufen</a><a class="btn btn-line" href="{WA}">Foto per WhatsApp</a></div>
 <ul class="chips"><li>Preis vor Arbeitsbeginn</li><li>Ab 30 Min. vor Ort</li><li>Kein Callcenter</li></ul></div>
+<figure class="meister"><img src="{HERO}" alt="Meister von Hauptstadt Haustechniker vor einer Gastherme" width="720" height="960" fetchpriority="high"><figcaption><b>Ihr Meister kommt selbst</b>Heizung, Sanitär und Elektro im eigenen Betrieb</figcaption></figure>
 <div class="calc" id="calc"><h2>Was kostet meine Reparatur?</h2><p class="sub">Drei Klicks, ehrlicher Richtpreis inkl. MwSt.</p>
 <div class="step"><b>1. Gerät</b><div class="opts" id="c-dev"></div></div>
 <div class="step" id="s-iss"><b>2. Problem</b><div class="opts" id="c-iss"></div></div>
