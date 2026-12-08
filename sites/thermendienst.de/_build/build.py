@@ -10,7 +10,7 @@ MAIL = 'service@thermendienst.de'
 FIRMA = 'Hauptstadt Haustechniker GmbH'
 HERO = '/assets/img/meister.webp'  # Meister-Foto (von hauptstadt-haustechniker.de übernommen)
 ETA = '<p class="eta">ab 30 Min. vor Ort. Bei Verkehr, Baustellen oder gesperrten Straßen kann es länger dauern.</p>'
-LOGO = '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="url(#g)"/><path d="M17 6s6 5.5 6 11a6 6 0 0 1-12 0c0-2.4 1.2-4.2 2.4-5.4 0 2.4 1.2 3.6 2.4 3.6 0-3.6 1.2-6.6 1.2-9.2z" fill="#fff"/><defs><linearGradient id="g" x1="0" y1="0" x2="34" y2="34"><stop stop-color="#ff7a2f"/><stop offset="1" stop-color="#e83a10"/></linearGradient></defs></svg>'
+LOGO = '<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#ff5a1f"/><path d="M7 19 20 8l13 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 18v14M27 18v14M13 25h14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>'
 
 SVC = [  # slug, kurz, kicker, h1, lead, preise, foto, text1, text2, liste, faq, title
  ('gastherme-berlin','Gastherme','Therme und Warmwasser','Gastherme Reparatur und Wartung in Berlin',
