@@ -19,7 +19,7 @@ setTimeout(function(){cur.pause();var o=cur;cur=nxt;nxt=(cur===b)?b2:b;if(nxt.pr
 a.addEventListener('ended',function(){if(cur===a&&!busy){tick()}});
 
 /* ---- Effekt-Ebene (Videopixel 1920x1080) ---- */
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(window.matchMedia&&(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches||matchMedia('(max-width: 820px)').matches))return; /* Handy: kein Pixel-Effekt, Video laeuft fluessig */
 var R=[{k:'ce',x:200,y:770,w:660,h:190},{k:'gas',x:1060,y:750,w:600,h:200}];
 var Z={x:305,y:795,w:270,h:72}; /* Zone hinten links */
 R.forEach(function(r){var c=document.createElement('canvas');c.width=r.w;c.height=r.h;c.className='fx';c.style.cssText='position:absolute;pointer-events:none;z-index:1';st.insertBefore(c,b2.nextSibling);r.c=c;r.g=c.getContext('2d');
@@ -31,7 +31,7 @@ function place(){var vw=1920,vh=1080,W=a.clientWidth,H=a.clientHeight,k=Math.max
 R.forEach(function(r){var s=r.c.style;s.left=(ox+r.x*k)+'px';s.top=(oy+r.y*k)+'px';s.width=(r.w*k)+'px';s.height=(r.h*k)+'px'})}
 place();window.addEventListener('resize',place);
 var dead=false,t0=performance.now(),n1=0,n2=0;
-function loop(now){if(dead)return;requestAnimationFrame(loop);var v=cur;if(v.paused||v.readyState<2)return;
+var lastF=0;function loop(now){if(dead)return;requestAnimationFrame(loop);if(now-lastF<33)return;lastF=now;var v=cur;if(v.paused||v.readyState<2)return;
 var t=v.currentTime,first=false /* Zonen-Fix steckt jetzt im Video */,idle=(v!==a||t>=L-0.6);
 var T=(now-t0)/1000;
 /* Ceran atmet langsam (ca. 3,5 s), Flammen flackern unregelmäßig */
@@ -56,6 +56,6 @@ requestAnimationFrame(loop);
 
 /* Autostart absichern: iPhone (z. B. Stromsparmodus) startet sonst nicht. Bei erster Berührung/Scrollen starten. */
 (function(){var v=document.querySelector('.stage video');if(!v)return;v.muted=true;v.setAttribute('muted','');v.playsInline=true;v.removeAttribute('controls');
-function go(){if(v.paused&&!v.ended){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+function go(){if(v.paused&&!v.ended&&v.currentTime<1&&v.style.opacity!=='0'){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
 go();v.addEventListener('loadeddata',go);document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});
 ['touchstart','touchend','scroll','click','keydown'].forEach(function(e){window.addEventListener(e,function h(){go();if(!v.paused)window.removeEventListener(e,h)},{passive:true})});})();
