@@ -155,14 +155,16 @@ def build():
         ('Meine Therme zeigt einen Fehlercode. Was tun?','Code im <a href="/fehlercode">Fehlercode-Finder</a> eingeben oder ein Foto per WhatsApp schicken. Wir sagen Ihnen kostenlos, was los ist.'),
         ('Dürfen Sie Durchlauferhitzer anschließen?','Ja. Als eingetragener Elektro-Meisterbetrieb schließen wir Starkstromgeräte an und prüfen Leitung und Absicherung.'),
         ETA_FAQ]
-    body = f'''<section class="hero"><div class="wrap">
-<div><p class="kick">Meisterbetrieb · Berlin · 24/7</p><h1>Therme kaputt?<br><em>Preis in 10 Sekunden.</em></h1>
+    body = f'''<section class="hero h3"><div class="htop">
+<p class="pill">Meisterbetrieb · Berlin · 24/7</p><h1>Therme kaputt? <em>Preis in 10 Sekunden.</em></h1>
 <p class="lead">Gasthermen, Boiler, Durchlauferhitzer, Heizungen und Öfen. Reparatur, Wartung und Austausch vom Meisterbetrieb, in allen Berliner Bezirken.</p>
-<div class="btns desk"><a class="btn btn-fire" href="{TEL}">Jetzt anrufen</a><a class="btn btn-line" href="{WA}">Foto per WhatsApp</a></div>
-<ul class="chips"><li>Preis vor Arbeitsbeginn</li><li>Ab 30 Min. vor Ort</li><li>Kein Callcenter</li></ul>
-<figure class="crew"><video class="v1" muted playsinline autoplay preload="auto" poster="{CREW_POSTER}" aria-label="Drei Meister mit Durchlauferhitzer, Gastherme und Warmwasserspeicher"><source src="/assets/video/hero-aktion.mp4" type="video/mp4"><source src="{CREW_AKTION}" type="video/mp4"></video><video class="v2" muted playsinline loop preload="auto" aria-hidden="true"><source src="/assets/video/hero-loop.mp4" type="video/mp4"><source src="{CREW_LOOP}" type="video/mp4"></video><figcaption><b>Elektro, Gas, Wasser</b>Drei Meister, ein Betrieb</figcaption></figure>
-<script>(()=>{{const f=document.querySelector('.crew'),a=f.querySelector('.v1'),b=f.querySelector('.v2');if(matchMedia('(prefers-reduced-motion: reduce)').matches){{a.removeAttribute('autoplay');a.pause();return}}a.addEventListener('ended',()=>{{b.currentTime=0;b.play().then(()=>f.classList.add('looping')).catch(()=>{{}})}});}})()</script></div>
-<div class="calc" id="calc"><h2>Was kostet meine Reparatur?</h2><p class="sub">Drei Klicks, ehrlicher Richtpreis inkl. MwSt.</p>
+<div class="btns ctr"><a class="btn btn-fire" href="#calc">Preis berechnen</a><a class="btn btn-line" href="{TEL}"><span class="dot"></span>030 4597 7067</a><a class="btn btn-line" href="{WA}">Foto per WhatsApp</a></div></div>
+<div class="stage"><video class="v1" muted playsinline autoplay preload="auto" poster="{CREW_POSTER}" aria-label="Drei Meister mit Durchlauferhitzer, Gastherme und Warmwasserspeicher"><source src="/assets/video/hero-aktion.mp4" type="video/mp4"><source src="{CREW_AKTION}" type="video/mp4"></video><video class="v2" muted playsinline loop preload="auto" aria-hidden="true"><source src="/assets/video/hero-loop.mp4" type="video/mp4"><source src="{CREW_LOOP}" type="video/mp4"></video>
+<a class="ptag l" href="/durchlauferhitzer-berlin"><small>Durchlauferhitzer tauschen</small><b>199 €</b><span>Festpreis · Anfahrt 0 €</span></a>
+<a class="ptag r" href="/wartung"><small>Thermenwartung</small><b>ab 129 €</b><span>inkl. Protokoll</span></a></div>
+<div class="claims"><span>✓ Elektro- und Gas-Meister</span><span>✓ Preis vor Arbeitsbeginn</span><span>✓ Ab 30 Min. vor Ort</span><span>✓ Kein Callcenter</span></div>
+<script>(()=>{{const f=document.querySelector('.stage'),a=f.querySelector('.v1'),b=f.querySelector('.v2');if(matchMedia('(prefers-reduced-motion: reduce)').matches){{a.removeAttribute('autoplay');a.pause();return}}a.addEventListener('ended',()=>{{b.currentTime=0;b.play().then(()=>f.classList.add('looping')).catch(()=>{{}})}});}})()</script></section>
+<section class="band calcband"><div class="wrap"><div class="calc" id="calc"><h2>Was kostet meine Reparatur?</h2><p class="sub">Drei Klicks, ehrlicher Richtpreis inkl. MwSt.</p>
 <div class="step"><b>1. Gerät</b><div class="opts" id="c-dev"></div></div>
 <div class="step" id="s-iss"><b>2. Problem</b><div class="opts" id="c-iss"></div></div>
 <div class="step"><b>3. Wann?</b><div class="opts" id="c-when"></div></div>
