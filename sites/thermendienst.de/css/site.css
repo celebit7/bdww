@@ -179,3 +179,17 @@ footer .legal{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:20px;d
 .claims{gap:8px 16px;font-size:15px;padding-bottom:28px}.h3 .btns.ctr .btn{width:100%}.h3 .btns.ctr .btn-line{display:none}}
 @media(max-width:640px){.h3 .lead{display:block;font-size:17px}.h3 h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){.dot{animation:none}}
+/* Ganze Seite dunkel wie herdprofi */
+:root{--paper:#0d0f12;--mist:#14171c;--line:#ffffff1f;--ink:#f2efea;--mut:#a9a59e;--fire-d:#ff7a3d}
+body{background:#0d0f12;color:var(--ink)}
+.mist{background:#14171c}
+.card,.tool,.bill,.steps div,.calc,.day,.slot,.opt{background:#171a20;color:var(--ink)}
+.card:hover,.tool:hover{border-color:var(--fire)}
+.brands{background:#14171c}.brands .wrap{color:#cfcac2}
+.opt[aria-pressed=true],.day[aria-pressed=true],.slot[aria-pressed=true]{background:#ff5a1f22;color:#fff}
+input,select,textarea{background:#14171c;color:var(--ink);border-color:#ffffff33}
+input::placeholder,textarea::placeholder{color:#7d7972}
+.calc{box-shadow:0 20px 60px #0009;border:1px solid var(--line)}
+.steps div::before{background:var(--grad)}
+.stamp{color:#3ecf86;border-color:#3ecf86}
+.calc{counter-reset:st}.calc .step b::before{counter-increment:st;content:counter(st) ". "}
