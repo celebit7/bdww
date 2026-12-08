@@ -42,7 +42,7 @@ var CALC={
  P:{
   not:['ab','149 €','Anfahrt im Notdienst zählt als Fahrzeit. Abends, nachts, am Wochenende und an Feiertagen kommen Zuschläge dazu.'],
   tw:['ab','129 €','Reinigung, Einstellung, Abgasmessung und Wartungsprotokoll.'],
-  dle:['ab','249 €','Montage und Prüfung am vorhandenen Anschluss, bis 60 Min. Arbeitszeit. 0 € Anfahrt. Gerät extra. Gesamtpreis vor Arbeitsbeginn.'],
+  dle:['ab','380 €','Montage und Prüfung am vorhandenen Anschluss, bis 60 Min. Arbeitszeit. 0 € Anfahrt. Gerät extra. Gesamtpreis vor Arbeitsbeginn.'],
   bk:['ab','149 €','Reinigen, Anode und Sicherheitsventil prüfen.'],
   bt:['ab','299 €','Montage. Das Gerät richtet sich nach Größe, Sie bekommen vorher ein Angebot.'],
   of:['ab','149 €','Laderegler, Heizelemente, Thermostat. Gesamtpreis vor Arbeitsbeginn.'],
