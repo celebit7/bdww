@@ -3,7 +3,7 @@
 Texte hier ändern, dann neu bauen. Kopf, Menü, Fuß und Handy-Leiste sind überall gleich."""
 import os, html, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOMAIN = 'https://www.thermendienst.de'
+DOMAIN = 'https://thermendienst.de'
 TEL, TELH = 'tel:+493025559736', '030 2555 9736'
 WA, WAH = 'https://wa.me/493075666759', '030 7566 6759'
 MAIL = 'service@thermendienst.de'
@@ -156,7 +156,7 @@ def build():
         ('Dürfen Sie Durchlauferhitzer anschließen?','Ja. Als eingetragener Elektro-Meisterbetrieb schließen wir Starkstromgeräte an und prüfen Leitung und Absicherung.'),
         ETA_FAQ]
     body = f'''<section class="hero h3"><div class="htop">
-<p class="pill">Meisterbetrieb · Berlin · 24/7</p><h1>Therme kaputt? <em>Preis in 10 Sekunden.</em></h1>
+<p class="pill">Meisterbetrieb · Berlin · 24/7</p><h1>Therme kaputt? <em>Richtpreis in 10 Sekunden.</em></h1>
 <p class="lead">Gasthermen, Boiler, Durchlauferhitzer, Heizungen und Öfen. Reparatur, Wartung und Austausch vom Meisterbetrieb, in allen Berliner Bezirken.</p>
 <div class="btns ctr"><a class="btn btn-fire" href="#calc">Preis berechnen</a><a class="btn btn-line" href="{TEL}"><span class="dot"></span>{TELH}</a><a class="btn btn-line" href="{WA}">Foto per WhatsApp</a></div></div>
 <div class="stage"><video class="v1" muted playsinline autoplay preload="auto" poster="{CREW_POSTER}" aria-label="Drei Meister mit Durchlauferhitzer, Gastherme und Warmwasserspeicher"><source src="/assets/video/hero-aktion.mp4" type="video/mp4"><source src="{CREW_AKTION}" type="video/mp4"></video><video class="v2" muted playsinline loop preload="auto" aria-hidden="true"><source src="/assets/video/hero-loop.mp4" type="video/mp4"><source src="{CREW_LOOP}" type="video/mp4"></video>
@@ -187,7 +187,7 @@ def build():
 <a class="tool" href="/wartungsabo"><i>🛡️</i><h3>Wartungs-Abo</h3><p>Jährliche Wartung automatisch, Vorrang im Notdienst.</p><b>ab 12,90 € mtl. →</b></a></div></div></section>
 <section class="band mist"><div class="wrap split"><div><p class="kick">Fragen</p><h2>Kurz beantwortet</h2><p class="lead" style="margin-top:14px">Für Hausverwaltungen gibt es <a href="/hausverwaltungen">Rahmenverträge mit festen Preisen</a>.</p></div><div>{faq(home_faq)}</div></div></section>
 {form()}{CTA}'''
-    out['index'] = page('index','Thermen-Notdienst Berlin: Preis in 10 Sekunden','Gastherme, Boiler, Durchlauferhitzer, Heizung und Öfen in Berlin. Meisterbetrieb, Preis vor Arbeitsbeginn, 24/7 Notdienst ab 30 Min. vor Ort. Durchlauferhitzer-Tausch ab 380 €.', body, schema=[BUSINESS, faq_schema([(q, a.split('<')[0]) for q,a in home_faq])])
+    out['index'] = page('index','Thermen-Notdienst Berlin: Richtpreis in 10 Sekunden','Gastherme, Boiler, Durchlauferhitzer, Heizung und Öfen in Berlin. Meisterbetrieb, Preis vor Arbeitsbeginn, 24/7 Notdienst ab 30 Min. vor Ort. Durchlauferhitzer-Tausch ab 380 €.', body, schema=[BUSINESS, faq_schema([(q, a.split('<')[0]) for q,a in home_faq])])
 
     # Leistungsseiten
     for s in SVC:
@@ -330,6 +330,66 @@ def build():
 <h2>Vorzeitiges Erlöschen</h2><p>Das Widerrufsrecht erlischt bei einem Vertrag über Dienstleistungen, wenn wir die Dienstleistung vollständig erbracht haben und mit der Ausführung erst begonnen haben, nachdem Sie dazu Ihre ausdrückliche Zustimmung gegeben und gleichzeitig Ihre Kenntnis davon bestätigt haben, dass Sie Ihr Widerrufsrecht bei vollständiger Vertragserfüllung verlieren. Bei Verträgen, bei denen Sie uns ausdrücklich zu einem Besuch aufgefordert haben, um dringende Reparatur- oder Instandhaltungsarbeiten vorzunehmen, besteht kein Widerrufsrecht für diese dringenden Arbeiten.</p>
 <h2>Muster-Widerrufsformular</h2><p>(Wenn Sie den Vertrag widerrufen wollen, füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
 <p>An {FIRMA}, [Anschrift], Berlin, E-Mail {MAIL}:<br>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung (*)<br>Bestellt am (*) / erhalten am (*)<br>Name des/der Verbraucher(s)<br>Anschrift des/der Verbraucher(s)<br>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)<br>Datum<br>(*) Unzutreffendes streichen.</p>''')
+
+    # --- SEO: Fehlercode-Seiten je Marke und Code ---
+    import re as _re
+    js = open(os.path.join(ROOT,'js','site.js'),encoding='utf-8').read()
+    blk = js[js.index('var FC={')+7:js.index('};',js.index('var FC={'))+1]
+    FCD = json.loads(_re.sub(r"'", '"', blk))
+    def slug(t): return _re.sub(r'[^a-z0-9]+','-',t.lower().replace('ä','ae').replace('ö','oe').replace('ü','ue').replace('ß','ss')).strip('-')
+    links = []
+    for brand, codes in FCD.items():
+        bname = brand.replace('Junkers Bosch','Junkers/Bosch')
+        for code,(bed,tun,gas) in codes.items():
+            sl = f'fehlercode-{slug(brand.split()[0])}-{slug(code)}'
+            links.append((bname,code,sl,bed))
+            warn = '<p class="gas"><b>Gasgeruch?</b> Keine Schalter, kein Licht, kein Handy im Raum. Fenster auf, Gashahn zu, Haus verlassen und von draußen 112 anrufen.</p>' if gas else ''
+            q = [(f'Was bedeutet {code} bei {bname}?', f'{bed}. {tun}'),
+                 (f'Darf ich die {bname}-Therme bei {code} selbst reparieren?', 'Nein. Gasgeräte darf nur ein eingetragener Fachbetrieb öffnen. Entstören und Wasserdruck prüfen dürfen Sie selbst.'),
+                 (f'Was kostet die Reparatur bei {code}?', 'Der Notdienst beginnt ab 149 €. Den Gesamtpreis nennen wir vor Arbeitsbeginn. Schicken Sie vorher gern ein Foto vom Display per WhatsApp.'),
+                 ETA_FAQ]
+            body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Fehlercode {bname}</p><h1>{bname} {code}: {bed}</h1><p class="lead">Was der Code {code} an Ihrer {bname}-Therme bedeutet, was Sie selbst prüfen können und wann ein Meister kommen sollte.</p></div></div></section>
+<section class="band"><div class="wrap" style="max-width:820px">
+<h2>Was bedeutet {code}?</h2><p>{bed}. Die Therme hat sich zur Sicherheit abgeschaltet oder meldet eine Störung. Das ist kein Grund zur Panik, sollte aber nicht dauerhaft ignoriert werden.</p>
+<h2>Das können Sie selbst prüfen</h2><p>{tun}</p><p>Wichtig: Eine Therme nicht mehr als einmal entstören. Kommt der Code wieder, sucht die Elektronik einen echten Fehler. Mehrfaches Entstören kann Bauteile beschädigen.</p>
+{warn}
+<h2>Wann ein Fachbetrieb ran muss</h2><p>Kommt {code} nach dem Entstören zurück, bleibt die Heizung kalt oder fehlt warmes Wasser, kommen wir in ganz Berlin ab 30 Minuten vorbei. Unsere Meister kennen {bname}-Geräte und haben gängige Ersatzteile im Wagen.</p>
+<div class="btns" style="margin:22px 0"><a class="btn btn-fire" href="{TEL}">Meister anrufen</a><a class="btn btn-wa" href="{WA}?text=Fehlercode%20{code}%20bei%20{bname}">Foto vom Display senden</a></div>
+<h2>Häufige Fragen</h2>{faq(q)}
+<p style="margin-top:24px"><a href="/fehlercode">Anderen Code prüfen →</a></p></div></section>{CTA}'''
+            out[sl] = page(sl, f'{bname} Fehler {code}: {bed}', f'{bname}-Therme zeigt {code}? Bedeutung: {bed}. Was Sie selbst prüfen können und wann ein Meister in Berlin kommt.', body, active='/fehlercode', schema=[BUSINESS, faq_schema(q)])
+    lst = ''.join(f'<li><a href="/{sl}"><b>{b} {c}</b> – {d}</a></li>' for b,c,sl,d in links)
+    out['fehlercode'] = out['fehlercode'].replace('</div></section><section class="band" style="padding-top:0"><div class="wrap"><div class="cta">', f'<h2 style="margin-top:36px">Alle Codes im Überblick</h2><ul class="codes">{lst}</ul></div></section><section class="band" style="padding-top:0"><div class="wrap"><div class="cta">',1)
+
+    # --- SEO: Bezirksseiten ---
+    BEZ = [('mitte','Mitte','Mitte, Moabit, Wedding und Gesundbrunnen','viele Altbauten mit Gasetagenheizung'),
+      ('friedrichshain-kreuzberg','Friedrichshain-Kreuzberg','Friedrichshain und Kreuzberg','Gründerzeit-Altbauten mit Gasthermen in der Küche oder im Bad'),
+      ('pankow','Pankow','Prenzlauer Berg, Pankow, Weißensee und Buch','sanierte Altbauten und Neubauten mit Brennwertthermen'),
+      ('charlottenburg-wilmersdorf','Charlottenburg-Wilmersdorf','Charlottenburg, Wilmersdorf, Westend und Halensee','große Altbauwohnungen mit Gasetagenheizung und Durchlauferhitzern'),
+      ('spandau','Spandau','Spandau, Siemensstadt, Staaken und Kladow','Mehrfamilienhäuser mit Boilern und Durchlauferhitzern'),
+      ('steglitz-zehlendorf','Steglitz-Zehlendorf','Steglitz, Lichterfelde, Zehlendorf und Dahlem','Einfamilienhäuser mit Gas-Zentralheizung'),
+      ('tempelhof-schoeneberg','Tempelhof-Schöneberg','Schöneberg, Tempelhof, Friedenau und Mariendorf','Altbauten mit Gasthermen und Nachtspeicheröfen'),
+      ('neukoelln','Neukölln','Neukölln, Britz, Buckow und Rudow','Altbauten mit Gasetagenheizung und Mietwohnungen mit Durchlauferhitzern'),
+      ('treptow-koepenick','Treptow-Köpenick','Treptow, Köpenick, Adlershof und Johannisthal','Einfamilienhäuser und Mehrfamilienhäuser mit Gasthermen'),
+      ('marzahn-hellersdorf','Marzahn-Hellersdorf','Marzahn, Hellersdorf, Kaulsdorf und Mahlsdorf','Plattenbauten mit Durchlauferhitzern und Siedlungshäuser mit Gasheizung'),
+      ('lichtenberg','Lichtenberg','Lichtenberg, Friedrichsfelde, Karlshorst und Hohenschönhausen','Plattenbauten mit Durchlauferhitzern und Altbauten mit Gasthermen'),
+      ('reinickendorf','Reinickendorf','Reinickendorf, Tegel, Frohnau und Wittenau','Einfamilienhäuser und Wohnanlagen mit Gasthermen und Boilern')]
+    bl = []
+    for sl0, name, teile, typ in BEZ:
+        sl = f'thermen-notdienst-{sl0}'; bl.append((sl,name))
+        q = [(f'Wie schnell sind Sie in {name}?', f'Im Notfall sind wir in {name} ab 30 Minuten vor Ort. Bei Verkehr, Baustellen oder gesperrten Straßen kann es länger dauern.'),
+             (f'Was kostet der Thermen-Notdienst in {name}?', 'Ab 149 €. Den Gesamtpreis nennen wir vor Arbeitsbeginn.'),
+             ('Kommen Sie auch für Hausverwaltungen?', f'Ja. Für Verwaltungen in {name} gibt es Rahmenverträge mit Bericht und Fotos pro Wohnung.')]
+        body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Berlin-{name}</p><h1>Thermen-Notdienst {name}</h1><p class="lead">Gastherme aus, kein warmes Wasser oder Boiler defekt? Unsere Meister sind in {teile} unterwegs, rund um die Uhr.</p>
+<div class="btns" style="margin-top:20px"><a class="btn btn-fire" href="{TEL}">Jetzt anrufen</a><a class="btn btn-line" href="/#calc">Richtpreis berechnen</a></div></div></div></section>
+<section class="band"><div class="wrap" style="max-width:820px">
+<h2>Thermen, Boiler und Durchlauferhitzer in {name}</h2><p>In {name} finden wir oft {typ}. Wir reparieren und warten Gasthermen aller gängigen Marken, entkalken und tauschen Boiler und schließen Durchlauferhitzer als eingetragener Elektro-Meisterbetrieb an.</p>
+<ul class="ticks"><li>Thermen- und Heizungsnotdienst ab 149 €</li><li>Thermenwartung ab 129 €</li><li>Durchlauferhitzer tauschen ab 380 €, 0 € Anfahrt</li><li>Boiler entkalken ab 250 €</li></ul>
+<h2>So läuft es ab</h2><p>Sie rufen an oder schicken ein Foto per WhatsApp. Wir nennen Ihnen den Preis vor Arbeitsbeginn, kommen nach {name} und schicken Rechnung, Fotos und Protokoll digital.</p>
+<h2>Häufige Fragen</h2>{faq(q)}</div></section>{CTA}'''
+        out[sl] = page(sl, f'Thermen-Notdienst {name}: Gastherme, Boiler, Durchlauferhitzer', f'Thermen-Notdienst in Berlin-{name}: Gastherme, Boiler und Durchlauferhitzer vom Meisterbetrieb. Preis vor Arbeitsbeginn, ab 30 Min. vor Ort.', body, schema=[BUSINESS, faq_schema(q)])
+    bez_html = '<section class="band"><div class="wrap"><p class="kick">Einsatzgebiet</p><h2>In allen 12 Bezirken</h2><div class="areas">' + ''.join(f'<a href="/{sl}">{n}</a>' for sl,n in bl) + '</div></div></section>'
+    out['index'] = out['index'].replace('<section class="band" style="padding-top:0"><div class="wrap"><div class="cta">', bez_html + '<section class="band" style="padding-top:0"><div class="wrap"><div class="cta">',1)
 
     for k, v in out.items():
         with open(os.path.join(ROOT, k + '.html'), 'w', encoding='utf-8') as f:
