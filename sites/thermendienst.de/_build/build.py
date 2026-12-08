@@ -3,10 +3,10 @@
 Texte hier ändern, dann neu bauen. Kopf, Menü, Fuß und Handy-Leiste sind überall gleich."""
 import os, html, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOMAIN = 'https://www.hauptstadt-thermendienst.de'
+DOMAIN = 'https://www.thermendienst.de'
 TEL, TELH = 'tel:+493045977067', '030 4597 7067'
 WA, WAH = 'https://wa.me/4915754481414', '0157 5448 1414'
-MAIL = 'service@hauptstadt-thermendienst.de'
+MAIL = 'service@thermendienst.de'
 FIRMA = 'Hauptstadt Haustechniker GmbH'
 ETA = '<p class="eta">ab 30 Min. vor Ort. Bei Verkehr, Baustellen oder gesperrten Straßen kann es länger dauern.</p>'
 LOGO = '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="url(#g)"/><path d="M17 6s6 5.5 6 11a6 6 0 0 1-12 0c0-2.4 1.2-4.2 2.4-5.4 0 2.4 1.2 3.6 2.4 3.6 0-3.6 1.2-6.6 1.2-9.2z" fill="#fff"/><defs><linearGradient id="g" x1="0" y1="0" x2="34" y2="34"><stop stop-color="#ff7a2f"/><stop offset="1" stop-color="#e83a10"/></linearGradient></defs></svg>'

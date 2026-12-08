@@ -1,9 +1,9 @@
-# hauptstadt-thermendienst.de (all-inkl, ohne Higgsfield)
+# thermendienst.de (all-inkl, ohne Higgsfield)
 
 Statische Seite + PHP. Ordnerinhalt 1:1 ins Webroot der Domain bei all-inkl.
 
 ## Einrichten (einmalig)
-1. Domain hauptstadt-thermendienst.de bei all-inkl, SSL (Let's Encrypt) an, Postfach website@ / service@ anlegen.
+1. Domain thermendienst.de bei all-inkl, SSL (Let's Encrypt) an, Postfach website@ / service@ anlegen.
 2. `api/config.sample.php` auf dem Server als `api/config.php` kopieren, Werte eintragen:
    `celebit_key` (CELEBIT_KEY), `monteur_key` (mind. 16 Zeichen). Nie ins Repo.
 3. Ordner `data/` muss für PHP beschreibbar sein (SQLite für Auftragscodes).
