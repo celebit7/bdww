@@ -151,3 +151,22 @@ if(mp){
   $('#m-new').addEventListener('submit',function(e){e.preventDefault();var b={action:'create'};new FormData(this).forEach(function(v,k){b[k]=v});var f=this;api(b).then(function(j){if(j.ok){f.reset();list()}})});
 }
 })();
+/* Fehlercode-Feld im Footer */
+(function(){var f=$('#fcf');if(!f)return;var b=$('#fcf-b',f),s=$('#fcf-s',f),c=$('#fcf-c',f),l=$('#fcf-l',f),r=$('.ff-r',f),w=$('#fcf-w',f),D=null,
+  N=function(x){return String(x).replace(/[\s.\-]/g,'').toUpperCase()},
+  H=function(h){return Array.isArray(h)?{bedeutung:h[0]}:h},
+  fill=function(){var x=D&&D[b.value]||{};s.innerHTML='<option value="">Alle Serien</option>'+(x.series||[]).map(function(v){return '<option>'+esc(v)+'</option>'}).join('');
+    l.innerHTML=Object.keys(x.codes||{}).map(function(k){return '<option value="'+esc(k)+'">'+esc(H(x.codes[k]).bedeutung)+'</option>'}).join('');look()},
+  look=function(){var x=D&&D[b.value];if(!x||!c.value){r.textContent=x&&x.where?x.where:'Marke wählen, Code eintippen, Bedeutung sehen. Oder direkt per WhatsApp senden.';return null}
+    var k=Object.keys(x.codes).filter(function(y){return N(y)===N(c.value)})[0];
+    if(k){r.innerHTML='<span class="lcd sm"><span>'+esc(k)+'</span></span> <b>'+esc(H(x.codes[k]).bedeutung)+'</b> <a href="/fehlercode?marke='+encodeURIComponent(b.value)+'&code='+encodeURIComponent(k)+'">Mehr dazu</a>';return k}
+    r.innerHTML='Code '+esc(c.value)+' ist noch nicht gelistet. Senden Sie ihn per WhatsApp, ein Meister schaut kostenlos drauf. Oder: <a href="/termin">Monteur beauftragen</a>';return null};
+  b.addEventListener('focus',function(){if(D)return;fetch('/js/fehlercodes.json').then(function(x){return x.json()}).then(function(j){D=j.brands;var v=b.value;
+    b.innerHTML='<option value="">Marke</option>'+Object.keys(D).map(function(k){return '<option>'+esc(k)+'</option>'}).join('')+'<option>Andere</option><option value="?">Weiß ich nicht</option>';b.value=v;fill()})},{once:true});
+  var dunno=function(){r.innerHTML='<b>Kein Problem.</b> Wollen Sie einen Monteur beauftragen? <span class="ff-x"><a class="btn btn-fire" href="/termin">Ja, Monteur beauftragen</a><a class="btn btn-line" href="'+TEL+'">Anrufen</a></span>'};
+  $('#fcf-x',f).addEventListener('click',dunno);
+  b.addEventListener('change',function(){if(b.value==='?'){dunno();return}fill()});c.addEventListener('input',look);
+  f.addEventListener('submit',function(e){e.preventDefault();if(!D){b.focus();return}var k=look();if(k)location.href='/fehlercode?marke='+encodeURIComponent(b.value)+'&code='+encodeURIComponent(k)});
+  w.addEventListener('click',function(e){e.preventDefault();location.href=WA+'?text='+encodeURIComponent('Fehlercode-Anfrage\nGerät/Marke: '+(b.value||'-')+'\nSerie: '+(s.value||'-')+'\nFehlercode: '+(c.value||'-')+'\n(Foto vom Display folgt)')});
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){b.dispatchEvent(new Event('focus'));o.disconnect()}});o.observe(f)}
+})();

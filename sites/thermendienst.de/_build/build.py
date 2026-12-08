@@ -88,7 +88,14 @@ def page(path, title, desc, body, active='', noindex=False, schema=None):
 <header class="top"><div class="wrap"><a class="logo" href="/">{LOGO}<span>Hauptstadt Thermendienst<small>Meisterbetrieb · Berlin</small></span></a>
 <nav class="nav">{navh}</nav><a class="hcall" href="{TEL}">{TELH}</a><button class="menu" aria-label="Menü" aria-expanded="false">☰</button></div></header>
 <main>{body}</main>
-<footer><div class="wrap">
+<footer><div class="wrap fcfoot"><form class="ff" id="fcf" autocomplete="off">
+<div class="ff-h"><p class="kick">Fehlercode erkennen</p><h3>Was zeigt Ihr Display?</h3></div>
+<label><span><b>1</b> Gerät wählen</span><select id="fcf-b"><option value="">Marke</option></select></label>
+<label><span><b>2</b> Serie</span><select id="fcf-s"><option value="">Alle Serien</option></select></label>
+<label><span><b>3</b> Fehlercode schreiben</span><input id="fcf-c" list="fcf-l" placeholder="z. B. F.28" maxlength="12"><datalist id="fcf-l"></datalist></label>
+<div class="ff-btn"><button class="btn btn-fire" type="submit">Code prüfen</button><a class="btn btn-wa" id="fcf-w" href="{WA}">Per WhatsApp an uns</a><button class="btn btn-line" type="button" id="fcf-x">Ich weiß es nicht</button></div>
+<p class="ff-r" aria-live="polite">Marke wählen, Code eintippen, Bedeutung sehen. Oder direkt per WhatsApp an {WAH} senden.</p>
+</form></div><div class="wrap">
 <div><a class="logo" href="/" style="color:#fff">{LOGO}<span>Hauptstadt Thermendienst</span></a><p style="margin-top:12px">Ein Service der {FIRMA}. Meisterbetrieb für Heizung, Sanitär und Elektro. Berlin, alle 12 Bezirke.</p></div>
 <div><h3>Leistungen</h3>{svc_links}<a href="/wartung">Wartung</a><a href="/hausverwaltungen">Hausverwaltungen</a></div>
 <div><h3>Service</h3><a href="/fehlercode">Fehlercode-Finder</a><a href="/termin">Termin buchen</a><a href="/status">Auftrag verfolgen</a><a href="/wartungsabo">Wartungs-Abo</a></div>
