@@ -57,13 +57,13 @@ SVC = [  # slug, kurz, kicker, h1, lead, preise, foto, text1, text2, liste, faq,
   'Heizung reparieren Berlin, Notdienst ab 149 €','ab 149 €'),
  ('ofen-berlin','Öfen','Öfen und Elektroheizung','Nachtspeicher und Öfen in Berlin',
   'Der Nachtspeicher wird nicht warm oder der Gasofen geht aus? Wir reparieren, prüfen und tauschen Ihre Öfen.',
-  ['Nachtspeicher und Öfen ab 149 €'],'ofen',
+  ['Nachtspeicher und Öfen ab 399 €','Preis auf Anfrage, je nach Modell'],'ofen',
   'In vielen Berliner Altbauwohnungen heizen noch Nachtspeicheröfen oder Gas-Außenwandheizer. Wir reparieren Laderegler, Heizelemente und Thermostate und prüfen die Sicherheit.',
   'Wenn sich die Reparatur nicht mehr lohnt, beraten wir Sie zu sparsamen Alternativen wie modernen Elektro-Speicherheizungen oder Infrarotheizungen und bauen sie ein.',
   ['Nachtspeicherofen reparieren','Laderegler und Heizelemente tauschen','Gasofen und Außenwandheizer reparieren','Sicherheitsprüfung mit Protokoll','Austausch gegen moderne Elektroheizung','Infrarotheizung montieren','Altgeräte fachgerecht entsorgen','Beratung für Vermieter'],
-  [('Was kostet die Reparatur eines Nachtspeicherofens?','Ab 149 €. Den Gesamtpreis nennen wir vor Arbeitsbeginn.'),
+  [('Was kostet die Reparatur eines Nachtspeicherofens?','Preis auf Anfrage, je nach Modell ab 399 €. Den Gesamtpreis nennen wir vor Arbeitsbeginn.'),
    ('Enthalten alte Nachtspeicheröfen Asbest?','Geräte bis etwa 1984 können Asbest enthalten. Dann öffnen wir sie nicht und beraten Sie zum fachgerechten Ausbau durch eine zugelassene Fachfirma.')],
-  'Nachtspeicherofen und Gasofen Berlin: Reparatur','ab 149 €'),
+  'Nachtspeicherofen und Gasofen Berlin: Reparatur','ab 399 €'),
 ]
 ETA_FAQ = ('Wie schnell sind Sie da?','Im Notfall sind wir ab 30 Minuten vor Ort. Bei Verkehr, Baustellen oder gesperrten Straßen kann es länger dauern.')
 THEMEN = ['Gastherme','Boiler','Durchlauferhitzer','Heizung','Öfen','Notdienst oder Schaden','Anfrage als Hausverwaltung','Gewerbe oder Bauprojekt']
@@ -140,7 +140,7 @@ TRUST = '''<section class="band dark"><div class="wrap">
 PRICE_BLOCK = '''<section class="band mist" id="preise"><div class="wrap split">
 <div><p class="kick">Preisgarantie</p><h2>Sie kennen den Preis, bevor wir anfangen</h2>
 <p class="lead" style="margin-top:14px">Ab-Preise sind Mindestpreise für den beschriebenen Umfang. Alles darüber rechnen wir nach tatsächlicher Arbeitszeit ab und nennen Ihnen den Gesamtpreis vor Arbeitsbeginn. Wird es teurer, fragen wir vorher.</p>
-<ul class="ticks"><li>Thermen- und Heizungsnotdienst ab 149 €</li><li>Thermenwartung ab 129 €</li><li>Durchlauferhitzer tauschen ab 380 €, 0 € Anfahrt</li><li>Boiler entkalken ab 250 €, tauschen ab 700 € (nur Montage)</li><li>Öfen und Nachtspeicher ab 149 €</li></ul>
+<ul class="ticks"><li>Thermen- und Heizungsnotdienst ab 149 €</li><li>Thermenwartung ab 129 €</li><li>Durchlauferhitzer tauschen ab 380 €, 0 € Anfahrt</li><li>Boiler entkalken ab 250 €, tauschen ab 700 € (nur Montage)</li><li>Öfen und Nachtspeicher: Preis auf Anfrage, je nach Modell ab 399 €</li></ul>
 <p style="font-size:15px;color:var(--mut);margin-top:16px">Alle Preise inkl. 19 % MwSt. Im Notdienst zählen An- und Abfahrt als Fahrzeit. Abends, nachts, am Wochenende und an Feiertagen kommen Zuschläge dazu. Geräte und Material extra.</p></div>
 <div class="bill desk"><span class="stamp">Musterrechnung</span><h3 style="margin-bottom:10px">Durchlauferhitzer tauschen</h3><table>
 <tr><td>Montage und Prüfung am vorhandenen Anschluss (bis 60 Min.)</td><td>319,33 €</td></tr><tr><td>Anfahrt Berlin</td><td>0,00 €</td></tr><tr><td>Netto</td><td>319,33 €</td></tr><tr><td>19 % MwSt.</td><td>60,67 €</td></tr><tr class="sum"><td>Gesamt</td><td>380,00 €</td></tr></table>
