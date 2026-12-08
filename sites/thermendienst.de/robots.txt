@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+Disallow: /monteur
+Sitemap: https://www.thermendienst.de/sitemap.xml
