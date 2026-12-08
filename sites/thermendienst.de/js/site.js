@@ -153,7 +153,6 @@ if(mp){
   $('#m-login').addEventListener('submit',function(e){e.preventDefault();key=$('[name=key]',this).value;list()});
   $('#m-new').addEventListener('submit',function(e){e.preventDefault();var b={action:'create'};new FormData(this).forEach(function(v,k){b[k]=v});var f=this;api(b).then(function(j){if(j.ok){f.reset();list()}})});
 }
-})();
 /* Fehlercode-Feld im Footer */
 (function(){var f=$('#fcf');if(!f)return;var b=$('#fcf-b',f),s=$('#fcf-s',f),c=$('#fcf-c',f),l=$('#fcf-l',f),r=$('.ff-r',f),w=$('#fcf-w',f),D=null,
   N=function(x){return String(x).replace(/[\s.\-]/g,'').toUpperCase()},
@@ -194,3 +193,4 @@ $$('form[data-fcs]').forEach(function(f){var q=$('input',f),L=$('.fcs-list',f),I
   $$('[data-q]',f).forEach(function(b){b.addEventListener('click',function(){q.value=b.dataset.q;q.focus();fcData().then(function(D){if(!IX)build(D);run()})})});
   document.addEventListener('click',function(e){if(!f.contains(e.target))L.hidden=true});
 });
+})();
