@@ -8,7 +8,11 @@ TEL, TELH = 'tel:+493045977067', '030 4597 7067'
 WA, WAH = 'https://wa.me/4915754481414', '0157 5448 1414'
 MAIL = 'service@thermendienst.de'
 FIRMA = 'Hauptstadt Haustechniker GmbH'
-HERO = '/assets/img/meister.webp'  # Meister-Foto (von hauptstadt-haustechniker.de übernommen)
+HERO = '/assets/img/meister.webp'  # altes Meister-Foto (Reserve)
+CDN = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3II3RdI5ZSCDxpVX8duKBt7O8ln/'
+CREW_AKTION = CDN + 'b74b4591-d698-4bb0-8c03-b1ed6cbae50f.mp4'  # 3 Monteure: Kick + Speicher
+CREW_LOOP = CDN + 'd6213279-2efa-4e62-a74b-60e4285d6e78.mp4'    # Ruhe-Loop
+CREW_POSTER = CDN + '2b4f24d1-0712-4117-87b6-0aa2e0e197d7.jpg'
 ETA = '<p class="eta">ab 30 Min. vor Ort. Bei Verkehr, Baustellen oder gesperrten Straßen kann es länger dauern.</p>'
 LOGO = '<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#ff5a1f"/><path d="M7 19 20 8l13 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 18v14M27 18v14M13 25h14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>'
 
@@ -152,11 +156,12 @@ def build():
         ('Dürfen Sie Durchlauferhitzer anschließen?','Ja. Als eingetragener Elektro-Meisterbetrieb schließen wir Starkstromgeräte an und prüfen Leitung und Absicherung.'),
         ETA_FAQ]
     body = f'''<section class="hero"><div class="wrap">
-<div><p class="kick"><img class="ava" src="{HERO}" alt="" width="44" height="44">Meisterbetrieb · Berlin · 24/7</p><h1>Therme kaputt?<br><em>Preis in 10 Sekunden.</em></h1>
+<div><p class="kick">Meisterbetrieb · Berlin · 24/7</p><h1>Therme kaputt?<br><em>Preis in 10 Sekunden.</em></h1>
 <p class="lead">Gasthermen, Boiler, Durchlauferhitzer, Heizungen und Öfen. Reparatur, Wartung und Austausch vom Meisterbetrieb, in allen Berliner Bezirken.</p>
 <div class="btns desk"><a class="btn btn-fire" href="{TEL}">Jetzt anrufen</a><a class="btn btn-line" href="{WA}">Foto per WhatsApp</a></div>
-<ul class="chips"><li>Preis vor Arbeitsbeginn</li><li>Ab 30 Min. vor Ort</li><li>Kein Callcenter</li></ul></div>
-<figure class="meister"><img src="{HERO}" alt="Meister von Hauptstadt Haustechniker vor einer Gastherme" width="720" height="960" fetchpriority="high"><figcaption><b>Ihr Meister kommt selbst</b>Heizung, Sanitär und Elektro im eigenen Betrieb</figcaption></figure>
+<ul class="chips"><li>Preis vor Arbeitsbeginn</li><li>Ab 30 Min. vor Ort</li><li>Kein Callcenter</li></ul>
+<figure class="crew"><video class="v1" muted playsinline autoplay preload="auto" poster="{CREW_POSTER}" aria-label="Drei Meister mit Durchlauferhitzer, Gastherme und Warmwasserspeicher"><source src="{CREW_AKTION}" type="video/mp4"></video><video class="v2" muted playsinline loop preload="auto" aria-hidden="true"><source src="{CREW_LOOP}" type="video/mp4"></video><figcaption><b>Elektro, Gas, Wasser</b>Drei Meister, ein Betrieb</figcaption></figure>
+<script>(()=>{{const f=document.querySelector('.crew'),a=f.querySelector('.v1'),b=f.querySelector('.v2');if(matchMedia('(prefers-reduced-motion: reduce)').matches){{a.removeAttribute('autoplay');a.pause();return}}a.addEventListener('ended',()=>{{b.currentTime=0;b.play().then(()=>f.classList.add('looping')).catch(()=>{{}})}});}})()</script></div>
 <div class="calc" id="calc"><h2>Was kostet meine Reparatur?</h2><p class="sub">Drei Klicks, ehrlicher Richtpreis inkl. MwSt.</p>
 <div class="step"><b>1. Gerät</b><div class="opts" id="c-dev"></div></div>
 <div class="step" id="s-iss"><b>2. Problem</b><div class="opts" id="c-iss"></div></div>
