@@ -44,7 +44,7 @@ var CALC={
   tw:['ab','129 €','Reinigung, Einstellung, Abgasmessung und Wartungsprotokoll.'],
   dle:['ab','380 €','Montage und Prüfung am vorhandenen Anschluss, bis 60 Min. Arbeitszeit. 0 € Anfahrt. Gerät extra. Gesamtpreis vor Arbeitsbeginn.'],
   bk:['ab','250 €','Reinigen, Anode und Sicherheitsventil prüfen.'],
-  bt:['ab','299 €','Montage. Das Gerät richtet sich nach Größe, Sie bekommen vorher ein Angebot.'],
+  bt:['ab','700 €','Nur Montage, Gerät extra. Das Gerät richtet sich nach Größe, Sie bekommen vorher ein Angebot.'],
   of:['ab','149 €','Laderegler, Heizelemente, Thermostat. Gesamtpreis vor Arbeitsbeginn.'],
   ang:['Angebot','0 €','Besichtigung und schriftliches Angebot sind kostenlos.']
  }
