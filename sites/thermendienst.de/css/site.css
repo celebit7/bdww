@@ -198,3 +198,4 @@ input::placeholder,textarea::placeholder{color:#7d7972}
 @media(max-width:640px){.codes{grid-template-columns:1fr}.svc .card:last-child:nth-child(odd){grid-column:auto}.svc .card:last-child:nth-child(odd) .ph{aspect-ratio:4/3}}
 .band .wrap>h2{margin:38px 0 12px}.band .wrap>h2:first-child{margin-top:0}.band .wrap>.ticks{margin-bottom:8px}
 .gas{background:#3a12121f!important;background:#2a1414!important;color:#f3d6d2!important;border-color:#7a2a22!important}
+.rates{margin-top:22px;background:#171a20;border:1px solid var(--line);border-radius:var(--r);padding:20px}.rates table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}.rates th{text-align:right;font-weight:600;color:var(--mut);font-size:13px}.rates td{padding:6px 0;border-bottom:1px dashed var(--line)}.rates td+td,.rates th+th{text-align:right}.rates p,.rates li{font-size:14px;color:var(--mut);margin:6px 0}.rates ul{padding-left:18px;margin:0}

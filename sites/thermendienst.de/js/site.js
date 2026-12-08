@@ -40,9 +40,9 @@ var CALC={
  },
  when:[['jetzt','Notfall, jetzt'],['woche','Diese Woche'],['egal','Wann es passt']],
  P:{
-  not:['ab','149 €','Anfahrt im Notdienst zählt als Fahrzeit. Abends, nachts, am Wochenende und an Feiertagen kommen Zuschläge dazu.'],
+  not:['ab','149 €','An- und Abfahrt wie Arbeitszeit. Mo–Fr ab 18 Uhr +50 %, Wochenende und Feiertage +100 %.'],
   tw:['ab','129 €','Reinigung, Einstellung, Abgasmessung und Wartungsprotokoll.'],
-  dle:['ab','380 €','Montage und Prüfung am vorhandenen Anschluss, bis 60 Min. Arbeitszeit. 0 € Anfahrt. Gerät extra. Gesamtpreis vor Arbeitsbeginn.'],
+  dle:['ab','380 €','Montage und Prüfung am vorhandenen Anschluss, bis 60 Min. Arbeitszeit. Gerät extra, An- und Abfahrt wie Arbeitszeit. Gesamtpreis vor Arbeitsbeginn.'],
   bk:['ab','250 €','Reinigen, Anode und Sicherheitsventil prüfen.'],
   bt:['ab','700 €','Nur Montage, Gerät extra. Das Gerät richtet sich nach Größe, Sie bekommen vorher ein Angebot.'],
   of:['ab','399 €','Preis auf Anfrage, je nach Modell. Gesamtpreis vor Arbeitsbeginn.'],
@@ -60,7 +60,7 @@ if(calc){
     var it=CALC.iss[st.dev].filter(function(x){return x[0]===st.iss})[0];if(!it){r.hidden=true;return}
     var p=CALC.P[it[2]];r.hidden=false;
     $('.price',r).innerHTML='<small>'+p[0]+'</small>'+p[1];
-    var hint=p[2];if(st.when==='jetzt'&&it[2]!=='not'&&it[2]!=='ang')hint+=' Als Notdienst gelten Fahrzeit und Zuschläge zusätzlich.';
+    var hint=p[2];if(st.when==='jetzt'&&it[2]!=='not'&&it[2]!=='ang')hint+=' Im Notdienst kommen Zuschläge dazu: Mo–Fr ab 18 Uhr +50 %, Wochenende und Feiertage +100 %.';
     $('p',r).textContent=hint+' Alle Preise inkl. 19 % MwSt.';
     var thema=CALC.dev.filter(function(d){return d[0]===st.dev})[0][1]+': '+it[1];
     $('.go-termin',r).href='/termin?thema='+encodeURIComponent(thema);
