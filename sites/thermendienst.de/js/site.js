@@ -9,7 +9,8 @@ var fcSlug=function(t){return String(t).toLowerCase().replace(/ä/g,'ae').replac
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 
 /* Menü */
-var mb=$('.menu');if(mb)mb.addEventListener('click',function(){var n=$('.nav');var o=n.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+var mb=$('.menu'),dr=$('#drawer');if(mb&&dr){var tog=function(o){if(o){dr.hidden=false;requestAnimationFrame(function(){dr.classList.add('open')});document.body.style.overflow='hidden';$('.dr-x',dr).focus()}else{dr.classList.remove('open');document.body.style.overflow='';setTimeout(function(){dr.hidden=true},250);mb.focus()}mb.setAttribute('aria-expanded',o)};
+  mb.addEventListener('click',function(){tog(true)});$('.dr-x',dr).addEventListener('click',function(){tog(false)});dr.addEventListener('click',function(e){if(e.target===dr)tog(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!dr.hidden)tog(false)})}
 
 /* Google-Bewertungen: erst anzeigen, wenn echte Werte eingetragen sind (js/site.js, GOOGLE) */
 var GOOGLE={rating:'',count:'',url:''};

@@ -259,3 +259,15 @@ footer .ff .btn{display:inline-flex;padding:13px 22px}footer .ff .btn-wa:hover,f
 .ff input::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.45}
 @media(max-width:860px){.ff-btn{flex-direction:column}.ff-btn .btn{width:100%;justify-content:center}.ff-r .ff-x{display:flex;margin:10px 0 0}}
 @media(max-width:560px){.fcs-chips button:nth-of-type(n+4){display:none}}
+/* Hamburger + Menü-Schublade (auch Desktop) */
+.menu{display:inline-flex!important;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-left:10px;border:1px solid #ffffff26;border-radius:12px;padding:0 11px;background:#ffffff08}
+.menu span{display:block;height:2px;background:#fff;border-radius:2px}.menu:hover{border-color:#ff5a1f}
+.drawer{position:fixed;inset:0;z-index:100;background:#0008;backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+.drawer.open{opacity:1}
+.dr-in{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:#121418;border-left:1px solid #ffffff1a;padding:64px 28px 28px;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease-out;display:flex;flex-direction:column;gap:22px}
+.drawer.open .dr-in{transform:none}
+.dr-x{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff26;background:none;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.dr-g h3{font:700 12px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ff7a3d;margin:0 0 8px}
+.dr-g a{display:block;padding:9px 0;color:#f2efea;text-decoration:none;font-size:17px;border-bottom:1px solid #ffffff0f}.dr-g a:hover{color:#ff7a3d}
+.dr-c{display:grid;gap:10px;margin-top:auto}.dr-c .btn{justify-content:center}
+@media(max-width:900px){.nav,.nav.open{display:none}.menu{margin-left:auto}}

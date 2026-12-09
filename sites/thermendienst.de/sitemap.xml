@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://thermendienst.de/preise</loc></url>
+<url><loc>https://thermendienst.de/ueber-uns</loc></url>
+<url><loc>https://thermendienst.de/foto-diagnose</loc></url>
+<url><loc>https://thermendienst.de/fragen</loc></url>
 <url><loc>https://thermendienst.de/</loc></url>
 <url><loc>https://thermendienst.de/gastherme-berlin</loc></url>
 <url><loc>https://thermendienst.de/boiler-berlin</loc></url>
@@ -455,4 +459,5 @@
 <url><loc>https://thermendienst.de/thermen-notdienst-marzahn-hellersdorf</loc></url>
 <url><loc>https://thermendienst.de/thermen-notdienst-lichtenberg</loc></url>
 <url><loc>https://thermendienst.de/thermen-notdienst-reinickendorf</loc></url>
+<url><loc>https://thermendienst.de/einsatzgebiet</loc></url>
 </urlset>
