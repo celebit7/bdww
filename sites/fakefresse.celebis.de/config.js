@@ -6,7 +6,7 @@
 window.SM_CONFIG=window.SM_CONFIG||{
   supabaseUrl:'https://wugdvtpnychnvzvxwwkz.supabase.co',
   supabaseAnonKey:'sb_publishable_YrsCL5fltD-8oXPN40jmoQ_chwhutpv',
-  shareBase:'https://fakefresse.de/',
+  shareBase:'https://fakefresse.celebis.de/',
   turnUrl:'',
   contact:'info@bdw-plus.de'
 };
