@@ -283,3 +283,7 @@ footer .ff .btn{display:inline-flex;padding:13px 22px}footer .ff .btn-wa:hover,f
 .hero.h4{padding-bottom:clamp(24px,3vw,40px)}.calcband{padding-top:0!important}
 .brands .wrap{gap:24px}.brands .bl{flex-wrap:nowrap}.brands .bl b{font-size:15px}
 @media(max-width:1000px){.brands .bl{flex-wrap:wrap;justify-content:flex-start}}
+@media(max-width:900px){.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.h4 .htxt{display:contents}
+.h4 .pill{order:1;align-self:flex-start}.h4 h1{order:2}.h4 .stage{order:3;margin:8px 0 44px}.h4 .lead{order:4;display:block}.hbtns{order:5}.hwa{order:6;align-self:flex-start}.h4 .claims{order:7}
+.head{grid-template-columns:1fr;gap:12px}.brands .wrap{display:block}.brands .bl{margin-top:10px;justify-content:flex-start;flex-wrap:wrap;gap:6px 18px}}
+@media(max-width:560px){.h4 .lead{font-size:16px;margin-bottom:22px}.h4 .claims{grid-template-columns:1fr 1fr;gap:10px 12px;font-size:14px}}
