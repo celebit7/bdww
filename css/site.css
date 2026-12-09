@@ -287,3 +287,4 @@ footer .ff .btn{display:inline-flex;padding:13px 22px}footer .ff .btn-wa:hover,f
 .h4 .pill{order:1;align-self:flex-start}.h4 h1{order:2}.h4 .stage{order:3;margin:8px 0 44px}.h4 .lead{order:4;display:block}.hbtns{order:5}.hwa{order:6;align-self:flex-start}.h4 .claims{order:7}
 .head{grid-template-columns:1fr;gap:12px}.brands .wrap{display:block}.brands .bl{margin-top:10px;justify-content:flex-start;flex-wrap:wrap;gap:6px 18px}}
 @media(max-width:560px){.h4 .lead{font-size:16px;margin-bottom:22px}.h4 .claims{grid-template-columns:1fr 1fr;gap:10px 12px;font-size:14px}}
+@media(max-width:700px){.svc .card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.svc .card:last-child:nth-child(odd) .ph{height:100%}.svc .card:last-child:nth-child(odd) .ph img{height:100%;object-fit:cover}.svc .card:last-child:nth-child(odd) .in{align-self:center}}
