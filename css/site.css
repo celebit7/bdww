@@ -289,3 +289,8 @@ footer .ff .btn{display:inline-flex;padding:13px 22px}footer .ff .btn-wa:hover,f
 @media(max-width:560px){.h4 .lead{font-size:16px;margin-bottom:22px}.h4 .claims{grid-template-columns:1fr 1fr;gap:10px 12px;font-size:14px}}
 @media(max-width:700px){.svc .card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.svc .card:last-child:nth-child(odd) .ph{height:100%}.svc .card:last-child:nth-child(odd) .ph img{height:100%;object-fit:cover}.svc .card:last-child:nth-child(odd) .in{align-self:center}}
 .brands .bl b{white-space:nowrap}
+/* Unterseiten-Kopf ohne Bild: einspaltig, kompakter */
+.ph-head .wrap:not(:has(> :nth-child(2))){grid-template-columns:1fr;padding-block:clamp(36px,5vw,64px) clamp(24px,3vw,36px)}
+.ph-head h1{text-wrap:balance}.ph-head .lead{max-width:40em}
+.ph-head + .band{padding-top:clamp(32px,4vw,56px)}
+@media(min-width:821px){.split{align-items:start}.split > :last-child{position:sticky;top:96px}}
