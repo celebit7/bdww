@@ -59,3 +59,9 @@ requestAnimationFrame(loop);
 function go(){if(v.paused&&!v.ended&&v.currentTime<1&&v.style.opacity!=='0'){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
 go();v.addEventListener('loadeddata',go);document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});
 ['touchstart','touchend','scroll','click','keydown'].forEach(function(e){window.addEventListener(e,function h(){go();if(!v.paused)window.removeEventListener(e,h)},{passive:true})});})();
+/* iPhone-Stromsparmodus: Safari blockiert dann jeden Video-Autostart. Ersatz: Ruhe-Video als bewegtes Bild (Safari spielt MP4 im <img> auch im Stromsparmodus). Bei Antippen startet das echte Video. */
+(function(){var st=document.querySelector('.stage'),v=st&&st.querySelector('video');if(!v)return;
+var ua=navigator.userAgent,saf=/iP(hone|ad|od)/.test(ua)||(/Safari/.test(ua)&&!/Chrome|CriOS|FxiOS|Android|Edg/.test(ua));if(!saf)return;
+var img=null;function pos(){if(img)img.style.cssText='position:absolute;left:'+v.offsetLeft+'px;top:'+v.offsetTop+'px;width:'+v.offsetWidth+'px;height:'+v.offsetHeight+'px;object-fit:cover;pointer-events:none'}
+function fb(){if(img||!v.paused||v.currentTime>0.2)return;img=new Image();img.alt='';img.className='vfb';img.onerror=function(){img.remove();img=null};img.src=v.dataset.idle||'video/ruhe.mp4';pos();v.parentNode.insertBefore(img,v.nextSibling)}
+v.addEventListener('playing',function(){if(img){img.remove();img=null}});window.addEventListener('resize',pos);setTimeout(fb,2500);})();
