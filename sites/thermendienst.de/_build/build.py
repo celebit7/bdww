@@ -72,6 +72,9 @@ THEMEN = ['Gastherme','Boiler','Durchlauferhitzer','Heizung','Öfen','Notdienst 
 def ph(img, alt=''):
     return f'<div class="ph"><img src="/assets/img/{img}.webp" alt="{html.escape(alt)}" loading="lazy" onerror="this.remove()"></div>'
 
+import hashlib as _h
+VER = _h.md5((open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','css','site.css'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','js','site.js'),'rb').read())).hexdigest()[:8]
+
 def page(path, title, desc, body, active='', noindex=False, schema=None):
     nav = [('/#leistungen','Leistungen'),('/preise','Preise'),('/fehlercode','Fehlercode'),('/termin','Termin')]
     navh = ''.join(f'<a href="{h}"{" aria-current=page" if h==active else ""}>{t}</a>' for h,t in nav)
@@ -84,7 +87,7 @@ def page(path, title, desc, body, active='', noindex=False, schema=None):
 {'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">'}
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="{DOMAIN}/img/og.jpg"><meta property="og:locale" content="de_DE">
 <meta name="theme-color" content="#121418"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css">{sch}
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css?v={VER}">{sch}
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/">{LOGO}<span>Hauptstadt Thermendienst<small>Meisterbetrieb · Berlin</small></span></a>
 <nav class="nav">{navh}</nav><a class="hcall" href="{TEL}">{TELH}</a><button class="menu" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div></header>
@@ -109,7 +112,7 @@ def page(path, title, desc, body, active='', noindex=False, schema=None):
 <div class="legal"><span>© {FIRMA}</span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/agb">AGB</a><a href="/widerruf">Widerruf</a><a href="/kuendigen">Verträge hier kündigen</a></div>
 </div></footer>
 <nav class="bar" aria-label="Schnellkontakt"><a class="c" href="{TEL}">Anrufen<small>24/7 Sofortdienst</small></a><a class="w" href="{WA}">WhatsApp<small>Foto senden</small></a><a href="/termin">Termin<small>online buchen</small></a></nav>
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v={VER}" defer></script>
 </body></html>
 '''
 
