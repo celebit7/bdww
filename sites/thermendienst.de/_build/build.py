@@ -7,8 +7,9 @@ DOMAIN = 'https://thermendienst.de'
 TEL, TELH = 'tel:+493082690221', '030 8269 0221'
 WA, WAH = 'https://wa.me/493075666759', '030 7566 6759'
 MAIL = 'service@thermendienst.de'
-FIRMA = 'BeDeWo Plus UG (haftungsbeschränkt)'
-ANSCHRIFT = ADR = 'Landhausstraße 31, 10717 Berlin'
+FIRMA = 'Perlecom GmbH'
+ANSCHRIFT = ADR = 'Frankfurter Allee 65, 10247 Berlin'
+MEISTERBETRIEB = 'BeDeWo Plus UG (haftungsbeschränkt)'
 HERO = '/assets/img/meister.webp'  # altes Meister-Foto (Reserve)
 CDN = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3II3RdI5ZSCDxpVX8duKBt7O8ln/'
 CREW_AKTION = CDN + 'b74b4591-d698-4bb0-8c03-b1ed6cbae50f.mp4'  # 3 Monteure: Kick + Speicher
@@ -120,7 +121,7 @@ def page(path, title, desc, body, active='', noindex=False, schema=None):
 <div class="ff-btn"><button class="btn btn-fire" type="submit">Code prüfen</button><a class="btn btn-wa" id="fcf-w" href="{WA}">Per WhatsApp an uns</a><button class="btn btn-line" type="button" id="fcf-x">Ich weiß es nicht</button></div>
 <p class="ff-r" aria-live="polite">Marke wählen, Code eintippen, Bedeutung sehen. Oder direkt per WhatsApp an {WAH} senden.</p>
 </form></div><div class="wrap">
-<div><a class="logo" href="/" style="color:#fff">{LOGO}<span>Thermendienst</span></a><p style="margin-top:12px">Ein Service der {FIRMA}, Meisterbetrieb für Heizung, Sanitär und Elektro. Standort: Frankfurter Allee 65, 10247 Berlin. Berlin, alle 12 Bezirke.</p></div>
+<div><a class="logo" href="/" style="color:#fff">{LOGO}<span>Thermendienst</span></a><p style="margin-top:12px">Ein Service der {FIRMA}, {ADR}. Ausführung durch den Meisterbetrieb {MEISTERBETRIEB} für Heizung, Sanitär und Elektro. Berlin, alle 12 Bezirke.</p></div>
 <div><h3>Leistungen</h3>{svc_links}<a href="/wartung">Wartung</a><a href="/hausverwaltungen">Hausverwaltungen</a></div>
 <div><h3>Service</h3><a href="/fehlercode">Fehlercode-Finder</a><a href="/termin">Termin buchen</a><a href="/status">Auftrag verfolgen</a><a href="/wartungsabo">Wartungs-Abo</a><a href="/preise">Preise</a><a href="/fragen">Häufige Fragen</a></div>
 <div><h3>Kontakt</h3><a href="{TEL}">{TELH}</a><a href="{WA}">WhatsApp {WAH}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="/kontakt">Anfrage senden</a></div>
@@ -380,13 +381,10 @@ def build():
     # Rechtstexte
     def legal(slug, title, inner):
         out[slug] = page(slug, title, title, f'<section class="band"><div class="wrap text"><h1 style="font-size:40px">{title}</h1>{inner}</div></section>', noindex=slug in ('impressum','datenschutz'))
-    legal('impressum','Impressum', f'''<h2>Angaben gemäß § 5 DDG</h2><p>{FIRMA}<br>Landhausstraße 31<br>10717 Berlin</p>
-<p>Die Umfirmierung in Hauptstadt Haustechniker GmbH ist in Vorbereitung.</p>
+    legal('impressum','Impressum', f'''<h2>Angaben gemäß § 5 DDG</h2><p>{FIRMA}<br>Frankfurter Allee 65<br>10247 Berlin</p>
 <h2>Vertreten durch</h2><p>Geschäftsführer: Ubeydullah Tabu</p><h2>Kontakt</h2><p>Telefon: {TELH}<br>E-Mail: {MAIL}</p>
-<h2>Registereintrag</h2><p>Registergericht: Amtsgericht Charlottenburg<br>Registernummer: HRB 267639</p>
-<h2>Umsatzsteuer-ID</h2><p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE450479811</p>
-<h2>Berufsrechtliche Angaben</h2><p>Meisterbetrieb, eingetragen in die Handwerksrolle der Handwerkskammer Berlin, Blücherstraße 68, 10961 Berlin. Berufsbezeichnungen: Elektrotechnikermeister sowie Installateur- und Heizungsbauermeister, verliehen in Deutschland. Berufsrechtliche Regelung: Handwerksordnung (HwO). Berufshaftpflichtversicherung: LVM Landwirtschaftlicher Versicherungsverein Münster a.G., Kolde-Ring 21, 48126 Münster, Geltungsraum: Deutschland.</p>
-<h2>Standort und Einsätze</h2><p>Standort: Frankfurter Allee 65, 10247 Berlin. Einsätze in Zusammenarbeit mit der Perlecom GmbH, Frankfurter Allee 65, 10247 Berlin, Amtsgericht Charlottenburg, HRB 272219 B.</p>
+<h2>Registereintrag</h2><p>Registergericht: Amtsgericht Charlottenburg<br>Registernummer: HRB 272219 B</p>
+<h2>Ausführender Meisterbetrieb</h2><p>Die handwerklichen Arbeiten führt die {MEISTERBETRIEB}, Landhausstraße 31, 10717 Berlin, aus (Amtsgericht Charlottenburg, HRB 267639, USt-IdNr. DE450479811). Meisterbetrieb, eingetragen in die Handwerksrolle der Handwerkskammer Berlin, Blücherstraße 68, 10961 Berlin. Berufsbezeichnungen: Elektrotechnikermeister sowie Installateur- und Heizungsbauermeister, verliehen in Deutschland. Berufsrechtliche Regelung: Handwerksordnung (HwO). Berufshaftpflichtversicherung: LVM Landwirtschaftlicher Versicherungsverein Münster a.G., Kolde-Ring 21, 48126 Münster, Geltungsraum: Deutschland.</p>
 <h2>Verbraucherstreitbeilegung</h2><p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>''')
     legal('datenschutz','Datenschutzerklärung', f'''<h2>Verantwortlicher</h2><p>{FIRMA}, {ADR}. Telefon {TELH}, E-Mail {MAIL}.</p>
 <h2>Hosting und Aufruf der Website</h2><p>Die Website liegt bei der ALL-INKL.COM – Neue Medien Münnich, Friedersdorf (Deutschland). Beim Aufruf speichert der Server technisch notwendige Daten wie IP-Adresse, Datum, Uhrzeit und aufgerufene Seite, um die Website sicher und stabil bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden nach spätestens 14 Tagen gelöscht. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung.</p>
