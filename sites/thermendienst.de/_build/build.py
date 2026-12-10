@@ -167,7 +167,8 @@ TRUST = '''<section class="band dark"><div class="wrap">
 <div class="proof">
 <div><h3>Eingetragen bei der HWK Berlin</h3><p>Elektrotechnikermeister sowie Installateur- und Heizungsbauermeister. Den Meisterbrief zeigen wir Ihnen vor Ort.</p></div>
 <div><h3>Bericht und Fotos zu jedem Einsatz</h3><p>Sie bekommen Rechnung, Fotos und Protokoll digital. Das hilft bei Vermieter, Hausverwaltung und Versicherung.</p></div>
-<div><h3>Code statt Warteschleife</h3><p>Jede Anfrage bekommt einen Auftragscode. Damit sehen Sie live, wann der Monteur losfährt.</p></div>
+<div><h3>Eingetragen für Gas und Wasser</h3><p>Wir stehen im Installateurverzeichnis der Netzbetreiber: bei der NBB für Gas und bei den Berliner Wasserbetrieben für Trinkwasser. Nur eingetragene Betriebe dürfen an diese Leitungen.</p></div>
+<div><h3>Nach geltenden Regeln</h3><p>Gas nach DVGW-Regelwerk (TRGI), Trinkwasser nach TRWI und DIN 1988, Strom nach VDE. Jede Arbeit mit Prüfung und Protokoll.</p></div>
 </div>
 <div class="reviews"><span class="stars">★★★★★</span><div><b data-g="rating"></b> von 5 bei Google · <span data-g="count"></span> Bewertungen</div><a class="btn btn-line" style="margin-left:auto;color:#fff" href="#">Bewertungen lesen</a></div>
 </div></section>'''
@@ -218,7 +219,7 @@ def build():
 <section class="band" id="leistungen"><div class="wrap"><div class="head"><div><p class="kick">Leistungen</p><h2>Gas und Strom aus einer Hand</h2></div><p>Heizungsbauer und Elektromeister arbeiten im selben Betrieb. Sie brauchen nur eine Nummer.</p></div>
 <div class="svc">{cards}</div></div></section>
 <section class="band dark"><div class="wrap"><div class="head"><div><p class="kick">Warum wir</p><h2 style="color:#fff">Echter Meisterbetrieb, klarer Preis</h2></div><p style="color:#b9b5ae">Keine Vermittlung. Preis vor Arbeitsbeginn. <a href="/ueber-uns" style="color:#ff7a3d">Mehr über uns →</a></p></div>
-<div class="facts"><div><b>Meister</b><span>Elektro, Heizung, Sanitär im eigenen Betrieb</span></div><div><b>Preis vorab</b><span>Gesamtpreis vor Arbeitsbeginn, schriftlich</span></div><div><b>24/7</b><span>Notdienst, ab 30 Min. vor Ort</span></div><div><b>12</b><span>Berliner Bezirke, <a href="/einsatzgebiet" style="color:inherit">alle ansehen</a></span></div></div></div></section>
+<div class="facts"><div><b>Meister</b><span>Elektro, Heizung, Sanitär im eigenen Betrieb</span></div><div><b>Preis vorab</b><span>Gesamtpreis vor Arbeitsbeginn, schriftlich</span></div><div><b>24/7</b><span>Notdienst, ab 30 Min. vor Ort</span></div><div><b>12</b><span>Berliner Bezirke, <a href="/einsatzgebiet" style="color:inherit">alle ansehen</a></span></div></div><ul class="regs"><li><b>Handwerkskammer Berlin</b><span>Meisterbetrieb eingetragen</span></li><li><b>Gas</b><span>Installateurverzeichnis der NBB</span></li><li><b>Trinkwasser</b><span>Installateurverzeichnis der Berliner Wasserbetriebe</span></li><li><b>Regelwerk</b><span>DVGW (TRGI), TRWI und VDE</span></li></ul></div></section>
 <section class="band desk"><div class="wrap">
 <div class="dk-h"><p class="kick">Selbst erledigen</p><h2>Online, ohne Warteschleife</h2><p>Fehlercode eintippen, Termin wählen, Auftrag verfolgen. Rund um die Uhr.</p></div>
 <form class="fcs" data-fcs role="search" autocomplete="off" action="/fehlercode">
