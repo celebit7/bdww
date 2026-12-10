@@ -138,7 +138,7 @@ function scoreTable(rows,played,plus){
 }
 function resultHtml(o){ /* o: groupWins, smName, word, guess, right, caught, accusedName, seerName, pun, punFor */
   return `<div class="panel center"><p class="big ${o.groupWins?'win':'lose'}">${o.groupWins?'Die Gruppe gewinnt!':'Die Fake Fresse gewinnt!'}</p>
-  ${o.smAv?`<div class="hero">${avImg(o.smAv,'xl spy')}</div>`:''}<p>${esc(o.smName)} war die Fake Fresse.<br>Das Wort war <b style="color:var(--gold)">${esc(o.word)}</b>.</p>
+  ${o.smAv?`<div class="hero">${avImg(o.smAv,'xl spy')}<small class="hname">${esc(avName(o.smAv))}</small></div>`:''}<p>${esc(o.smName)} war die Fake Fresse.<br>Das Wort war <b style="color:var(--gold)">${esc(o.word)}</b>.</p>
   ${o.fakeHint?'<p class="hint">\ud83d\udd75\ufe0f Ihr Hinweis war <b>gef\u00e4lscht</b>.</p>':''}${o.guess?`<p class="hint">Getippt: \u201e${esc(o.guess)}\u201c \u2013 ${o.right?'richtig!':'falsch.'}</p>`:''}
   ${!o.caught?`<p class="hint">${o.accusedName!=null?esc(o.accusedName)+' wurde zu Unrecht verd\u00e4chtigt.':'Zweimal Gleichstand oder keine Stimmen.'}</p>`:''}
   ${o.seerName?`<p class="hint">Der Wissende war ${esc(o.seerName)}.</p>`:''}
@@ -331,7 +331,7 @@ function fakeHtml(list,sel){ /* list=[[index,name,text]] */
   ${sel!=null?`<form class="add" id="fkf"><input type="text" id="fkIn" maxlength="30" placeholder="Neuer Hinweis" autocomplete="off"><button class="btn pink">OK</button></form>`:''}</div>`;
 }
 function cardHtml(role,cat,word,info,smName){
-  if(role==='sm')return `<div class="card sm">${info&&info.spyAv?`<div class="hero">${avImg(info.spyAv,'xl spy')}</div>`:mask()}<div class="role">Du bist die Fake Fresse</div><p>Du kennst das Wort nicht. H\u00f6r gut zu und bluffe.</p><p class="cat" style="margin-top:12px">Thema: ${esc(cat)}</p>${smExtras(info||{})}</div>`;
+  if(role==='sm')return `<div class="card sm">${info&&info.spyAv?`<div class="hero">${avImg(info.spyAv,'xl spy')}<small class="hname">${esc(avName(info.spyAv))}</small></div>`:mask()}<div class="role">Du bist die Fake Fresse</div><p>Du kennst das Wort nicht. H\u00f6r gut zu und bluffe.</p><p class="cat" style="margin-top:12px">Thema: ${esc(cat)}</p>${smExtras(info||{})}</div>`;
   if(role==='seer')return `<div class="card"><div class="role" style="color:var(--cyan)">Der Wissende</div><p><b style="color:var(--gold);font-size:22px">${esc(smName)}</b><br>ist die Fake Fresse.</p><p>Du kennst das Wort nicht. Bluffe unauff\u00e4llig und hilf beim Enttarnen.</p><p class="cat" style="margin-top:12px">Thema: ${esc(cat)}</p></div>`;
   return `<div class="card"><p class="cat">${esc(cat)}</p><div class="word">${esc(word)}</div><p>Das ist das Geheimwort. Verrate es nicht direkt.</p></div>`;
 }
@@ -455,7 +455,7 @@ ACC.profile=()=>{if(!ACC.user||!ACC.prof){ACC.login('in',home);return;}MODE='acc
   on('pOut',async()=>{await API.signOut().catch(()=>{});ACC.user=null;ACC.prof=null;ACC.mode='';ls.set('ff_mode','');O.name=(ls.get('sm_name','')||'');ACC.entry(home);});
   on('pDel',()=>{const b=document.getElementById('pDel');if(b.dataset.sure){b.disabled=true;API.deleteMe().then(()=>{ACC.user=null;ACC.prof=null;ACC.mode='';ls.set('ff_mode','');paint('<div class="panel center"><p>Dein Konto und alle Punkte sind gel\u00f6scht.</p></div><button class="btn" id="dOk">OK</button>');on('dOk',()=>ACC.entry(home));}).catch(e=>{b.disabled=false;msg(authErr(e));});return;}
     b.dataset.sure=1;b.textContent='Wirklich l\u00f6schen? Nochmal tippen';b.classList.add('danger');msg('L\u00f6schen entfernt Konto, Level und Punkte endg\u00fcltig.');});};
-ACC.collHtml=()=>{const pl=packList(ME.uid);return `<p class="lbl" style="margin-top:14px">Deine Figuren</p><div class="coll">${BASE.map(a=>`<span title="${esc(avName(a))}">${avImg(a)}</span>`).join('')}${pl.map(([L,a])=>L<=ME.lv?`<span title="${esc(avName(a))}">${avImg(a)}</span>`:`<span class="lock" title="Paket bei Level ${L}">\ud83c\udf81<small>Lv ${L}</small></span>`).join('')}</div>`;};
+ACC.collHtml=()=>{const pl=packList(ME.uid);return `<p class="lbl" style="margin-top:14px">Deine Figuren</p><div class="coll">${BASE.concat(pl.filter(x=>x[0]<=ME.lv).map(x=>x[1])).map(a=>`<span class="ci" style="--rc:${rarOf(a)[1]}">${avImg(a)}<small>${esc(avName(a))}</small></span>`).join('')}${pl.filter(x=>x[0]>ME.lv).map(([L])=>`<span class="ci lock"><i>\ud83c\udf81</i><small>Level ${L}</small></span>`).join('')}</div>`;};
 ACC.board=async()=>{MODE='acc';paint('<div class="panel center"><p>Bestenliste wird geladen \u2026</p></div>');let rows=[];
   try{rows=await API.top();}catch(e){paint(`<div class="panel center"><p>${esc(authErr(e))}</p></div><button class="btn" id="bBack">Zur\u00fcck</button>`);on('bBack',home);return;}
   const me=ACC.user&&ACC.user.id;
