@@ -194,4 +194,10 @@ $$('form[data-fcs]').forEach(function(f){var q=$('input',f),L=$('.fcs-list',f),I
   $$('[data-q]',f).forEach(function(b){b.addEventListener('click',function(){q.value=b.dataset.q;q.focus();fcData().then(function(D){if(!IX)build(D);run()})})});
   document.addEventListener('click',function(e){if(!f.contains(e.target))L.hidden=true});
 });
+
+/* Leistungskarten: Loop-Video nur auf großen Bildschirmen, nur sichtbar */
+(function(){var vs=document.querySelectorAll('.card video[data-src]');if(!vs.length)return
+var c=navigator.connection;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData)||!matchMedia('(min-width:701px)').matches||!('IntersectionObserver' in window))return
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;v.addEventListener('playing',function(){v.classList.add('on')},{once:true})}v.play().catch(function(){})}else if(v.src){v.pause()}})},{rootMargin:'100px'})
+vs.forEach(function(v){io.observe(v)})})();
 })();

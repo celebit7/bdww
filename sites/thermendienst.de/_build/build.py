@@ -72,6 +72,21 @@ THEMEN = ['Gastherme','Boiler','Durchlauferhitzer','Heizung','Öfen','Notdienst 
 def ph(img, alt=''):
     return f'<div class="ph"><img src="/assets/img/{img}.webp" alt="{html.escape(alt)}" loading="lazy" onerror="this.remove()"></div>'
 
+
+# Leistungskarten: neues Foto + kurzes Loop-Video (Video nur Desktop, per JS geladen)
+CM_BASE = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3II3RdI5ZSCDxpVX8duKBt7O8ln/'  # später auf /assets/img + /assets/video umstellen
+CARD_MEDIA = {  # slug: (bild_url, video_url)
+    'gastherme-berlin': (CM_BASE+'566d010c-f9bf-488d-adc2-f7001d88c93f.jpg', CM_BASE+'653bfe8a-96bb-4da3-8e17-3977fbba5570.mp4'),
+    'boiler-berlin': (CM_BASE+'258157c1-88c1-4851-bcb7-c8730ef5ef52.jpg', CM_BASE+'bc419615-b705-4546-b30a-0252aa7d8760.mp4'),
+    'durchlauferhitzer-berlin': (CM_BASE+'a105ca3c-3890-4735-a59c-24b935c0f8ff.jpg', CM_BASE+'9a0267e6-8f5a-423c-a7bf-d058b823dc86.mp4'),
+    'heizung-berlin': (CM_BASE+'b96ba15b-1be5-47ac-835a-1b289105f95a.jpg', CM_BASE+'79e3f2f6-14f6-40aa-a88d-11ae182fa23a.mp4'),
+    'ofen-berlin': (CM_BASE+'2a63d803-f039-450f-b4e7-72964fbc48a3.jpg', CM_BASE+'57931034-da29-479c-935d-a208ba57a849.mp4'),
+}
+def card_ph(slug, img, alt=''):
+    m = CARD_MEDIA.get(slug)
+    if not m: return ph(img, alt)
+    return f'<div class="ph"><img src="{m[0]}" alt="{html.escape(alt)}" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="{m[1]}"></video></div>'
+
 import hashlib as _h
 VER = _h.md5((open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','css','site.css'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','js','site.js'),'rb').read())).hexdigest()[:8]
 
@@ -193,7 +208,7 @@ FOTO_SEC = '''<section class="band"><div class="wrap split">
 def build():
     out = {}
     # Startseite
-    cards = ''.join(f'<a class="card" href="/{s[0]}">{ph(s[6], s[1])}<div class="in"><h3>{s[1]}</h3><p>{s[2]}</p><span class="pr">{s[12]}</span></div></a>' for s in SVC)
+    cards = ''.join(f'<a class="card" href="/{s[0]}">{card_ph(s[0], s[6], s[1])}<div class="in"><h3>{s[1]}</h3><p>{s[2]}</p><span class="pr">{s[12]}</span></div></a>' for s in SVC)
     home_faq = [('Was kostet eine Thermenwartung?','Ab 129 € inklusive Protokoll.'),
         ('Meine Therme zeigt einen Fehlercode. Was tun?','Code im <a href="/fehlercode">Fehlercode-Finder</a> eingeben oder ein Foto per WhatsApp schicken. Wir sagen Ihnen kostenlos, was los ist.'),
         ('Dürfen Sie Durchlauferhitzer anschließen?','Ja. Als eingetragener Elektro-Meisterbetrieb schließen wir Starkstromgeräte an und prüfen Leitung und Absicherung.'),
