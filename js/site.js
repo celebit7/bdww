@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var TEL='tel:+493025559736',WA='https://wa.me/493075666759';
+var TEL='tel:+493082690221',WA='https://wa.me/493075666759';
 /* Daten einmal laden */
 var FCP=null;var fcData=function(){return FCP||(FCP=fetch('js/fehlercodes.json').then(function(r){return r.json()}).then(function(j){return j.brands}))};
 var fcSlug=function(t){return String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
@@ -27,7 +27,7 @@ function send(form,extra,done){
     out.className='msg ok';
     out.innerHTML=done?done(j):('Danke! Wir melden uns schnellstmöglich.'+(j.code?'<br>Ihr Auftragscode: <span class="code">'+esc(j.code)+'</span><br><a href="/status?code='+esc(j.code)+'">Status live verfolgen</a>':''));
     form.reset();
-  }).catch(function(e){out.className='msg err';out.innerHTML='Das hat nicht geklappt ('+esc(e.message)+'). Bitte rufen Sie an: <a href="'+TEL+'">030 2555 9736</a>'})
+  }).catch(function(e){out.className='msg err';out.innerHTML='Das hat nicht geklappt ('+esc(e.message)+'). Bitte rufen Sie an: <a href="'+TEL+'">030 8269 0221</a>'})
   .finally(function(){if(btn){btn.disabled=false;btn.textContent=btn.dataset.t}});
 }
 $$('form[data-send]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();send(f)})});
@@ -128,7 +128,7 @@ if(sf){
   var load=function(code){
     fetch('https://thermendienst.de/api/status.php?code='+encodeURIComponent(code),{headers:{Accept:'application/json'}}).then(function(r){return r.json()}).then(function(j){
       var o=$('.st-out');o.hidden=false;
-      if(!j.ok){o.innerHTML='<p class="msg err">Code nicht gefunden. Bitte prüfen oder anrufen: <a href="'+TEL+'">030 2555 9736</a></p>';return}
+      if(!j.ok){o.innerHTML='<p class="msg err">Code nicht gefunden. Bitte prüfen oder anrufen: <a href="'+TEL+'">030 8269 0221</a></p>';return}
       var i=STEPS.map(function(s){return s[0]}).indexOf(j.status);
       o.innerHTML='<h3>Auftrag '+esc(j.code)+(j.thema?' · '+esc(j.thema):'')+'</h3>'+(j.termin?'<p>Termin: '+esc(j.termin)+'</p>':'')+(j.monteur?'<p>Monteur: '+esc(j.monteur)+(j.eta?' · Ankunft ca. '+esc(j.eta):'')+'</p>':'')
         +'<ol class="track">'+STEPS.map(function(s,k){return '<li class="'+(k<i?'done':k===i?'done now':'')+'"><span>'+s[1]+'</span></li>'}).join('')+'</ol><p style="color:var(--mut);font-size:14px">Aktualisiert sich alle 30 Sekunden.</p>';
