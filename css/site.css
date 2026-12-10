@@ -329,3 +329,4 @@ footer .ff .btn{display:inline-flex;padding:13px 22px}footer .ff .btn-wa:hover,f
 .jn{display:block;font-size:13px;font-weight:700;letter-spacing:.02em;color:#ffffffd9;margin-bottom:4px}
 .jcta h2{margin:0}
 @media (max-width:700px){.jl{align-items:flex-start}}
+@media (min-width:901px){.jcta{flex-wrap:nowrap}.jcta .jl{flex:1 1 auto}.jcta .btns{flex:0 0 auto;flex-wrap:nowrap}.jcta p{max-width:46ch}}
