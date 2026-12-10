@@ -168,6 +168,8 @@ def fc_form(marke='', code='', title='Fehlercode an uns senden'):
 CTA = f'''<section class="band" style="padding-top:0"><div class="wrap"><div class="cta"><div><h2>Problem jetzt lösen lassen</h2><p>Rund um die Uhr erreichbar, ab 30 Min. vor Ort.</p></div>
 <div class="btns"><a class="btn btn-white" href="{TEL}">Anrufen {TELH}</a><a class="btn btn-line" href="/termin">Termin buchen</a></div></div></div></section>'''
 
+CTA_TOP = CTA.replace('class="band" style="padding-top:0"','class="band ctatop"',1)
+
 def faq(items):
     return ''.join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(items))
 
@@ -224,7 +226,7 @@ def build():
 <a class="ptag r" href="/wartung"><small>Thermenwartung</small><b>ab 129 €</b></a></figure>
 </div>
 <script>(()=>{{const f=document.querySelector('.stage'),a=f.querySelector('.v1'),b=f.querySelector('.v2');if(matchMedia('(prefers-reduced-motion: reduce)').matches){{a.removeAttribute('autoplay');a.pause();return}}a.addEventListener('ended',()=>{{b.currentTime=0;b.play().then(()=>f.classList.add('looping')).catch(()=>{{}})}});}})()</script></section>
-<section class="band calcband"><div class="wrap"><div class="calc" id="calc"><h2>Was kostet meine Reparatur?</h2><p class="sub">Drei Klicks, ehrlicher Richtpreis inkl. MwSt.</p>
+{CTA_TOP}<section class="band calcband"><div class="wrap"><div class="calc" id="calc"><h2>Was kostet meine Reparatur?</h2><p class="sub">Drei Klicks, ehrlicher Richtpreis inkl. MwSt.</p>
 <div class="step"><b>Gerät</b><div class="opts" id="c-dev"></div></div>
 <div class="step" id="s-iss"><b>Problem</b><div class="opts" id="c-iss"></div></div>
 <div class="step"><b>Wann?</b><div class="opts" id="c-when"></div></div>
@@ -249,8 +251,7 @@ def build():
 <a class="t2" href="/termin"><span class="t2i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Termin buchen</b><small>Tag und Zeitfenster wählen</small></span></a>
 <a class="t2" href="/status"><span class="t2i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Auftrag verfolgen</b><small>Live sehen, wann der Monteur kommt</small></span></a>
 <a class="t2" href="/wartungsabo"><span class="t2i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.6 3.4 8.3 8 9 4.6-.7 8-4.4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Wartungs-Abo</b><small>ab 12,90 € mtl., Vorrang im Notdienst</small></span></a>
-</div></div></section>
-{CTA}'''
+</div></div></section>'''
     more_faq = home_faq + [
         ('Was kostet ein Durchlauferhitzer-Tausch?','Ab 380 € inklusive Montage und Prüfung. Das Gerät kommt dazu, An- und Abfahrt berechnen wir wie Arbeitszeit.'),
         ('Was kostet es, einen Boiler zu entkalken oder zu tauschen?','Entkalken ab 250 €. Tauschen ab 700 € nur Montage, das Gerät kommt dazu.'),

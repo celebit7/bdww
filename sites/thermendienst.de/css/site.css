@@ -317,3 +317,6 @@ footer .ff .btn{display:inline-flex;padding:13px 22px}footer .ff .btn-wa:hover,f
 
 /* Karten: Hover */
 .card .ph{overflow:hidden}.card .ph img,.card .ph video{transition:transform .5s ease,opacity .4s}@media (hover:hover){.svc .card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}.svc .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #00000059}.svc .card:hover .ph img,.svc .card:hover .ph video{transform:scale(1.05)}}
+
+/* CTA direkt unter Hero */
+.ctatop{background:#0d0f12;padding:clamp(12px,2vw,24px) 0 clamp(28px,3vw,44px)}
