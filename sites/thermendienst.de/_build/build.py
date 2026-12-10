@@ -105,7 +105,7 @@ def page(path, title, desc, body, active='', noindex=False, schema=None):
 <div class="ff-btn"><button class="btn btn-fire" type="submit">Code prüfen</button><a class="btn btn-wa" id="fcf-w" href="{WA}">Per WhatsApp an uns</a><button class="btn btn-line" type="button" id="fcf-x">Ich weiß es nicht</button></div>
 <p class="ff-r" aria-live="polite">Marke wählen, Code eintippen, Bedeutung sehen. Oder direkt per WhatsApp an {WAH} senden.</p>
 </form></div><div class="wrap">
-<div><a class="logo" href="/" style="color:#fff">{LOGO}<span>Hauptstadt Thermendienst</span></a><p style="margin-top:12px">Ein Service der {FIRMA}. Ausführung durch unseren Partner-Meisterbetrieb für Heizung, Sanitär und Elektro. Berlin, alle 12 Bezirke.</p></div>
+<div><a class="logo" href="/" style="color:#fff">{LOGO}<span>Hauptstadt Thermendienst</span></a><p style="margin-top:12px">Ein Service der {FIRMA} Ausführung durch unseren Partner-Meisterbetrieb für Heizung, Sanitär und Elektro. Berlin, alle 12 Bezirke.</p></div>
 <div><h3>Leistungen</h3>{svc_links}<a href="/wartung">Wartung</a><a href="/hausverwaltungen">Hausverwaltungen</a></div>
 <div><h3>Service</h3><a href="/fehlercode">Fehlercode-Finder</a><a href="/termin">Termin buchen</a><a href="/status">Auftrag verfolgen</a><a href="/wartungsabo">Wartungs-Abo</a><a href="/preise">Preise</a><a href="/fragen">Häufige Fragen</a></div>
 <div><h3>Kontakt</h3><a href="{TEL}">{TELH}</a><a href="{WA}">WhatsApp {WAH}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="/kontakt">Anfrage senden</a></div>
