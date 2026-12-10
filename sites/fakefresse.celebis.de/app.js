@@ -172,6 +172,7 @@ function paint(h){
   const focusId=a&&a.id&&a.tagName==='INPUT'?a.id:null;
   const hd=(h.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>|class="lbl">([^<]*)/)||[])[0]||'';
   app.innerHTML=h;
+  bindPeek();
   if(hd!==paint.k){if(paint.k!==undefined){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');sfx('swish');}paint.k=hd;}
   Object.entries(keep).forEach(([id,v])=>{const i=document.getElementById(id);if(i&&v)i.value=v;});
   if(focusId){const i=document.getElementById(focusId);if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length);}catch(e){}}}
@@ -345,6 +346,20 @@ function fakeHtml(list,sel){ /* list=[[index,name,text]] */
   return `<div class="panel pkgp"><p class="lbl">\ud83d\udce6 F\u00e4lscher: welchen Hinweis umschreiben?</p><div class="pchips">${list.map(([i,n,t])=>`<button class="pc fk" data-fk="${i}" aria-pressed="${sel===i}">${esc(n)}: ${esc(t)}</button>`).join('')}</div>
   ${sel!=null?`<form class="add" id="fkf"><input type="text" id="fkIn" maxlength="30" placeholder="Neuer Hinweis" autocomplete="off"><button class="btn pink">OK</button></form>`:''}</div>`;
 }
+/* Eigene Figur unten links: gedr\u00fcckt halten (oder hochziehen) = Figur h\u00e4lt das Wort hoch, loslassen = verdeckt */
+function peekHtml(role,cat,word,line,av,lv,spyAv){
+  const inner=role==='sm'?`${spyAv?`<span class="pks">${avImg(spyAv,'')}<i>${esc(avName(spyAv))}</i></span>`:''}<b class="pkt" style="color:var(--pink)">Du bist die Fake Fresse</b><small>Thema: ${esc(cat)}</small>${line.replace(/Du bist die Fake Fresse( \u00b7 )?/,'')}`
+    :role==='seer'?`<b class="pkt" style="color:var(--cyan)">Der Wissende</b>${line}`
+    :`<small>${esc(cat)}</small><b class="pkw">${esc(word)}</b>`;
+  return `<div class="peek" id="peek"><div class="pkb" aria-live="polite">${inner}</div><button type="button" class="pkf" id="pkf" aria-label="Gedr\u00fcckt halten: dein Wort zeigen">${avImg(av,'big',lv)}<small>\ud83d\udc46 halten</small></button></div>`;
+}
+function bindPeek(){const pk=document.getElementById('peek'),f=document.getElementById('pkf');if(!pk||!f)return;let t0=0,y0=0,tm=null;
+  const on=()=>{clearTimeout(tm);if(!pk.classList.contains('show')){pk.classList.add('show');sfx('tap');try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}}};
+  const off=()=>{pk.classList.remove('show');pk.style.removeProperty('--lift');};
+  f.addEventListener('pointerdown',e=>{e.preventDefault();t0=Date.now();y0=e.clientY;try{f.setPointerCapture(e.pointerId);}catch(_){}on();});
+  f.addEventListener('pointermove',e=>{if(!t0)return;const d=Math.max(0,Math.min(60,y0-e.clientY));pk.style.setProperty('--lift',d+'px');});
+  const up=()=>{if(!t0)return;const quick=Date.now()-t0<250;t0=0;pk.style.removeProperty('--lift');if(quick)tm=setTimeout(off,2500);else off();};
+  f.addEventListener('pointerup',up);f.addEventListener('pointercancel',up);f.addEventListener('contextmenu',e=>e.preventDefault());}
 function cardHtml(role,cat,word,info,smName){
   if(role==='sm')return `<div class="card sm">${info&&info.spyAv?`<div class="hero">${avImg(info.spyAv,'xl spy')}<small class="hname">${esc(avName(info.spyAv))}</small></div>`:mask()}<div class="role">Du bist die Fake Fresse</div><p>Du kennst das Wort nicht. H\u00f6r gut zu und bluffe.</p><p class="cat" style="margin-top:12px">Thema: ${esc(cat)}</p>${smExtras(info||{})}</div>`;
   if(role==='seer')return `<div class="card"><div class="role" style="color:var(--cyan)">Der Wissende</div><p><b style="color:var(--gold);font-size:22px">${esc(smName)}</b><br>ist die Fake Fresse.</p><p>Du kennst das Wort nicht. Bluffe unauff\u00e4llig und hilf beim Enttarnen.</p><p class="cat" style="margin-top:12px">Thema: ${esc(cat)}</p></div>`;
@@ -681,7 +696,9 @@ O.render=()=>{
   const inRound=s.players.some(p=>p.pid===me&&p.inRound);
   const pv=O.priv&&O.priv.rid===s.rid?O.priv:null;
   const fakeUsed=O.fakeRid===s.rid;
-  const cardLine=pv?(pv.role==='sm'?smLine(Object.assign({},pv,{fakeUsed})):pv.role==='seer'?`<p class="tag">Du bist der Wissende \u00b7 ${esc(pv.smName)} ist die Fake Fresse</p>`:`<p class="tag">Dein Wort: <b>${esc(pv.word)}</b></p>`):'';
+  const meP=s.players.find(p=>p.pid===me)||{};
+  const cardLine0=pv?(pv.role==='sm'?smLine(Object.assign({},pv,{fakeUsed})):pv.role==='seer'?`<p class="tag">Du bist der Wissende \u00b7 ${esc(pv.smName)} ist die Fake Fresse</p>`:`<p class="tag">Dein Wort: <b>${esc(pv.word)}</b></p>`):'';
+  const cardLine=pv?peekHtml(pv.role,pv.cat,pv.word,pv.role==='sm'?smLine(Object.assign({},pv,{fakeUsed})):pv.role==='seer'?`<p>${esc(pv.smName)} ist die Fake Fresse</p>`:'',meP.av,meP.lv,pv.spyAv):'';
   const fakeBoxO=()=>pv&&pv.role==='sm'&&pv.pkg==='fake'&&!fakeUsed?fakeHtml((s.clues||[]).map((c,k)=>[k,nm(c.pid),c.text]).filter(([k])=>s.clues[k].pid!==me),O.fkSel):'';
   const dd=id=>(s.players.find(x=>x.pid===id)||{}).did,blk=id=>SAFE.isBlocked(dd(id));
   const clueList=()=>s.clues&&s.clues.length?`<ul class="clues">${s.clues.map(c=>`<li><span>${E(c.pid)}</span><b>${blk(c.pid)?'<i class="hint">ausgeblendet</i>':esc(c.text)}</b></li>`).join('')}</ul>`:'<p class="hint">Noch keine Hinweise.</p>';
@@ -828,7 +845,8 @@ B.render=()=>{
   const clueHtml=()=>r.clues.length?`<ul class="clues">${r.clues.map(c=>`<li><span>${nm(c.who)}${c.who===0&&P[0].name!=='Ich'?' (du)':''}</span><b>${esc(c.text)}</b></li>`).join('')}</ul>`:'<p class="hint">Noch keine Hinweise.</p>';
   const info=r?{hints:r.hints,tipName:r.tip>=0&&P[r.tip]?P[r.tip].name:'',pkg:r.pkg,extra:r.extra,fakeUsed:!!r.faked,spyAv:r.spyAv}:{};
   const fakeBox=()=>r.sm===0&&r.pkg==='fake'&&!r.faked&&!r.tie?fakeHtml(r.clues.map((c,k)=>[k,P[c.who].name,c.text]).filter(([k])=>r.clues[k].who!==0),r.fkSel):'';
-  const line=()=>r.sm===0?smLine(info):r.seer===0?`<p class="tag">Du bist der Wissende \u00b7 ${nm(r.sm)} ist die Fake Fresse</p>`:`<p class="tag">Dein Wort: <b>${esc(r.word)}</b></p>`;
+  const line=()=>peekHtml(r.sm===0?'sm':r.seer===0?'seer':'word',r.cat,r.word,r.sm===0?smLine(info):r.seer===0?`<p>${esc(P[r.sm].name)} ist die Fake Fresse</p>`:'',O.av,ACC.lv(),r.spyAv);
+  const line0=()=>r.sm===0?smLine(info):r.seer===0?`<p class="tag">Du bist der Wissende \u00b7 ${nm(r.sm)} ist die Fake Fresse</p>`:`<p class="tag">Dein Wort: <b>${esc(r.word)}</b></p>`;
   if(S.phase==='setup'){
     h=`<div class="panel"><p class="lbl">Dein Name</p><input type="text" id="bn" maxlength="18" value="${esc(S.name)}" autocomplete="off">
     <p class="lbl" style="margin-top:14px">Computer-Gegner</p><div class="row">${[2,3,4,5].map(n=>`<button class="chip" data-bots="${n}" aria-pressed="${S.bots===n}">${n}</button>`).join('')}</div>

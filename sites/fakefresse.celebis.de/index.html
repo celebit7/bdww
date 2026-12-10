@@ -200,12 +200,26 @@ img.av.xl.spy{border-color:var(--pink);box-shadow:0 8px 24px rgba(0,0,0,.4),0 0 
 .camact{position:absolute;top:6px;right:6px;display:flex;gap:4px}
 .camact button{background:rgba(18,10,43,.8);border:1px solid var(--edge);border-radius:8px;font-size:12px;font-weight:800;padding:4px 8px;color:var(--ink)}
 .order li{font-weight:600}
-#app.enter{animation:enter .32s cubic-bezier(.2,.8,.2,1)}
+#app.enter>*:not(.peek){animation:enter .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes enter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#app.enter{animation:none}}
+@media (prefers-reduced-motion:reduce){#app.enter>*{animation:none}}
 #mute{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:50;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:color-mix(in srgb,var(--panel) 80%,transparent);color:var(--ink);font-size:18px;cursor:pointer;backdrop-filter:blur(6px)}
 .btn{transition:transform .08s ease,filter .15s}.btn:active{transform:scale(.96)}.btn:hover{filter:brightness(1.08)}
 .panel{box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.peek{position:fixed;left:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:40;--lift:0px;pointer-events:none}
+.pkf{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;color:var(--mute);font:700 11px Nunito,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .1s cubic-bezier(.2,1.9,.45,1);transform:translateY(calc(-1 * var(--lift)))}
+.pkf .av{width:76px!important;height:76px!important;border-radius:20px}
+.pkf .avw,.pkf>img{filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.pks{float:right;margin:0 0 4px 10px;text-align:center;font:700 10px Nunito,sans-serif;color:#b0306a}.pks img{width:54px;height:54px;border-radius:12px;display:block;box-shadow:0 0 0 2px var(--pink)}.pks i{font-style:normal}
+.peek.show .pkf{transform:translateY(calc(-14px - var(--lift))) rotate(-5deg) scale(1.08)}
+.pkb{position:absolute;left:4px;bottom:calc(100% + 22px + var(--lift));min-width:200px;max-width:min(80vw,330px);background:#fffdf3;color:#1b123f;border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 3px var(--gold);transform-origin:40px 100%;transform:translateY(70px) scale(.35,.15);opacity:0;transition:transform .13s cubic-bezier(.2,1.9,.45,1),opacity .05s;text-align:left}
+.pkb:after{content:"";position:absolute;left:34px;bottom:-26px;width:8px;height:26px;border-radius:3px;background:linear-gradient(90deg,#a8692f,#d79a52,#a8692f);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.peek.show .pkb{transform:none;opacity:1}
+.pkb small{display:block;color:#6b5fa8;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.pkb .pkw{display:block;font:400 30px/1.1 "Lilita One",sans-serif;color:#1b123f}
+.pkb .pkt{display:block;font:400 19px/1.15 "Lilita One",sans-serif}
+.pkb .tag,.pkb p{text-align:left;margin:6px 0 0;background:none;border:0;padding:0;color:#1b123f;font-size:14px}
+#app{padding-bottom:120px}
 </style>
 
 </head>
@@ -218,8 +232,8 @@ img.av.xl.spy{border-color:var(--pink);box-shadow:0 8px 24px rgba(0,0,0,.4),0 0 
   <div id="app"></div>
 </main>
 
-<script src="config.js?v=202612101814"></script>
-<script src="app.js?v=202612101814"></script>
+<script src="config.js?v=202612101825"></script>
+<script src="app.js?v=202612101825"></script>
 
 </body>
 </html>
