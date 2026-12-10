@@ -4,7 +4,7 @@ Texte hier ändern, dann neu bauen. Kopf, Menü, Fuß und Handy-Leiste sind übe
 import os, html, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = 'https://thermendienst.de'
-TEL, TELH = 'tel:+493025559736', '030 2555 9736'
+TEL, TELH = 'tel:+493082690221', '030 8269 0221'
 WA, WAH = 'https://wa.me/493075666759', '030 7566 6759'
 MAIL = 'service@thermendienst.de'
 FIRMA = 'BeDeWo Plus UG (haftungsbeschränkt)'
@@ -83,13 +83,13 @@ def page(path, title, desc, body, active='', noindex=False, schema=None):
     svc_links = ''.join(f'<a href="/{s[0]}">{s[1]}</a>' for s in SVC)
     return f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{html.escape(title)} | Hauptstadt Thermendienst</title><meta name="description" content="{html.escape(desc)}">
+<title>{html.escape(title)} | Thermendienst</title><meta name="description" content="{html.escape(desc)}">
 {'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">'}
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="{DOMAIN}/img/og.jpg"><meta property="og:locale" content="de_DE">
 <meta name="theme-color" content="#121418"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css?v={VER}">{sch}
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/">{LOGO}<span>Hauptstadt Thermendienst<small>Meisterbetrieb · Berlin</small></span></a>
+<header class="top"><div class="wrap"><a class="logo" href="/">{LOGO}<span>Thermendienst<small>Meisterbetrieb · Berlin</small></span></a>
 <nav class="nav">{navh}</nav><a class="hcall" href="{TEL}">{TELH}</a><button class="menu" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div></header>
 <div class="drawer" id="drawer" hidden><div class="dr-in" role="dialog" aria-label="Menü"><button class="dr-x" aria-label="Menü schließen">×</button>
 <div class="dr-g"><h3>Leistungen</h3>{svc_links}<a href="/wartung">Wartung</a><a href="/hausverwaltungen">Hausverwaltungen</a></div>
@@ -105,7 +105,7 @@ def page(path, title, desc, body, active='', noindex=False, schema=None):
 <div class="ff-btn"><button class="btn btn-fire" type="submit">Code prüfen</button><a class="btn btn-wa" id="fcf-w" href="{WA}">Per WhatsApp an uns</a><button class="btn btn-line" type="button" id="fcf-x">Ich weiß es nicht</button></div>
 <p class="ff-r" aria-live="polite">Marke wählen, Code eintippen, Bedeutung sehen. Oder direkt per WhatsApp an {WAH} senden.</p>
 </form></div><div class="wrap">
-<div><a class="logo" href="/" style="color:#fff">{LOGO}<span>Hauptstadt Thermendienst</span></a><p style="margin-top:12px">Ein Service der {FIRMA}, Meisterbetrieb für Heizung, Sanitär und Elektro. Standort: Frankfurter Allee 65, 10247 Berlin. Berlin, alle 12 Bezirke.</p></div>
+<div><a class="logo" href="/" style="color:#fff">{LOGO}<span>Thermendienst</span></a><p style="margin-top:12px">Ein Service der {FIRMA}, Meisterbetrieb für Heizung, Sanitär und Elektro. Standort: Frankfurter Allee 65, 10247 Berlin. Berlin, alle 12 Bezirke.</p></div>
 <div><h3>Leistungen</h3>{svc_links}<a href="/wartung">Wartung</a><a href="/hausverwaltungen">Hausverwaltungen</a></div>
 <div><h3>Service</h3><a href="/fehlercode">Fehlercode-Finder</a><a href="/termin">Termin buchen</a><a href="/status">Auftrag verfolgen</a><a href="/wartungsabo">Wartungs-Abo</a><a href="/preise">Preise</a><a href="/fragen">Häufige Fragen</a></div>
 <div><h3>Kontakt</h3><a href="{TEL}">{TELH}</a><a href="{WA}">WhatsApp {WAH}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="/kontakt">Anfrage senden</a></div>
@@ -159,7 +159,7 @@ def faq(items):
 def faq_schema(items):
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in items]}
 
-BUSINESS = {"@context":"https://schema.org","@type":"HVACBusiness","name":"Hauptstadt Thermendienst","url":DOMAIN,"telephone":"+49 30 25559736","priceRange":"€€","areaServed":"Berlin","openingHours":"Mo-Su 00:00-23:59","address":{"@type":"PostalAddress","streetAddress":"Frankfurter Allee 65","postalCode":"10247","addressLocality":"Berlin","addressCountry":"DE"},"parentOrganization":{"@type":"Organization","name":FIRMA}}
+BUSINESS = {"@context":"https://schema.org","@type":"HVACBusiness","name":"Thermendienst","url":DOMAIN,"telephone":"+49 30 82690221","priceRange":"€€","areaServed":"Berlin","openingHours":"Mo-Su 00:00-23:59","address":{"@type":"PostalAddress","streetAddress":"Frankfurter Allee 65","postalCode":"10247","addressLocality":"Berlin","addressCountry":"DE"},"parentOrganization":{"@type":"Organization","name":FIRMA}}
 
 TRUST = '''<section class="band dark"><div class="wrap">
 <div class="head"><div><p class="kick">Warum wir</p><h2 style="color:#fff">Prüfen Sie uns, bevor Sie uns reinlassen</h2></div><p style="color:#b9b5ae">Ein echter Meisterbetrieb mit Eintrag bei der Handwerkskammer, festen Preisen und Nachweisen zu jedem Einsatz. Keine Vermittlung, kein Callcenter.</p></div>
@@ -340,7 +340,7 @@ def build():
     out['wartungsabo'] = page('wartungsabo','Wartungs-Abo für Gasthermen ab 12,90 € im Monat','Jährliche Thermenwartung im Abo, Vorrang im Notdienst. Ab 12,90 € im Monat, nach 12 Monaten monatlich kündbar.', body, active='/wartungsabo')
 
     # Kontakt, Danke, 404, Kündigen
-    out['kontakt'] = page('kontakt','Kontakt und Anfrage','Anfrage an den Hauptstadt Thermendienst: Telefon, WhatsApp oder Formular.', form('Anfrage senden') + CTA)
+    out['kontakt'] = page('kontakt','Kontakt und Anfrage','Anfrage an den Thermendienst: Telefon, WhatsApp oder Formular.', form('Anfrage senden') + CTA)
     out['danke'] = page('danke','Danke','', f'''<section class="band"><div class="wrap" style="max-width:720px"><h1 style="font-size:40px">Danke, Ihre Anfrage ist da.</h1><p class="lead" style="margin-top:14px">Wir melden uns schnellstmöglich. Im Notfall bitte anrufen: <a href="{TEL}">{TELH}</a></p><p>Mit Ihrem Auftragscode können Sie den <a href="/status">Status live verfolgen</a>.</p><a class="btn btn-fire" href="/">Zur Startseite</a></div></section>''', noindex=True)
     out['404'] = page('404','Seite nicht gefunden','', f'''<section class="band"><div class="wrap" style="max-width:720px"><h1 style="font-size:40px">Diese Seite gibt es nicht.</h1><p class="lead" style="margin-top:14px">Vielleicht hilft das hier:</p><div class="btns"><a class="btn btn-fire" href="/">Startseite</a><a class="btn btn-line" href="{TEL}">Anrufen</a></div></div></section>''', noindex=True)
     out['kuendigen'] = page('kuendigen','Verträge hier kündigen','Wartungs-Abo online kündigen.', f'''<section class="band"><div class="wrap" style="max-width:820px"><h1 style="font-size:40px;margin-bottom:12px">Vertrag kündigen</h1><p class="lead">Hier kündigen Sie Ihr Wartungs-Abo. Sie bekommen eine Bestätigung per E-Mail.</p>

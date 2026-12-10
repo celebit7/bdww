@@ -22,10 +22,10 @@ if ($d['adresse']!=='') $d['nachricht'] = "Adresse: {$d['adresse']}\n".$d['nachr
 $code = '';
 try { $code = create_auftrag($d); } catch (Throwable $e) { error_log('auftrag: '.$e->getMessage()); } // E-Mail geht trotzdem raus
 $art = $d['tarif']!=='' ? 'ABO' : (stripos($d['thema'],'Kündigung')!==false ? 'KÜNDIGUNG' : ($d['termin']!=='' ? 'TERMIN' : 'Anfrage'));
-$text = "Webanfrage Hauptstadt Thermendienst ($art)\n\nCode: $code\nThema: {$d['thema']}\n".($d['tarif']?"Tarif: {$d['tarif']}\n":'')."Termin: {$d['termin']}\n\nName: {$d['name']}\nTelefon: {$d['telefon']}\nE-Mail: {$d['email']}\nPLZ: {$d['plz']}\n\nNachricht:\n{$d['nachricht']}\n\nZeit: ".date('d.m.Y H:i')."\nStatus ändern: https://www.thermendienst.de/monteur";
+$text = "Webanfrage Thermendienst ($art)\n\nCode: $code\nThema: {$d['thema']}\n".($d['tarif']?"Tarif: {$d['tarif']}\n":'')."Termin: {$d['termin']}\n\nName: {$d['name']}\nTelefon: {$d['telefon']}\nE-Mail: {$d['email']}\nPLZ: {$d['plz']}\n\nNachricht:\n{$d['nachricht']}\n\nZeit: ".date('d.m.Y H:i')."\nStatus ändern: https://www.thermendienst.de/monteur";
 $json = ['quelle'=>'thermendienst.de','betrieb'=>'BeDeWo Plus UG (haftungsbeschränkt)','art'=>$art,'code'=>$code,'name'=>$d['name'],'telefon'=>$d['telefon'],'email'=>$d['email'],'plz'=>$d['plz'],'leistung'=>$d['thema'],'marke'=>$fc['marke'],'modell'=>$fc['modell'],'fehlercode'=>$fc['fehlercode'],'termin'=>$d['termin'],'nachricht'=>$d['nachricht'],'zeit'=>date('c')];
 $text .= "\n\n--- CELEBIT-DATEN (nicht ändern) ---\n".json_encode($json, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)."\n--- ENDE ---";
-$from = cfg('mail_from'); $h = "From: Hauptstadt Thermendienst <$from>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+$from = cfg('mail_from'); $h = "From: Thermendienst <$from>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 if (filter_var($d['email'], FILTER_VALIDATE_EMAIL)) $h .= "Reply-To: {$d['email']}\r\n";
 $subj = '=?UTF-8?B?'.base64_encode("Thermendienst $art $code: {$d['name']}, {$d['thema']}").'?=';
 $sent = @mail(cfg('mail_to'), $subj, $text, $h, "-f$from");
