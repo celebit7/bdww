@@ -232,9 +232,9 @@ img.av.xl.spy{border-color:var(--pink);box-shadow:0 8px 24px rgba(0,0,0,.4),0 0 
   <div id="app"></div>
 </main>
 
-<script src="config.js?v=202612101840"></script>
+<script src="config.js?v=202612101924"></script>
 <script>/* Live-Update: Die App nimmt eine neuere, geprüfte Fassung von der Webseite, falls vorhanden; sonst die eingebaute. */
-(function(){var B=202612101840,L=null;try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){L=JSON.parse(localStorage.getItem('ff_live')||'null');
+(function(){var B=202612101924,L=null;try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){L=JSON.parse(localStorage.getItem('ff_live')||'null');
  if(L&&localStorage.getItem('ff_live_try')==String(L.v)&&localStorage.getItem('ff_live_ok')!=String(L.v)){localStorage.removeItem('ff_live');L=null;}}}catch(e){L=null;}
  window.FF_BUILD=B;
  if(L&&L.v>B&&L.js&&L.css){try{localStorage.setItem('ff_live_try',String(L.v));}catch(e){}document.getElementById('st').textContent=L.css;window.FF_LIVE=L.v;var s=document.createElement('script');s.text=L.js;document.body.appendChild(s);setTimeout(function(){try{if(localStorage.getItem('ff_live_ok')!=String(L.v)){localStorage.removeItem('ff_live');location.reload();}}catch(e){}},3000);}
