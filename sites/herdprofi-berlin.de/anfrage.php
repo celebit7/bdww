@@ -2,8 +2,10 @@
 // ===== EINSTELLUNGEN =====
 $EMPFAENGER = 'info@herdprofi-berlin.de';    // Postfach bei all-inkl: hier kommen alle Anfragen/Buchungen an
 $ABSENDER   = 'service@herdprofi-berlin.de'; // Postfach bei all-inkl: Absender der Formular-Mails
-$CELEBIT_HOOK = 'https://hook.eu1.make.com/7ptc94nafjxnqeul5xhveoz10lm6wbxb';  // optional: Webhook-Adresse (Make oder Celebit Maker). Leer = nur E-Mail.
-                     // Die E-Mail an info@ wird ohnehin vom Ablauf "Webanfragen" nach Celebit + Drive übertragen.
+// Webhook-Adresse + Schlüssel stehen NUR auf dem Server in anfrage-config.php (nicht im Repo, siehe .gitignore).
+$CFG = is_file(__DIR__.'/anfrage-config.php') ? (include __DIR__.'/anfrage-config.php') : [];
+$CELEBIT_HOOK = is_array($CFG) ? ($CFG['hook_url'] ?? '') : '';   // leer = nur E-Mail (dann übernimmt "Webanfragen" die Mail nach Celebit)
+$HOOK_KEY     = is_array($CFG) ? ($CFG['hook_key'] ?? '') : '';
 // =========================
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: index.html'); exit; }
 if (!empty($_POST['website'])) { header('Location: danke.html'); exit; } // Spam-Falle
@@ -13,10 +15,12 @@ $msg = trim(strip_tags($_POST['nachricht'] ?? ''));
 if ($name==='' || $tel==='' || empty($_POST['dsgvo'])) { header('Location: index.html#anfrage'); exit; }
 $text = "$typ Herdanschluss\n\nTERMIN: $tag $slot\nAdresse: $adr\n\nName: $name\nTelefon: $tel\nE-Mail: $mail\nStadt: $stadt  PLZ: $plz\nLeistung: $leist\n\nNachricht:\n$msg\n\nZeit: ".date('d.m.Y H:i')."\nIP: ".$_SERVER['REMOTE_ADDR'];
 $text .= "\n\n--- CELEBIT-DATEN (nicht ändern) ---\n".json_encode(['quelle'=>'herdprofi-berlin.de','betrieb'=>'BeDeWo Plus UG','art'=>($tag?'Buchung':'Anfrage'),'name'=>$name,'telefon'=>$tel,'email'=>$mail,'adresse'=>$adr,'plz'=>$plz,'stadt'=>$stadt,'leistung'=>$leist,'termin_tag'=>$tag,'zeitfenster'=>$slot,'nachricht'=>$msg,'zeit'=>date('c')], JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)."\n--- ENDE ---";
-if ($CELEBIT_HOOK !== '') { // zusätzlich direkt an Celebit/Make, Fehler hier stoppen die E-Mail nicht
+if ($CELEBIT_HOOK !== '' && $HOOK_KEY !== '') { // zuerst direkt an Make → Celebit + WhatsApp; Fehler hier stoppen die E-Mail nicht
   $j = substr($text, strpos($text, '{')); $j = substr($j, 0, strrpos($j, '}')+1);
-  $ctx = stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\n",'content'=>$j,'timeout'=>5,'ignore_errors'=>true]]);
-  @file_get_contents($CELEBIT_HOOK, false, $ctx);
+  $ctx = stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nx-herdprofi-key: $HOOK_KEY\r\n",'content'=>$j,'timeout'=>8,'ignore_errors'=>true]]);
+  $antwort = @file_get_contents($CELEBIT_HOOK, false, $ctx);
+  // Nur wenn Make mit "ok" bestätigt, ist die Anfrage schon in Celebit – dann überspringt "Webanfragen" die Mail (keine Doppel-Aufträge).
+  if (trim((string)$antwort) === 'ok') $text .= "\n--- PER WEBHOOK UEBERTRAGEN ---";
 }
 $b = md5(uniqid('', true));
 $h = "From: Herdprofi Berlin Webseite <$ABSENDER>\r\n";
