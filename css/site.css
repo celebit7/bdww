@@ -330,3 +330,6 @@ footer .ff .btn{display:inline-flex;padding:13px 22px}footer .ff .btn-wa:hover,f
 .jcta h2{margin:0}
 @media (max-width:700px){.jl{align-items:flex-start}}
 @media (min-width:901px){.jcta{flex-wrap:nowrap}.jcta .jl{flex:1 1 auto}.jcta .btns{flex:0 0 auto;flex-wrap:nowrap}.jcta p{max-width:46ch}}
+.jcta h2{font-size:clamp(26px,2.7vw,38px);line-height:1.1}
+@media (max-width:900px){.jcta .btns{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}.jcta .btns .btn{width:100%;justify-content:center;text-align:center;padding-left:10px;padding-right:10px}}
+@media (max-width:420px){.jcta .btns{grid-template-columns:1fr}}
