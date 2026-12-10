@@ -899,4 +899,16 @@ addEventListener('pagehide',()=>{if(O.t&&!O.host)O.t.send({t:'bye',pid:O.pid});}
 window.claude?.hot?.snapshot?.(()=>L.S);
 const boot=d=>{L.load(d);consent(()=>ACC.init().then(()=>{if(/^#[A-Z0-9]{4}$/i.test(location.hash)){MODE='online';O.join();}else if(ACC_ON&&!ACC.user&&ACC.mode!=='guest')ACC.entry(home);else home();}));};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+/* Live-Update (nur App): neue Fassung von der Webseite holen, beim n\u00e4chsten \u00d6ffnen aktiv. Bilder, die in der App fehlen, kommen von der Webseite. */
+const LIVE_BASE=(CFG.shareBase||'https://fakefresse.celebis.de/').replace(/#.*$/,'');
+if(NATIVE){
+  try{localStorage.setItem('ff_live_ok',String(window.FF_LIVE||''));}catch(e){}
+  document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&!t.dataset.rf){const src=t.getAttribute('src')||'';if(/^av\//.test(src)){t.dataset.rf=1;t.src=LIVE_BASE+src;}}},true);
+  const liveCheck=async()=>{try{const url=LIVE_BASE+'live.json?t='+Date.now();let d=null;const H=window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp;
+    if(H){const r=await H.get({url,responseType:'json'});d=typeof r.data==='string'?JSON.parse(r.data):r.data;}else{d=await (await fetch(url,{cache:'no-store'})).json();}
+    const cur=window.FF_LIVE||window.FF_BUILD||0;if(!d||!(d.v>cur)||(d.min||1)>1||typeof d.js!=='string'||typeof d.css!=='string')return;
+    localStorage.setItem('ff_live',JSON.stringify({v:d.v,js:d.js,css:d.css}));LIVE_READY=true;}catch(e){}};
+  var LIVE_READY=false;setTimeout(liveCheck,4000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(LIVE_READY&&!O.code&&MODE==='home')location.reload();else liveCheck();});
+}
 }
