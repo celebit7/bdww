@@ -47,8 +47,8 @@ const BASE=['h04-spargel']; /* Level 1 mit Konto: Spargel (Wunsch patron) */
 const ME={lv:0,uid:''};
 const seedShuffle=(arr,seed)=>{let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);const a=arr.slice();for(let i=a.length-1;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
 /* Welche Figur steckt in welchem Paket: pro Konto zuf\u00e4llig, aber fest */
-const packList=uid=>{const ord={},k={};Object.keys(TIERS).forEach(t=>{ord[t]=seedShuffle(TIERS[t],uid+t);k[t]=0;});const out=PACKS.map(([L,t])=>[L,ord[t][k[t]++]]);/* Ultra selten: Kaynana Kari steckt mit 4 % Chance als Bonus in einem Paket, sonst sp\u00e4testens bei Level 100 */
-  const hit=PACKS.find(([L])=>seedShuffle([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],uid+'k'+L)[0]===0);out.push([hit?hit[0]:100,'h30-kaynana']);return out.sort((a,b)=>a[0]-b[0]);};
+const packList=uid=>{const ord={},k={};Object.keys(TIERS).forEach(t=>{ord[t]=seedShuffle(TIERS[t],uid+t);k[t]=0;});const out=PACKS.map(([L,t])=>[L,ord[t][k[t]++]]);/* Ultra selten: Kaynana Kari: 4 % Chance schon beim Start (Level 1) und in jedem Paket, sonst sp\u00e4testens bei Level 100 */
+  const hit=[[1]].concat(PACKS).find(([L])=>seedShuffle([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],uid+'k'+L)[0]===0);out.push([hit?hit[0]:100,'h30-kaynana']);return out.sort((a,b)=>a[0]-b[0]);};
 const avPool=()=>ME.uid&&ME.lv?BASE.concat(packList(ME.uid).filter(x=>x[0]<=ME.lv).map(x=>x[1])):GUEST;
 const avPlayer=a=>{const pl=avPool();return pl.includes(a)?a:pl[rnd(pl.length)];};
 const avPlayable=a=>avOk(a)&&!SPY.includes(a)&&!(NOCTRY&&COUNTRY.includes(a));
