@@ -1,4 +1,4 @@
-/* Hauptstadt Thermendienst – Anthrazit + Flammen-Orange */
+/* Thermendienst – Anthrazit + Flammen-Orange */
 @font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(../fonts/sourcesans3.woff2) format("woff2");font-weight:200 900;font-display:swap}
 :root{--night:#121418;--night2:#1b1e24;--paper:#faf8f5;--mist:#f2eee8;--line:#e3ddd4;--ink:#16181c;--mut:#5d6068;--fire:#ff5a1f;--fire-d:#d9430c;--ok:#1f8a54;--grad:linear-gradient(135deg,#ff7a2f,#ff4d1a 55%,#e83a10);--r:14px;--pad:max(5vw,16px)}
@@ -334,3 +334,4 @@ footer .ff .btn{display:inline-flex;padding:13px 22px}footer .ff .btn-wa:hover,f
 @media (max-width:900px){.jcta .btns{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}.jcta .btns .btn{width:100%;justify-content:center;text-align:center;padding-left:10px;padding-right:10px}}
 @media (max-width:420px){.jcta .btns{grid-template-columns:1fr}}
 .jl>div{flex:1 1 auto;min-width:0;max-width:none}
+@media (max-width:700px){.facts b{font-size:clamp(22px,6.4vw,28px)}}
