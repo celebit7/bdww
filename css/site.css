@@ -333,3 +333,5 @@ footer .ff .btn{display:inline-flex;padding:13px 22px}footer .ff .btn-wa:hover,f
 .jcta h2{font-size:clamp(26px,2.7vw,38px);line-height:1.1}
 @media (max-width:900px){.jcta .btns{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}.jcta .btns .btn{width:100%;justify-content:center;text-align:center;padding-left:10px;padding-right:10px}}
 @media (max-width:420px){.jcta .btns{grid-template-columns:1fr}}
+.jl>div{flex:1 1 auto;min-width:0;max-width:none}
+@media (min-width:1000px){.jcta h2{white-space:nowrap}}
