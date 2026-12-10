@@ -359,7 +359,7 @@ def build():
         out[slug] = page(slug, title, title, f'<section class="band"><div class="wrap text"><h1 style="font-size:40px">{title}</h1>{inner}</div></section>', noindex=slug in ('impressum','datenschutz'))
     legal('impressum','Impressum', f'''<h2>Angaben gemäß § 5 DDG</h2><p>{FIRMA}<br>Landhausstraße 31<br>10717 Berlin</p>
 <p>Die Umfirmierung in Hauptstadt Haustechniker GmbH ist in Vorbereitung.</p>
-<h2>Vertreten durch</h2><p>Geschäftsführerin: Fatma Celebi</p><h2>Kontakt</h2><p>Telefon: {TELH}<br>E-Mail: {MAIL}</p>
+<h2>Vertreten durch</h2><p>Geschäftsführer: Ubeydullah Tabu</p><h2>Kontakt</h2><p>Telefon: {TELH}<br>E-Mail: {MAIL}</p>
 <h2>Registereintrag</h2><p>Registergericht: Amtsgericht Charlottenburg<br>Registernummer: HRB 267639</p>
 <h2>Umsatzsteuer-ID</h2><p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE450479811</p>
 <h2>Berufsrechtliche Angaben</h2><p>Meisterbetrieb, eingetragen in die Handwerksrolle der Handwerkskammer Berlin, Blücherstraße 68, 10961 Berlin. Berufsbezeichnungen: Elektrotechnikermeister sowie Installateur- und Heizungsbauermeister, verliehen in Deutschland. Berufsrechtliche Regelung: Handwerksordnung (HwO). Berufshaftpflichtversicherung: LVM Landwirtschaftlicher Versicherungsverein Münster a.G., Kolde-Ring 21, 48126 Münster, Geltungsraum: Deutschland.</p>
