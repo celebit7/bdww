@@ -197,7 +197,15 @@ $$('form[data-fcs]').forEach(function(f){var q=$('input',f),L=$('.fcs-list',f),I
 
 /* Leistungskarten: Loop-Video nur auf großen Bildschirmen, nur sichtbar */
 (function(){var vs=document.querySelectorAll('.card video[data-src]');if(!vs.length)return
-var c=navigator.connection;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData)||!matchMedia('(min-width:701px)').matches||!('IntersectionObserver' in window))return
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;v.addEventListener('playing',function(){v.classList.add('on')},{once:true})}v.play().catch(function(){})}else if(v.src){v.pause()}})},{rootMargin:'100px'})
-vs.forEach(function(v){io.observe(v)})})();
+var c=navigator.connection;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData)||!('IntersectionObserver' in window))return
+function ld(v){if(!v.src){v.src=v.dataset.src;v.preload='auto'}}
+function go(v){ld(v);var p=v.play();if(p)p.then(function(){v.classList.add('on')}).catch(function(){})}
+function st(v){v.classList.remove('on');setTimeout(function(){if(!v.classList.contains('on'))v.pause()},400)}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ var pre=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ld(e.target);pre.unobserve(e.target)}})},{rootMargin:'200px'});
+ vs.forEach(function(v){pre.observe(v);var k=v.closest('.card');k.addEventListener('mouseenter',function(){go(v)});k.addEventListener('mouseleave',function(){st(v)});k.addEventListener('focus',function(){go(v)});k.addEventListener('blur',function(){st(v)})})
+}else{
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.intersectionRatio>=.6)go(v);else if(v.src)st(v)})},{threshold:[0,.6,1]});
+ vs.forEach(function(v){io.observe(v)})
+}})();
 })();
