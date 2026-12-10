@@ -11,7 +11,7 @@ const WORDS={
 };
 const PUNS=['Handklatscher','Ein L\u00f6ffel Rohzucker','St\u00fcck Zitrone pur','L\u00f6ffel scharfe So\u00dfe','An Pomeloschale kauen','10 Liegest\u00fctze'];
 const TALK=[[60,'1 Min'],[120,'2 Min'],[180,'3 Min'],[300,'5 Min']];
-const HINT=[['schwer','Schwer','Nur ein Spielername'],['leicht','Leicht','1 echtes Hinweiswort'],['aus','Aus','Gar nichts']];
+const HINT=[['leicht','Leicht','1 echtes Hinweiswort'],['mittel','Mittel','Nur ein Spielername'],['schwer','Schwer','Hinweis zu 40 % gef\u00e4lscht'],['ultra','Ultra schwer','70 % gef\u00e4lscht, 10 % echt, sonst nichts'],['aus','Aus','Gar nichts']];
 const CFG=window.SM_CONFIG||{};
 const ONLINE_REAL=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
 /* Kopfzeilen f\u00fcr Supabase: neuer \u00f6ffentlicher Schl\u00fcssel (sb_publishable_\u2026) nur als apikey, alter anon-JWT zus\u00e4tzlich als Bearer */
@@ -29,6 +29,9 @@ const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capa
 /* Testmodus (Tabs im selben Browser): Gruppen-Sicherung je Tab, echter Betrieb: dauerhaft auf dem Ger\u00e4t */
 const gs=(()=>{const st=()=>!ONLINE_REAL&&!NATIVE?sessionStorage:localStorage;return {get(k,d){try{const v=st().getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{st().setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{st().removeItem(k);}catch(e){}}};})();
 /* Ger\u00e4te-ID: zuf\u00e4llig, bleibt auf dem Ger\u00e4t. Dient nur zum Blockieren und f\u00fcr Meldungen. */
+const AVS=[["01-pokerface","Pokerface"],["02-grinser","Grinser"],["03-zwinker","Zwinker"],["04-engelchen","Engelchen"],["05-teufelchen","Teufelchen"],["06-schwitzer","Schwitzer"],["07-zunge","Zungenbrecher"],["08-gauner","Gauner"],["09-pfeifer","Unschuldslamm"],["10-schock","Schockstarre"],["11-verliebt","Herzensbrecher"],["12-bandit","Maskenmann"]];
+const avOk=a=>AVS.some(x=>x[0]===a)?a:'';
+const avImg=(a,c)=>avOk(a)?`<img class="av${c?' '+c:''}" src="av/${a}.png" alt="">`:'';
 const DID=(()=>{const st=!ONLINE_REAL&&!NATIVE?sessionStorage:localStorage;let d='';try{d=JSON.parse(st.getItem('ff_did'))||'';}catch(e){}if(!d){d='d'+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join('');try{st.setItem('ff_did',JSON.stringify(d));}catch(e){}}return d;})();
 /* Wortfilter: grobe Beleidigungen, Hetze, Sexuelles werden durch Sterne ersetzt (Namen und Hinweise) */
 const BAD=['arschloch','fotze','hurensohn','hurenkind','wichser','wixer','nutte','schlampe','missgeburt','=spast','=spasti','mongo','neger','nigger','nigga','kanake','kanacke','schwuchtel','transe','zigeuner','ficken','fick','fuck','bitch','cunt','whore','slut','faggot','retard','hitler','siegheil','heilhitler','nazi','vergas','judensau','kysnow','killyourself','bringdichum','penis','vagina','muschi','pimmel','schwanzlutscher','blowjob','porno','=porn','titten','=sex','=sexy','sexsklav'];
@@ -55,11 +58,16 @@ function drawRound(n,cfg,memo,textMode){
   let start;do{start=rnd(n);}while(start===sm&&n>1);
   const order=[];for(let i=0;i<n;i++)order.push((start+i)%n);
   /* Schwer: die Fake Fresse bekommt nur den Namen eines Mitspielers, an den er sich halten soll */
-  let tip=-1;if(cfg.hint==='schwer'&&n>1){const c=[...Array(n).keys()].filter(i=>i!==sm&&i!==seer);tip=c.length?pick(c):-1;}
+  let tip=-1;if(cfg.hint==='mittel'&&n>1){const c=[...Array(n).keys()].filter(i=>i!==sm&&i!==seer);tip=c.length?pick(c):-1;}
   /* Paket je Runde: Extra-Hinweis oder (nur wenn getippt wird) einmal einen Hinweis f\u00e4lschen */
   let pkg='';if(cfg.paket!==false)pkg=textMode?pick(['hint','fake']):'hint';
   const extra=pkg==='hint'?pick(clueList(word).filter(x=>norm(x)!==norm(hint))):'';
-  return {cat,word,hint,hints:cfg.hint==='leicht'?[hint]:[],tip,pkg,extra,faked:null,sm,seer,order};
+  /* Schwer/Ultra: der Hinweis kann gef\u00e4lscht sein (stammt dann von einem anderen Wort) \u2013 die Fake Fresse wei\u00df es nicht */
+  let hints=cfg.hint==='leicht'?[hint]:[],fakeHint=false;
+  if(cfg.hint==='schwer'||cfg.hint==='ultra'){const x=Math.random(),fk=cfg.hint==='schwer'?.4:.7,real=cfg.hint==='schwer'?1:.8;
+    if(x<fk){const o=pool.filter(p=>p[1]!==word&&norm(p[2])!==norm(hint));if(o.length){hints=[pick(o)[2]];fakeHint=true;}}
+    else if(x<real)hints=[hint];}
+  return {cat,word,hint,hints,fakeHint,tip,pkg,extra,faked:null,sm,seer,order};
 }
 /* Punkte + Strafe. votes: {voter:target}, alles Indizes. names: Index->Name */
 function scoreRound(r,n,cfg,names){
@@ -74,7 +82,7 @@ function scoreRound(r,n,cfg,names){
 const mask=()=>`<svg width="120" height="64" viewBox="0 0 120 64" aria-hidden="true"><path d="M6 14 Q60 -4 114 14 Q116 46 86 52 Q70 54 60 40 Q50 54 34 52 Q4 46 6 14Z" fill="#ff4f8b"/><path d="M6 14 Q60 -4 114 14 L113 22 Q60 6 7 22Z" fill="#ff86ad"/><ellipse cx="36" cy="28" rx="13" ry="9" fill="#120a2b"/><ellipse cx="84" cy="28" rx="13" ry="9" fill="#120a2b"/><circle cx="40" cy="26" r="2.5" fill="#ffc94d"/><circle cx="88" cy="26" r="2.5" fill="#ffc94d"/></svg>`;
 let setOpen=false;
 function settingsHtml(cfg){
-  const sum=[HINT.find(x=>x[0]===cfg.hint)[1]+'er Hinweis',(TALK.find(t=>t[0]===cfg.talk)||[0,cfg.talk+' s'])[1],cfg.cats.length===Object.keys(WORDS).length?'alle Themen':cfg.cats.length+' Themen',cfg.profi?'Profi':'',cfg.paket!==false?'Paket':'',cfg.cam?'Kamera':'',cfg.puns.length?'Strafen an':'ohne Strafen'].filter(Boolean).join(' \u00b7 ');
+  const sum=['Hinweis: '+(HINT.find(x=>x[0]===cfg.hint)||HINT[0])[1],(TALK.find(t=>t[0]===cfg.talk)||[0,cfg.talk+' s'])[1],cfg.cats.length===Object.keys(WORDS).length?'alle Themen':cfg.cats.length+' Themen',cfg.profi?'Profi':'',cfg.paket!==false?'Paket':'',cfg.cam?'Kamera':'',cfg.puns.length?'Strafen an':'ohne Strafen'].filter(Boolean).join(' \u00b7 ');
   return `<details class="panel set" id="setD" ${setOpen?'open':''}><summary><b>Einstellungen</b><small>${esc(sum)}</small></summary>
   <div class="sec"><p class="lbl">Themen</p><div class="row">${Object.keys(WORDS).map(c=>`<button class="chip" data-cat="${esc(c)}" aria-pressed="${cfg.cats.includes(c)}">${esc(c)}</button>`).join('')}</div></div>
   <div class="sec"><p class="lbl">Hinweis f\u00fcr die Fake Fresse</p><div class="seg">${HINT.map(x=>`<button class="chip" data-hint="${x[0]}" aria-pressed="${cfg.hint===x[0]}"><b>${x[1]}</b><br><small>${x[2]}</small></button>`).join('')}</div></div>
@@ -98,14 +106,14 @@ function bindSettings(cfg,changed){
 function scoreTable(rows,played,plus){
   if(!played)return '';
   rows=rows.slice().sort((a,b)=>b.score-a.score);
-  const tbl=`<table class="score">${rows.map((p,k)=>`<tr><td>${k===0&&p.score>0?'\ud83d\udc51 ':(k+1)+'. '}${esc(p.name)}</td><td>${p.score}${plus&&plus(p)?`<span class="plus">+${plus(p)}</span>`:''}</td></tr>`).join('')}</table>`;
+  const tbl=`<table class="score">${rows.map((p,k)=>`<tr><td>${k===0&&p.score>0?'\ud83d\udc51 ':(k+1)+'. '}${avImg(p.av)}${esc(p.name)}</td><td>${p.score}${plus&&plus(p)?`<span class="plus">+${plus(p)}</span>`:''}</td></tr>`).join('')}</table>`;
   if(plus)return `<div class="panel"><p class="lbl">Punkte nach ${played} ${played===1?'Runde':'Runden'}</p>${tbl}</div>`;
   return `<details class="panel set"><summary><b>Punkte</b><small>\ud83d\udc51 ${esc(rows[0].name)} ${rows[0].score}</small></summary><div class="sec">${tbl}</div></details>`;
 }
 function resultHtml(o){ /* o: groupWins, smName, word, guess, right, caught, accusedName, seerName, pun, punFor */
   return `<div class="panel center"><p class="big ${o.groupWins?'win':'lose'}">${o.groupWins?'Die Gruppe gewinnt!':'Die Fake Fresse gewinnt!'}</p>
-  <p>${esc(o.smName)} war die Fake Fresse.<br>Das Wort war <b style="color:var(--gold)">${esc(o.word)}</b>.</p>
-  ${o.guess?`<p class="hint">Getippt: \u201e${esc(o.guess)}\u201c \u2013 ${o.right?'richtig!':'falsch.'}</p>`:''}
+  ${o.smAv?`<div class="hero">${avImg(o.smAv,'xl')}</div>`:''}<p>${esc(o.smName)} war die Fake Fresse.<br>Das Wort war <b style="color:var(--gold)">${esc(o.word)}</b>.</p>
+  ${o.fakeHint?'<p class="hint">\ud83d\udd75\ufe0f Ihr Hinweis war <b>gef\u00e4lscht</b>.</p>':''}${o.guess?`<p class="hint">Getippt: \u201e${esc(o.guess)}\u201c \u2013 ${o.right?'richtig!':'falsch.'}</p>`:''}
   ${!o.caught?`<p class="hint">${o.accusedName!=null?esc(o.accusedName)+' wurde zu Unrecht verd\u00e4chtigt.':'Zweimal Gleichstand oder keine Stimmen.'}</p>`:''}
   ${o.seerName?`<p class="hint">Der Wissende war ${esc(o.seerName)}.</p>`:''}
   ${o.pkgHtml||''}
@@ -173,7 +181,7 @@ const bindLegal=()=>{app.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=
 function consent(next){
   if(ls.get('ff_ok',0)>=CONSENT_V){next();return;}
   paint(`<div class="panel"><h2>Willkommen!</h2><p>Fake Fresse ist ein Partyspiel f\u00fcr Freunde: Alle kennen ein Geheimwort, nur einer nicht \u2013 und der muss bluffen.</p>
-  <p class="hint">Gespielt wird nur in privaten Gruppen mit Code. Kein Konto, keine Werbung, kein Tracking. Die Kamera ist freiwillig, Bilder werden nicht gespeichert.</p>
+  <p class="hint">Gespielt wird nur in privaten Gruppen mit Code. Konto freiwillig, keine Werbung, kein Tracking. Die Kamera ist freiwillig, Bilder werden nicht gespeichert.</p>
   <label class="toggle" style="margin-top:14px"><input type="checkbox" id="c16">Ich bin mindestens 16 Jahre alt.</label>
   <label class="toggle" style="margin-top:10px"><input type="checkbox" id="cRules">Ich halte mich an die Regeln: keine Beleidigungen, kein Mobbing, keine Nacktheit, keine Gewalt. Verst\u00f6\u00dfe kann jeder melden, sie f\u00fchren zum Ausschluss.</label>
   <p class="hint">Mit \u201eLos geht's\u201c akzeptierst du die Nutzungsbedingungen und hast die Datenschutzerkl\u00e4rung gelesen.</p>
@@ -196,7 +204,7 @@ function tutorial(next){
 let MODE='home';
 function home(){
   MODE='home';clearInterval(timer);clearInterval(cdTimer);
-  paint(`<div class="panel"><h2>Wie wollt ihr spielen?</h2>
+  paint(`${ACC.chip()}<div class="panel"><h2>Wie wollt ihr spielen?</h2>
   ${O.loadHost(null)?`<button class="btn pink" id="mResume">Gruppe ${esc(O.loadHost(null).code)} fortsetzen</button>`:''}<button class="btn gold" id="mOnline">Online \u2013 jeder am eigenen Handy</button>
   <p class="hint">Einer erstellt eine Gruppe, die anderen treten mit dem Code bei.${ONLINE_REAL?'':' <b>Testmodus:</b> hier nur zwischen Tabs im selben Browser, bis der Server eingerichtet ist.'}</p>
   <button class="btn" id="mBots">Testspiel gegen den Computer</button>
@@ -204,8 +212,8 @@ function home(){
   <button class="btn" id="mLocal">Ein Handy f\u00fcr alle</button>
   <p class="hint">Das Handy geht reihum. Kein Internet n\u00f6tig.</p></div>
   <p class="small">So geht's: Alle bekommen dasselbe Geheimwort, nur die Fake Fresse nicht. Reihum gibt jeder einen Hinweis. Danach wird abgestimmt, wer blufft.</p>
-  <div class="links"><button class="lnk" id="rules">Spielregeln</button>${SAFE.blocks.length?'<button class="lnk" id="blk">Blockierte Spieler ('+SAFE.blocks.length+')</button>':''}</div>${legalLinks()}`);
-  bindLegal();on('rules',()=>tutorial(home));on('blk',()=>SAFE.blockList());
+  <div class="links">${ACC_ON?'<button class="lnk" id="board">\ud83c\udfc6 Bestenliste</button>':''}<button class="lnk" id="rules">Spielregeln</button>${SAFE.blocks.length?'<button class="lnk" id="blk">Blockierte Spieler ('+SAFE.blocks.length+')</button>':''}</div>${legalLinks()}`);
+  bindLegal();on('rules',()=>tutorial(home));on('board',()=>ACC.board());on('pchip',()=>ACC.user?ACC.profile():ACC.login('in',home));on('blk',()=>SAFE.blockList());
   on('mLocal',()=>{MODE='local';L.render();});
   on('mBots',()=>{MODE='bots';if(!B.S)B.load();B.render();});
   on('mOnline',()=>{MODE='online';O.join();});
@@ -226,7 +234,7 @@ L.tally=()=>{const r=L.S.r,c={};Object.values(r.votes).forEach(v=>c[v]=(c[v]||0)
 L.finish=()=>{const S=L.S,r=S.r,o=scoreRound(r,S.players.length,S.cfg,S.players.map(p=>p.name));S.players.forEach((p,i)=>p.score+=o.pts[i]);Object.assign(r,o);S.played++;S.phase='result';};
 L.render=()=>{
   clearInterval(timer);ls.set('storymaker_v1',L.S);
-  const S=L.S,P=S.players,r=S.r,name=i=>esc(P[i].name);let h='';
+  const S=L.S,P=S.players,r=S.r,name=i=>avImg(P[i].av||AVS[i%AVS.length][0])+esc(P[i].name);let h='';
   if(S.phase==='setup'){
     h=`<div class="panel"><p class="lbl">Spieler <small class="hint">${P.length} von 12 \u00b7 ab 3</small></p><div class="pchips">${P.map((p,i)=>`<span class="pc">${esc(p.name)}<button data-del="${i}" aria-label="${esc(p.name)} entfernen">\u00d7</button></span>`).join('')}</div>
     <form class="add" id="addf"><input type="text" id="newp" maxlength="18" placeholder="Name eingeben" autocomplete="off"><button class="btn" ${P.length>=12?'disabled':''}>+</button></form></div>${settingsHtml(S.cfg)}${scoreTable(P,S.played)}
@@ -249,7 +257,7 @@ L.render=()=>{
   }else if(S.phase==='guess'){
     h=guessHtml(P[r.sm].name,true);
   }else if(S.phase==='result'){
-    h=resultHtml({groupWins:r.groupWins,smName:P[r.sm].name,word:r.word,guess:r.guess,right:r.right,caught:r.caught,accusedName:r.accused!=null?P[r.accused].name:null,seerName:r.seer>=0?P[r.seer].name:'',pun:r.pun,punFor:r.punFor,pkgHtml:pkgResult(r.pkg,r.extra,null,i=>P[i].name)})
+    h=resultHtml({groupWins:r.groupWins,smName:P[r.sm].name,smAv:P[r.sm].av||AVS[r.sm%AVS.length][0],fakeHint:r.fakeHint,word:r.word,guess:r.guess,right:r.right,caught:r.caught,accusedName:r.accused!=null?P[r.accused].name:null,seerName:r.seer>=0?P[r.seer].name:'',pun:r.pun,punFor:r.punFor,pkgHtml:pkgResult(r.pkg,r.extra,null,i=>P[i].name)})
      +tallyHtml(Object.entries(r.votes).map(([v,t])=>[P[v].name,P[t].name]),r.tie?'Stichwahl':'Abstimmung',P[r.sm].name)
      +scoreTable(P.map((p,i)=>({...p,i})),S.played,p=>r.pts[p.i])+`<div class="actions"><button class="btn gold" id="next">N\u00e4chste Runde</button></div><div class="links"><button class="lnk" id="setup">Spieler und Einstellungen</button></div>`;
   }
@@ -315,6 +323,124 @@ O.store=()=>NATIVE?localStorage:sessionStorage;
 O.pid=(()=>{let id='';try{id=O.store().getItem('sm_pid')||'';}catch(e){}if(!id){id='p'+Math.random().toString(36).slice(2,11);try{O.store().setItem('sm_pid',id);}catch(e){}}return id;})();
 O.setPid=id=>{O.pid=id;try{O.store().setItem('sm_pid',id);}catch(e){}};
 O.name=ls.get('sm_name','');
+O.av=avOk(ls.get('ff_av',''))||AVS[rnd(AVS.length)][0];
+
+/* ================= KONTO, LEVEL, BESTENLISTE ================= */
+/* Rang wechselt alle 10 Level. Jedes Level braucht mehr Punkte: von L nach L+1 sind es 20*L. */
+const RANKS=['Rekrut','Lehrling','Geselle','Profi','Meister','Agent','Meisterspion','Superstar','Boss','Super Boss'];
+const lvStart=L=>10*L*(L-1);
+const lvOf=xp=>Math.min(100,Math.max(1,Math.floor((1+Math.sqrt(1+.4*(xp||0)))/2)));
+const rankOf=L=>RANKS[Math.min(RANKS.length-1,Math.floor((L-1)/10))];
+const STARS=[1,5,15,40,100];
+const starsOf=w=>STARS.filter(x=>(w||0)>=x).length;
+const GP='Gast: ';
+const ACC={user:null,prof:null,mode:ls.get('ff_mode',''),done:{},gain:null};
+const ACC_ON=ONLINE_REAL?!!CFG.accounts:true;
+const PK_OK=!NATIVE&&!!window.PublicKeyCredential&&ONLINE_REAL&&!!CFG.passkeys;
+/* Testmodus ohne Server: Konten nur lokal im Browser, damit sich alles ausprobieren l\u00e4sst */
+const MOCK={get:()=>Object.assign(ls.get('ff_mock',{users:{},profs:{}}),{cur:sessionStorage.getItem('ff_mock_cur')}),set:v=>{if(v.cur)sessionStorage.setItem('ff_mock_cur',v.cur);else sessionStorage.removeItem('ff_mock_cur');const w=Object.assign({},v);delete w.cur;ls.set('ff_mock',w);}};
+const toLogin=v=>{v=String(v||'').trim();if(v.includes('@'))return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?v.toLowerCase():'';
+  let d=v.replace(/[^\d+]/g,'');if(d.startsWith('+'))d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='49'+d.slice(1);
+  return /^\d{8,15}$/.test(d)?'t'+d+'@tel.fakefresse.celebis.de':'';};
+const authErr=e=>{const m=String(e&&(e.message||e.code)||e||'');
+  if(/invalid login|invalid_credentials/i.test(m))return 'E-Mail/Handynummer oder Passwort stimmt nicht.';
+  if(/already registered|already exists|user_already_exists/i.test(m))return 'Daf\u00fcr gibt es schon ein Konto. Bitte anmelden.';
+  if(/password/i.test(m)&&/6|short|weak/i.test(m))return 'Das Passwort braucht mindestens 6 Zeichen.';
+  if(/rate|too many/i.test(m))return 'Zu viele Versuche. Bitte kurz warten.';
+  if(/fetch|network|failed/i.test(m))return 'Keine Verbindung. Bitte Internet pr\u00fcfen.';
+  return 'Das hat nicht geklappt ('+m.slice(0,80)+').';};
+const API={
+  async sb(){await loadSupabase();if(!O.sb)O.sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);return O.sb;},
+  async session(){if(!ONLINE_REAL){const m=MOCK.get();return m.cur?{id:m.cur}:null;}
+    const sb=await API.sb(),{data}=await sb.auth.getSession();return data&&data.session?data.session.user:null;},
+  async signUp(login,pw,name,av){if(!ONLINE_REAL){const m=MOCK.get();if(m.users[login])throw new Error('already registered');const id='u'+Date.now();m.users[login]={pw,id};m.profs[id]={id,name,av,xp:0,rounds:0,wins:0,bluffs:0,caught:0};m.cur=id;MOCK.set(m);return {id};}
+    const sb=await API.sb(),{data,error}=await sb.auth.signUp({email:login,password:pw,options:{data:{name,av}}});if(error)throw error;
+    if(!data.session)throw new Error('Bitte best\u00e4tige zuerst den Link in deiner E-Mail.');return data.user;},
+  async signIn(login,pw){if(!ONLINE_REAL){const m=MOCK.get(),u=m.users[login];if(!u||u.pw!==pw)throw new Error('invalid login');m.cur=u.id;MOCK.set(m);return {id:u.id};}
+    const sb=await API.sb(),{data,error}=await sb.auth.signInWithPassword({email:login,password:pw});if(error)throw error;return data.user;},
+  async passkeyIn(){const sb=await API.sb(),{data,error}=await sb.auth.signInWithPasskey();if(error)throw error;return (data&&data.user)||(await API.session());},
+  async passkeyAdd(){const sb=await API.sb(),{error}=await sb.auth.registerPasskey();if(error)throw error;},
+  async signOut(){if(!ONLINE_REAL){const m=MOCK.get();m.cur=null;MOCK.set(m);return;}const sb=await API.sb();await sb.auth.signOut({scope:'local'});},
+  async profile(){if(!ONLINE_REAL)return MOCK.get().profs[ACC.user.id]||null;
+    const sb=await API.sb(),{data,error}=await sb.from('profiles').select('*').eq('id',ACC.user.id).maybeSingle();if(error)throw error;return data;},
+  async setProfile(name,av){if(!ONLINE_REAL){const m=MOCK.get(),p=m.profs[ACC.user.id]||{id:ACC.user.id,xp:0,rounds:0,wins:0,bluffs:0,caught:0};Object.assign(p,{name,av});m.profs[p.id]=p;MOCK.set(m);return p;}
+    const sb=await API.sb(),{data,error}=await sb.rpc('set_profile',{p_name:name,p_av:av});if(error)throw error;return data;},
+  async record(rid,f){if(!ONLINE_REAL){const m=MOCK.get(),p=m.profs[ACC.user.id];if(!p)return null;p.xp+=10+(f.win?50:0)+(f.sm&&f.bluff?25:0)+(!f.sm&&f.caught?15:0);p.rounds++;p.wins+=f.win?1:0;p.bluffs+=f.sm&&f.bluff?1:0;p.caught+=!f.sm&&f.caught?1:0;MOCK.set(m);return p;}
+    const sb=await API.sb(),{data,error}=await sb.rpc('record_round',{p_rid:rid,p_win:f.win,p_sm:f.sm,p_bluff:f.bluff,p_caught:f.caught});if(error)throw error;return data;},
+  async top(){if(!ONLINE_REAL)return Object.values(MOCK.get().profs).sort((a,b)=>b.xp-a.xp).slice(0,50);
+    const sb=await API.sb(),{data,error}=await sb.from('profiles').select('id,name,av,xp,wins').order('xp',{ascending:false}).limit(50);if(error)throw error;return data||[];},
+  async deleteMe(){if(!ONLINE_REAL){const m=MOCK.get();delete m.profs[ACC.user.id];Object.keys(m.users).forEach(k=>{if(m.users[k].id===ACC.user.id)delete m.users[k];});m.cur=null;MOCK.set(m);return;}
+    const sb=await API.sb(),{error}=await sb.rpc('delete_me');if(error)throw error;await sb.auth.signOut({scope:'local'});}
+};
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+ACC.apply=p=>{ACC.prof=p;if(p){O.name=p.name;O.av=avOk(p.av)||O.av;}};
+ACC.init=async()=>{if(!ACC_ON)return;try{const u=await withTimeout(API.session(),5000);if(u){ACC.user=u;let p=await withTimeout(API.profile(),5000);
+    if(!p){const md=u.user_metadata||{};p=await API.setProfile(String(md.name||O.name||'Spieler').replace(/^gast[:\s]*/i,'').slice(0,18)||'Spieler',avOk(md.av)||O.av);}ACC.apply(p);}}catch(e){}};
+ACC.myName=()=>ACC.user&&ACC.prof?ACC.prof.name:GP+(O.name||'').replace(/^gast[:\s]*/i,'');
+ACC.lvInfo=xp=>{const L=lvOf(xp),a=lvStart(L),b=lvStart(L+1);return {L,rank:rankOf(L),pct:L>=100?100:Math.round(((xp||0)-a)*100/(b-a)),need:b-(xp||0)};};
+ACC.starsHtml=w=>{const n=starsOf(w);return n?'<span class="stars" title="'+n+' Sterne">'+'\u2605'.repeat(n)+'</span>':'';};
+ACC.chip=()=>{if(!ACC_ON)return '';if(ACC.user&&ACC.prof){const p=ACC.prof,i=ACC.lvInfo(p.xp);
+    return `<button class="pchip" id="pchip">${avImg(p.av,'big')}<span class="pci"><b>${esc(p.name)} ${ACC.starsHtml(p.wins)}</b><small>Level ${i.L} \u00b7 ${esc(i.rank)}</small><i class="xp"><i style="width:${i.pct}%"></i></i></span><span class="pcg">\u203a</span></button>`;}
+  return `<button class="pchip" id="pchip">${avImg(O.av,'big')}<span class="pci"><b>Gast-Modus</b><small>Konto anlegen: Level, R\u00e4nge und Bestenliste</small></span><span class="pcg">\u203a</span></button>`;};
+ACC.entry=next=>{MODE='acc';
+  paint(`<div class="panel center"><div class="hero">${avImg(O.av,'xl')}</div><h2>Wie willst du spielen?</h2>
+  <button class="btn gold" id="eAcc">Anmelden oder Konto erstellen</button><p class="hint">Mit Konto sammelst du Punkte, steigst vom Rekruten bis zum Super Boss auf und kommst in die Bestenliste.</p>
+  <button class="btn" id="eGuest">Als Gast spielen</button><p class="hint">Sofort los, ohne Anmeldung. Dein Name beginnt mit \u201eGast:\u201c, es wird nichts gespeichert.</p></div>`);
+  on('eAcc',()=>ACC.login('in',next));on('eGuest',()=>{ACC.mode='guest';ls.set('ff_mode','guest');next();});};
+ACC.login=(tab,next)=>{MODE='acc';next=next||home;const up=tab==='up';
+  paint(`<div class="panel"><div class="seg two"><button class="chip" id="tIn" aria-pressed="${!up}">Anmelden</button><button class="chip" id="tUp" aria-pressed="${up}">Neues Konto</button></div>
+  <form id="af" autocomplete="on">${up?`<p class="lbl">Dein Profilbild</p><div class="avpick">${AVS.map(([a,t])=>`<button type="button" data-av="${a}" aria-pressed="${O.av===a}" title="${esc(t)}">${avImg(a)}</button>`).join('')}</div>
+  <p class="lbl" style="margin-top:14px">Dein Spielname</p><input type="text" id="aN" maxlength="18" placeholder="z. B. Deniz" autocomplete="nickname" value="${esc((O.name||'').replace(/^gast[:\s]*/i,''))}">`:''}
+  <p class="lbl" style="margin-top:14px">E-Mail oder Handynummer</p><input type="text" id="aL" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="name@mail.de oder 0151 \u2026">
+  <p class="lbl" style="margin-top:14px">Passwort</p><input type="password" id="aP" name="password" minlength="6" autocomplete="${up?'new-password':'current-password'}" placeholder="mindestens 6 Zeichen">
+  <button class="btn gold" id="aGo">${up?'Konto erstellen':'Anmelden'}</button></form>
+  ${!up&&PK_OK?'<button class="btn" id="aPk">\ud83d\udd11 Mit Passkey anmelden</button>':''}
+  <p class="hint" id="amsg">${up?'Einfaches Passwort reicht, mindestens 6 Zeichen. Dein Handy kann es sich mit Face ID merken.':'Tipp: Dein iPhone f\u00fcllt gespeicherte Passw\u00f6rter mit Face ID aus.'}</p></div>
+  <div class="links"><button class="lnk" id="aGuest">Lieber als Gast spielen</button></div>${legalLinks()}`);
+  bindLegal();const msg=t=>{document.getElementById('amsg').textContent=t;};
+  document.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{O.av=b.dataset.av;ls.set('ff_av',O.av);document.querySelectorAll('[data-av]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  on('tIn',()=>ACC.login('in',next));on('tUp',()=>ACC.login('up',next));
+  on('aGuest',()=>{ACC.mode='guest';ls.set('ff_mode','guest');next();});
+  const done=async u=>{ACC.user=u;let p=await API.profile().catch(()=>null);if(!p)p=await API.setProfile((O.name||'Spieler').replace(/^gast[:\s]*/i,'').slice(0,18)||'Spieler',O.av);ACC.apply(p);ACC.mode='user';ls.set('ff_mode','user');buzz('win');next();};
+  on('aPk',async()=>{msg('Passkey wird gepr\u00fcft \u2026');try{const u=await API.passkeyIn();if(!u)throw new Error('Kein Passkey gefunden.');await done(u);}catch(e){msg(/abort|cancel|NotAllowed/i.test(String(e&&e.name||e))?'Abgebrochen.':'Passkey ging nicht. Bitte mit Passwort anmelden und im Profil einen Passkey einrichten.');}});
+  document.getElementById('af').onsubmit=async e=>{e.preventDefault();const login=toLogin(document.getElementById('aL').value),pw=document.getElementById('aP').value;
+    if(!login){msg('Bitte g\u00fcltige E-Mail oder Handynummer eingeben.');return;}if(pw.length<6){msg('Das Passwort braucht mindestens 6 Zeichen.');return;}
+    let name='';if(up){name=clean(document.getElementById('aN').value.trim()).replace(/^gast[:\s]*/i,'');if(!name){msg('Bitte einen Spielnamen eingeben.');return;}O.name=name;ls.set('sm_name',name);}
+    const b=document.getElementById('aGo');b.disabled=true;msg(up?'Konto wird erstellt \u2026':'Anmeldung \u2026');
+    try{const u=up?await API.signUp(login,pw,name,O.av):await API.signIn(login,pw);if(up)ACC.user=u,await API.setProfile(name,O.av).then(ACC.apply).catch(()=>{});await done(u);}
+    catch(err){b.disabled=false;msg(/best\u00e4tige/.test(String(err&&err.message))?err.message:authErr(err));}};};
+ACC.profile=()=>{if(!ACC.user||!ACC.prof){ACC.login('in',home);return;}MODE='acc';const p=ACC.prof,i=ACC.lvInfo(p.xp);
+  paint(`<div class="panel center"><div class="hero">${avImg(p.av,'xl')}</div><h2 style="margin:6px 0 2px">${esc(p.name)} ${ACC.starsHtml(p.wins)}</h2>
+  <p class="rank">Level ${i.L} \u00b7 ${esc(i.rank)}</p><i class="xp big"><i style="width:${i.pct}%"></i></i><p class="hint">${i.L>=100?'H\u00f6chstes Level erreicht!':'Noch '+i.need+' Punkte bis Level '+(i.L+1)+(i.L%10===0?' \u2013 neuer Rang: '+esc(rankOf(i.L+1)):'')}</p>
+  <div class="stats"><div><b>${p.xp}</b><span>Punkte</span></div><div><b>${p.rounds}</b><span>Runden</span></div><div><b>${p.wins}</b><span>Siege</span></div><div><b>${p.bluffs}</b><span>Bluffs</span></div><div><b>${p.caught}</b><span>L\u00fcgner erwischt</span></div></div>
+  <p class="hint">Punkte gibt es in Online-Runden: Mitspielen +10, Sieg +50, als Fake Fresse unentdeckt +25, Fake Fresse richtig gew\u00e4hlt +15.</p></div>
+  <button class="btn gold" id="pBoard">\ud83c\udfc6 Bestenliste</button>
+  <div class="panel"><p class="lbl">Profilbild</p><div class="avpick">${AVS.map(([a,t])=>`<button data-av="${a}" aria-pressed="${p.av===a}" title="${esc(t)}">${avImg(a)}</button>`).join('')}</div>
+  <p class="lbl" style="margin-top:14px">Spielname</p><input type="text" id="pN" maxlength="18" value="${esc(p.name)}" autocomplete="off">
+  <button class="btn" id="pSave">Speichern</button>${PK_OK?'<button class="btn" id="pPk">\ud83d\udd11 Passkey einrichten (Face ID / Fingerabdruck)</button>':''}<p class="hint" id="pmsg"></p></div>
+  <div class="links"><button class="lnk" id="pHome">Zur\u00fcck</button><button class="lnk" id="pOut">Abmelden</button><button class="lnk" id="pDel">Konto l\u00f6schen</button></div>`);
+  const msg=t=>{document.getElementById('pmsg').textContent=t;};let av=p.av;
+  document.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{av=b.dataset.av;document.querySelectorAll('[data-av]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  on('pBoard',()=>ACC.board());on('pHome',home);
+  on('pSave',async()=>{const n=clean(document.getElementById('pN').value.trim()).replace(/^gast[:\s]*/i,'');if(!n){msg('Bitte einen Namen eingeben.');return;}
+    try{ACC.apply(await API.setProfile(n,av));ls.set('ff_av',av);ls.set('sm_name',n);ACC.profile();}catch(e){msg(authErr(e));}});
+  on('pPk',async()=>{msg('Passkey wird eingerichtet \u2026');try{await API.passkeyAdd();msg('Passkey eingerichtet. Ab jetzt anmelden mit \u201eMit Passkey anmelden\u201c.');}catch(e){msg(/abort|cancel|NotAllowed/i.test(String(e&&e.name||e))?'Abgebrochen.':'Passkey ist gerade nicht verf\u00fcgbar. Passwort-Anmeldung funktioniert weiter.');}});
+  on('pOut',async()=>{await API.signOut().catch(()=>{});ACC.user=null;ACC.prof=null;ACC.mode='';ls.set('ff_mode','');O.name=(ls.get('sm_name','')||'');ACC.entry(home);});
+  on('pDel',()=>{const b=document.getElementById('pDel');if(b.dataset.sure){b.disabled=true;API.deleteMe().then(()=>{ACC.user=null;ACC.prof=null;ACC.mode='';ls.set('ff_mode','');paint('<div class="panel center"><p>Dein Konto und alle Punkte sind gel\u00f6scht.</p></div><button class="btn" id="dOk">OK</button>');on('dOk',()=>ACC.entry(home));}).catch(e=>{b.disabled=false;msg(authErr(e));});return;}
+    b.dataset.sure=1;b.textContent='Wirklich l\u00f6schen? Nochmal tippen';b.classList.add('danger');msg('L\u00f6schen entfernt Konto, Level und Punkte endg\u00fcltig.');});};
+ACC.board=async()=>{MODE='acc';paint('<div class="panel center"><p>Bestenliste wird geladen \u2026</p></div>');let rows=[];
+  try{rows=await API.top();}catch(e){paint(`<div class="panel center"><p>${esc(authErr(e))}</p></div><button class="btn" id="bBack">Zur\u00fcck</button>`);on('bBack',home);return;}
+  const me=ACC.user&&ACC.user.id;
+  paint(`<div class="panel"><h2>\ud83c\udfc6 Bestenliste</h2>${rows.length?`<ol class="board">${rows.map((r,k)=>{const i=ACC.lvInfo(r.xp);return `<li class="${r.id===me?'me':''}"><span class="pos">${k<3?['\ud83e\udd47','\ud83e\udd48','\ud83e\udd49'][k]:k+1}</span>${avImg(r.av,'big')}<span class="bn"><b>${esc(r.name)}</b> ${ACC.starsHtml(r.wins)}<small>Level ${i.L} \u00b7 ${esc(i.rank)}</small></span><span class="bx">${r.xp}</span></li>`;}).join('')}</ol>`:'<p class="hint">Noch keine Eintr\u00e4ge. Spielt die erste Online-Runde!</p>'}
+  <p class="hint">Nur Spieler mit Konto. G\u00e4ste erscheinen hier nicht.</p></div><button class="btn" id="bBack">Zur\u00fcck</button>`);on('bBack',home);};
+/* Online-Runde fertig: Punkte gutschreiben (nur mit Konto, jede Runde nur einmal) */
+ACC.onResult=s=>{if(!ACC.user||!s.res)return;const R=s.res,key=s.code+':'+s.hostPid+':'+s.rid;if(ACC.done[key])return;ACC.done[key]=1;
+  if(!(s.players.find(p=>p.pid===O.pid)||{}).inRound)return;
+  const sm=R.smPid===O.pid,f={sm,win:sm?!R.groupWins:!!R.groupWins,bluff:sm&&!R.caught,caught:!sm&&R.votes&&R.votes[O.pid]===R.smPid};
+  const before=ACC.prof?ACC.prof.xp:0,L0=lvOf(before);
+  API.record(key,f).then(p=>{if(!p)return;ACC.apply(p);const L1=lvOf(p.xp);ACC.gain={key,xp:p.xp-before,up:L1>L0?L1:0,rankUp:L1>L0&&rankOf(L1)!==rankOf(L0)?rankOf(L1):''};if(ACC.gain.up)buzz('win');O.render();}).catch(()=>{});};
+ACC.gainHtml=s=>{const g=ACC.gain;if(!ACC_ON)return '';if(!ACC.user)return '<p class="hint center">Gast-Modus: Punkte und Level gibt es nur mit Konto.</p>';if(!g||g.key!==s.code+':'+s.hostPid+':'+s.rid||g.xp<=0)return '';
+  return `<div class="gain"><b>+${g.xp} Punkte</b>${g.up?` \u00b7 <span class="lvup">Level ${g.up}${g.rankUp?' \u2013 neuer Rang: '+esc(g.rankUp):''}!</span>`:''}</div>`;};
 const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 O.keys=null;O.keyCache={};
@@ -345,13 +471,17 @@ O.join=()=>{
   if(saved&&pre){O.resume(saved);return;}
   const last=gs.get('ff_last',null);
   if(pre&&O.name&&last&&last.code===pre.toUpperCase()&&Date.now()-last.at<3*3600e3&&!O.autoTried){O.autoTried=true;paint('<div class="panel center"><p>Verbinde wieder mit Gruppe '+esc(pre.toUpperCase())+' \u2026</p></div>');O.connect(pre.toUpperCase(),false);return;}
-  paint(`<div class="panel"><p class="lbl">Dein Spielname</p><input type="text" id="nm" maxlength="18" placeholder="z. B. Deniz" autocomplete="off" value="${esc(O.name)}">
+  paint(`<div class="panel">${ACC.user&&ACC.prof?`<div class="me-row">${avImg(ACC.prof.av,'big')}<span><b>${esc(ACC.prof.name)}</b><small>Level ${lvOf(ACC.prof.xp)} \u00b7 ${esc(rankOf(lvOf(ACC.prof.xp)))}</small></span></div>`:`<p class="lbl">Dein Profilbild</p><div class="avpick">${AVS.map(([a,t])=>`<button data-av="${a}" aria-pressed="${O.av===a}" title="${esc(t)}">${avImg(a)}</button>`).join('')}</div>
+  <p class="lbl" style="margin-top:14px">Dein Spielname</p><div class="gname"><span>Gast:</span><input type="text" id="nm" maxlength="18" placeholder="z. B. Deniz" autocomplete="off" value="${esc((O.name||'').replace(/^gast[:\s]*/i,''))}"></div>
+  ${ACC_ON?'<p class="hint">Ohne Konto spielst du als Gast. <button class="lnk inl" id="jAcc">Anmelden</button> f\u00fcr Level und Bestenliste.</p>':''}`}
   ${saved?`<button class="btn gold" id="resume">Meine Gruppe ${esc(saved.code)} fortsetzen</button>`:''}<button class="btn ${saved?'':'gold'}" id="mk">Neue Gruppe erstellen</button>
   <p class="hint">Nur private Gruppen: Mitspielen kann nur, wer euren Code hat.</p>
   <p class="lbl" style="margin-top:20px">Oder mit Code beitreten</p><form class="add" id="jf"><input type="text" id="cd4" maxlength="4" placeholder="Code, z. B. K7QZ" autocomplete="off" style="text-transform:uppercase" value="${esc(pre.toUpperCase())}"><button class="btn">Los</button></form>
   <p class="hint" id="jmsg"></p></div><div class="links"><button class="lnk" id="homeB">Zur\u00fcck zur Auswahl</button></div>`);
+  document.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{O.av=b.dataset.av;ls.set('ff_av',O.av);document.querySelectorAll('[data-av]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
   on('resume',()=>{if(!nm())return;O.resume(saved);});
-  const nm=()=>{const v=clean(document.getElementById('nm').value.trim());if(!v){document.getElementById('jmsg').textContent='Bitte zuerst einen Namen eingeben.';return null;}O.name=v;ls.set('sm_name',v);return v;};
+  const nm=()=>{if(ACC.user&&ACC.prof){O.name=ACC.prof.name;return O.name;}const v=clean(document.getElementById('nm').value.trim()).replace(/^gast[:\s]*/i,'');if(!v){document.getElementById('jmsg').textContent='Bitte zuerst einen Namen eingeben.';return null;}O.name=v;ls.set('sm_name',v);return v;};
+  on('jAcc',()=>ACC.login('in',()=>{MODE='online';O.join();}));
   on('mk',async()=>{if(!nm())return;O.clearHost();const code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[rnd(32)]).join('');await O.connect(code,true);});
   document.getElementById('jf').onsubmit=async e=>{e.preventDefault();if(!nm())return;const c=document.getElementById('cd4').value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(c)){document.getElementById('jmsg').textContent='Der Code hat 4 Zeichen.';return;}await O.connect(c,false);};
   on('homeB',()=>{O.leave();home();});
@@ -368,13 +498,13 @@ O.connect=async(code,host,restore)=>{
     const me=O.H.players.findIndex(p=>p.pid===O.pid);if(me>0)O.H.players.unshift(O.H.players.splice(me,1)[0]);
     O.flash='Gruppe wiederhergestellt \u2013 es geht weiter.';O.hostLoop();O.broadcast();if(O.H.r&&!['lobby','result'].includes(O.H.phase))O.H.r.pids.forEach(pid=>O.sendPriv(pid));}
   else if(host){O.H={code,hostPid:O.pid,cfg:ls.get('sm_cfg',null)||{cats:Object.keys(WORDS),hint:'leicht',profi:false,puns:['St\u00fcck Zitrone pur','Handklatscher'],talk:120},
-    players:[{pid:O.pid,did:DID,name:O.name,pub,score:0,last:Date.now()}],phase:'lobby',r:null,played:0,used:[],nextSeer:0,rid:0};
+    players:[{pid:O.pid,did:DID,name:ACC.myName(),av:O.av,pub,score:0,last:Date.now()}],phase:'lobby',r:null,played:0,used:[],nextSeer:0,rid:0};
     O.hostLoop();O.broadcast();}
   else{O.hello();O.waitTimer=setTimeout(()=>{if(!O.pub)O.view('Keine Gruppe mit diesem Code gefunden. Stimmt der Code? Ist der Gr\u00fcnder noch online?');},8000);}
   clearInterval(O.ping);O.ping=setInterval(()=>{if(!O.host&&O.t){O.t.send({t:'ping',pid:O.pid});if(O.pub&&Date.now()-O.lastState>9000)O.hello();const gone=!!O.pub&&Date.now()-O.lastState>10000;if(gone!==O.hostGone){O.hostGone=gone;O.render();}}},5000);
   if(!O.pub&&!host)O.view('Suche Gruppe '+code+' \u2026');
 };
-O.hello=async()=>{const {pub}=await myKeys();O.t.send({t:'hello',pid:O.pid,did:DID,name:O.name,pub});};
+O.hello=async()=>{const {pub}=await myKeys();O.t.send({t:'hello',pid:O.pid,did:DID,name:ACC.myName(),av:O.av,pub});};
 /* Gr\u00fcnder: Gruppe lokal sichern, damit sie ein Neuladen \u00fcbersteht (3 Stunden) */
 O.saveHost=()=>{if(O.host&&O.H)gs.set('ff_host',{code:O.H.code,pid:O.pid,name:O.name,at:Date.now(),H:O.H});};
 O.loadHost=code=>{const v=gs.get('ff_host',null);if(!v||!v.H||Date.now()-v.at>3*3600e3)return null;return !code||v.code===String(code).toUpperCase()?v:null;};
@@ -387,11 +517,11 @@ O.leave=()=>{CAM.stop();if(O.host)O.clearHost();gs.del('ff_last');clearInterval(
 const H_=()=>O.H;
 O.publicState=()=>{const H=H_(),r=H.r,now=Date.now();
   const s={code:H.code,hostPid:H.hostPid,hostPub:H.players[0].pub,cfg:H.cfg,phase:H.phase,played:H.played,rid:H.rid,now,
-    players:H.players.map(p=>({pid:p.pid,did:p.did||'',name:p.name,score:p.score,online:p.pid===H.hostPid||now-p.last<12000,inRound:!!(r&&r.pids.includes(p.pid))}))};
+    players:H.players.map(p=>({pid:p.pid,did:p.did||'',name:p.name,av:p.av||'',score:p.score,online:p.pid===H.hostPid||now-p.last<12000,inRound:!!(r&&r.pids.includes(p.pid))}))};
   if(r){Object.assign(s,{cat:r.cat,order:r.order.map(i=>r.pids[i]),turn:r.turn,clueRound:r.clueRound,clues:r.clues,seen:r.seen,cand:r.cand.map(i=>r.pids[i]),voted:Object.keys(r.votes).map(i=>r.pids[i]),counts:Object.values(r.votes).reduce((a,t)=>(a[r.pids[t]]=(a[r.pids[t]]||0)+1,a),{}),lastVotes:r.lastVotes?Object.entries(r.lastVotes).map(([v,t])=>[r.pids[v],r.pids[t]]):null,tie:r.tie,endAt:r.endAt,
     accused:r.accused!=null?r.pids[r.accused]:null,cam:r.cam?r.cam.map(i=>r.pids[i]):null});
     if(H.phase==='guess')s.smPid=r.pids[r.sm];
-    if(H.phase==='result')s.res={groupWins:r.groupWins,smPid:r.pids[r.sm],word:r.word,guess:r.guess,right:r.right,caught:r.caught,seerPid:r.seer>=0?r.pids[r.seer]:null,pkg:r.pkg,extra:r.extra,faked:r.faked,pun:r.pun,punFor:r.punFor,pts:Object.fromEntries(Object.entries(r.pts).map(([i,v])=>[r.pids[i],v])),votes:Object.fromEntries(Object.entries(r.votes).map(([v,t])=>[r.pids[v],r.pids[t]]))};}
+    if(H.phase==='result')s.res={groupWins:r.groupWins,smPid:r.pids[r.sm],word:r.word,guess:r.guess,right:r.right,caught:r.caught,seerPid:r.seer>=0?r.pids[r.seer]:null,pkg:r.pkg,extra:r.extra,faked:r.faked,fakeHint:r.fakeHint,pun:r.pun,punFor:r.punFor,pts:Object.fromEntries(Object.entries(r.pts).map(([i,v])=>[r.pids[i],v])),votes:Object.fromEntries(Object.entries(r.votes).map(([v,t])=>[r.pids[v],r.pids[t]]))};}
   return s;};
 O.broadcast=()=>{const s=O.publicState();O.t.send({t:'state',s});O.onState(s);O.saveHost();};
 O.sendPriv=async pid=>{const H=H_(),r=H.r;if(!r)return;const i=r.pids.indexOf(pid);if(i<0)return;const p=H.players.find(x=>x.pid===pid);
@@ -406,9 +536,10 @@ O.hostLoop=()=>{clearInterval(O.loop);let beat=0;O.loop=setInterval(()=>{const H
 O.hostHandle=m=>{const H=H_();if(!H)return;const now=Date.now();let p=H.players.find(x=>x.pid===m.pid);
   if(m.t==='hello'){
     if(SAFE.isBlocked(m.did)||(H.banned||[]).includes(m.did)){O.t.send({t:'deny',to:m.pid});return;}
-    const nmx=clean(String(m.name||'Gast').slice(0,18))||'Gast';
-    if(p){p.name=nmx;p.pub=m.pub;p.did=String(m.did||'');p.last=now;}
-    else{if(H.players.length>=12){O.t.send({t:'deny',to:m.pid,why:'full'});return;}p={pid:m.pid,did:String(m.did||''),name:nmx,pub:m.pub,score:0,last:now};H.players.push(p);}
+    const nmx=clean(String(m.name||'Gast').slice(0,24))||'Gast';
+    const avx=avOk(String(m.av||''));
+    if(p){p.name=nmx;p.av=avx;p.pub=m.pub;p.did=String(m.did||'');p.last=now;}
+    else{if(H.players.length>=12){O.t.send({t:'deny',to:m.pid,why:'full'});return;}p={pid:m.pid,did:String(m.did||''),name:nmx,av:avx,pub:m.pub,score:0,last:now};H.players.push(p);}
     O.broadcast();O.sendPriv(m.pid);return;}
   if(!p)return;p.last=now;
   if(m.t==='ping')return;
@@ -497,7 +628,7 @@ O.view=text=>{clearInterval(timer);paint(`<div class="panel center"><p>${esc(tex
 O.render=()=>{
   if(MODE!=='online'||!O.pub)return;
   clearInterval(timer);
-  const s=O.pub,me=O.pid,isHost=O.host,nm=id=>{const p=s.players.find(x=>x.pid===id);return p?p.name:'?';},E=id=>esc(nm(id));
+  const s=O.pub,me=O.pid,isHost=O.host,nm=id=>{const p=s.players.find(x=>x.pid===id);return p?p.name:'?';},E=id=>{const p=s.players.find(x=>x.pid===id);return avImg(p&&p.av)+esc(nm(id));};
   const inRound=s.players.some(p=>p.pid===me&&p.inRound);
   const pv=O.priv&&O.priv.rid===s.rid?O.priv:null;
   const fakeUsed=O.fakeRid===s.rid;
@@ -516,7 +647,7 @@ O.render=()=>{
   if(s.phase==='lobby'||(s.phase!=='result'&&!inRound)){
     const waiting=s.phase!=='lobby';
     h+=`<div class="panel">${waiting?'<p class="lbl">Runde l\u00e4uft \u2013 du bist ab der n\u00e4chsten dabei</p>':`<div class="codebig"><span class="lbl">Code zum Beitreten</span><b>${esc(s.code)}</b></div><div class="row" style="margin-top:10px"><button class="chip" id="invWa">Per WhatsApp einladen</button><button class="chip" id="invSh">Link teilen</button></div><p class="hint" id="invM"></p>`}
-    <div class="pchips" style="margin-top:12px">${s.players.map(p=>`<span class="pc"><i class="dot ${p.online?'on':''}"></i>${esc(p.name)}${p.pid===s.hostPid?' \ud83d\udc51':''}${p.pid===me?' (du)':''}${isHost&&p.pid!==me?`<button data-kick="${esc(p.pid)}" aria-label="${esc(p.name)} entfernen">\u00d7</button>`:'<i style="width:8px"></i>'}</span>`).join('')}</div></div>`;
+    <div class="pchips" style="margin-top:12px">${s.players.map(p=>`<span class="pc"><i class="dot ${p.online?'on':''}"></i>${avImg(p.av,'big')}${esc(p.name)}${p.pid===s.hostPid?' \ud83d\udc51':''}${p.pid===me?' (du)':''}${isHost&&p.pid!==me?`<button data-kick="${esc(p.pid)}" aria-label="${esc(p.name)} entfernen">\u00d7</button>`:'<i style="width:8px"></i>'}</span>`).join('')}</div></div>`;
     if(isHost)h+=settingsHtml(s.cfg)+scoreTable(s.players,s.played)+`<div class="actions"><button class="btn gold" id="start" ${s.players.filter(p=>p.online).length<3?'disabled':''}>Runde starten${s.players.filter(p=>p.online).length<3?' (ab 3)':''}</button></div>`;
     else h+=(waiting?'':`<p class="hint center">Warte, bis ${E(s.hostPid)} die Runde startet \u2026</p>`)+scoreTable(s.players,s.played);
   }
@@ -546,8 +677,8 @@ O.render=()=>{
     h+=guessHtml(nm(s.smPid),s.smPid===me);
   }
   else if(s.phase==='result'){
-    const R=s.res;
-    h+=resultHtml({groupWins:R.groupWins,smName:nm(R.smPid),word:R.word,guess:R.guess,right:R.right,caught:R.caught,accusedName:s.accused?nm(s.accused):null,seerName:R.seerPid?nm(R.seerPid):'',pun:R.pun,punFor:R.punFor,pkgHtml:pkgResult(R.pkg,R.extra,R.faked?{who:R.faked.pid,orig:R.faked.orig,text:R.faked.text}:null,nm)});
+    const R=s.res;ACC.onResult(s);
+    h+=ACC.gainHtml(s)+resultHtml({groupWins:R.groupWins,smName:nm(R.smPid),smAv:(s.players.find(p=>p.pid===R.smPid)||{}).av,fakeHint:R.fakeHint,word:R.word,guess:R.guess,right:R.right,caught:R.caught,accusedName:s.accused?nm(s.accused):null,seerName:R.seerPid?nm(R.seerPid):'',pun:R.pun,punFor:R.punFor,pkgHtml:pkgResult(R.pkg,R.extra,R.faked?{who:R.faked.pid,orig:R.faked.orig,text:R.faked.text}:null,nm)});
     h+=tallyHtml(Object.entries(R.votes).map(([v,t])=>[nm(v),nm(t)]),s.tie?'Stichwahl':'Abstimmung',nm(R.smPid))+scoreTable(s.players,s.played,p=>R.pts[p.pid]);
 
     h+=isHost?`<div class="actions"><button class="btn gold" id="start">N\u00e4chste Runde</button></div><div class="links"><button class="lnk" id="lobby">Spieler und Einstellungen</button></div>`:`<p class="tag">${E(s.hostPid)} startet die n\u00e4chste Runde.</p>`;
@@ -643,7 +774,7 @@ B.vote=()=>{const S=B.S,r=S.r;r.votes={0:r.sel};for(let i=1;i<S.players.length;i
 B.finish=()=>{const S=B.S,r=S.r,o=scoreRound(r,S.players.length,B.cfg(),S.players.map(p=>p.name));S.players.forEach((p,i)=>p.score+=o.pts[i]);Object.assign(r,o);S.played++;S.phase='result';B.render();};
 B.render=()=>{
   clearInterval(timer);ls.set('storymaker_bots',B.S);
-  const S=B.S,P=S.players,r=S.r,nm=i=>esc(P[i].name);let h='';
+  const S=B.S,P=S.players,r=S.r,nm=i=>avImg(i===0?(ACC.prof&&ACC.prof.av||O.av):AVS[(i*5+3)%AVS.length][0])+esc(P[i].name);let h='';
   const clueHtml=()=>r.clues.length?`<ul class="clues">${r.clues.map(c=>`<li><span>${nm(c.who)}${c.who===0&&P[0].name!=='Ich'?' (du)':''}</span><b>${esc(c.text)}</b></li>`).join('')}</ul>`:'<p class="hint">Noch keine Hinweise.</p>';
   const info=r?{hints:r.hints,tipName:r.tip>=0&&P[r.tip]?P[r.tip].name:'',pkg:r.pkg,extra:r.extra,fakeUsed:!!r.faked}:{};
   const fakeBox=()=>r.sm===0&&r.pkg==='fake'&&!r.faked&&!r.tie?fakeHtml(r.clues.map((c,k)=>[k,P[c.who].name,c.text]).filter(([k])=>r.clues[k].who!==0),r.fkSel):'';
@@ -667,7 +798,7 @@ B.render=()=>{
   }else if(S.phase==='guess'){
     h=guessHtml(P[0].name,true);
   }else if(S.phase==='result'){
-    h=resultHtml({groupWins:r.groupWins,smName:P[r.sm].name,word:r.word,guess:r.guess,right:r.right,caught:r.caught,accusedName:r.accused!=null?P[r.accused].name:null,seerName:r.seer>=0?P[r.seer].name:'',pun:r.pun,punFor:r.punFor,pkgHtml:pkgResult(r.pkg,r.extra,r.faked,i=>P[i].name)})
+    h=resultHtml({groupWins:r.groupWins,smName:P[r.sm].name,smAv:r.sm===0?(ACC.prof&&ACC.prof.av||O.av):AVS[(r.sm*5+3)%AVS.length][0],fakeHint:r.fakeHint,word:r.word,guess:r.guess,right:r.right,caught:r.caught,accusedName:r.accused!=null?P[r.accused].name:null,seerName:r.seer>=0?P[r.seer].name:'',pun:r.pun,punFor:r.punFor,pkgHtml:pkgResult(r.pkg,r.extra,r.faked,i=>P[i].name)})
      +tallyHtml(Object.entries(r.votes).map(([v,t])=>[P[v].name,P[t].name]),r.tie?'Stichwahl':'Abstimmung',P[r.sm].name)
      +scoreTable(P.map((p,i)=>({...p,i})),S.played,p=>r.pts[p.i])
      +`<details class="panel set"><summary><b>Alle Hinweise</b><small>${r.clues.length}</small></summary><div class="sec">${clueHtml()}</div></details>
@@ -698,6 +829,6 @@ function sky(){const c=document.getElementById('sky'),x=c.getContext('2d'),d=Mat
 addEventListener('resize',sky);sky();
 addEventListener('pagehide',()=>{if(O.t&&!O.host)O.t.send({t:'bye',pid:O.pid});});
 window.claude?.hot?.snapshot?.(()=>L.S);
-const boot=d=>{L.load(d);consent(()=>{if(/^#[A-Z0-9]{4}$/i.test(location.hash)){MODE='online';O.join();}else home();});};
+const boot=d=>{L.load(d);consent(()=>ACC.init().then(()=>{if(/^#[A-Z0-9]{4}$/i.test(location.hash)){MODE='online';O.join();}else if(ACC_ON&&!ACC.user&&ACC.mode!=='guest')ACC.entry(home);else home();}));};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
