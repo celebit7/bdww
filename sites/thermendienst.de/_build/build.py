@@ -76,12 +76,12 @@ def ph(img, alt=''):
 
 # Leistungskarten: neues Foto + kurzes Loop-Video (Video nur Desktop, per JS geladen)
 CM_BASE = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3II3RdI5ZSCDxpVX8duKBt7O8ln/'  # später auf /assets/img + /assets/video umstellen
-CARD_MEDIA = {  # slug: (bild_url, video_url)
-    'gastherme-berlin': (CM_BASE+'566d010c-f9bf-488d-adc2-f7001d88c93f.jpg', CM_BASE+'653bfe8a-96bb-4da3-8e17-3977fbba5570.mp4'),
-    'boiler-berlin': (CM_BASE+'258157c1-88c1-4851-bcb7-c8730ef5ef52.jpg', CM_BASE+'bc419615-b705-4546-b30a-0252aa7d8760.mp4'),
-    'durchlauferhitzer-berlin': (CM_BASE+'a105ca3c-3890-4735-a59c-24b935c0f8ff.jpg', CM_BASE+'9a0267e6-8f5a-423c-a7bf-d058b823dc86.mp4'),
-    'heizung-berlin': (CM_BASE+'b96ba15b-1be5-47ac-835a-1b289105f95a.jpg', CM_BASE+'79e3f2f6-14f6-40aa-a88d-11ae182fa23a.mp4'),
-    'ofen-berlin': (CM_BASE+'2a63d803-f039-450f-b4e7-72964fbc48a3.jpg', CM_BASE+'57931034-da29-479c-935d-a208ba57a849.mp4'),
+CARD_MEDIA = {  # slug: (bild_url, video_url), liegen auf dem eigenen Server (api/videos-holen.php)
+    'gastherme-berlin': ('/assets/video/karte-gastherme.jpg', '/assets/video/karte-gastherme.mp4'),
+    'boiler-berlin': ('/assets/video/karte-boiler.jpg', '/assets/video/karte-boiler.mp4'),
+    'durchlauferhitzer-berlin': ('/assets/video/karte-durchlauferhitzer.jpg', '/assets/video/karte-durchlauferhitzer.mp4'),
+    'heizung-berlin': ('/assets/video/karte-heizung.jpg', '/assets/video/karte-heizung.mp4'),
+    'ofen-berlin': ('/assets/video/karte-ofen.jpg', '/assets/video/karte-ofen.mp4'),
 }
 def card_ph(slug, img, alt=''):
     m = CARD_MEDIA.get(slug)
@@ -169,8 +169,8 @@ def fc_form(marke='', code='', title='Fehlercode an uns senden'):
 CTA = f'''<section class="band" style="padding-top:0"><div class="wrap"><div class="cta"><div><h2>Problem jetzt lösen lassen</h2><p>Rund um die Uhr erreichbar, ab 30 Min. vor Ort.</p></div>
 <div class="btns"><a class="btn btn-white" href="{TEL}">Anrufen {TELH}</a><a class="btn btn-line" href="/termin">Termin buchen</a></div></div></div></section>'''
 
-JULIA_IMG = CM_BASE+'c909c5f3-366c-4383-bf51-8cdcfd3d677a.jpg'
-JULIA_VID = CM_BASE+'a0acd7eb-5c32-43b2-95c1-d8cbccfb8050.mp4'
+JULIA_IMG = '/assets/video/julia.jpg'
+JULIA_VID = '/assets/video/julia.mp4'
 CTA_TOP = f'''<section class="band ctatop"><div class="wrap"><div class="cta jcta"><div class="jl"><span class="jav"><img src="{JULIA_IMG}" alt="Julia, digitale Assistentin" width="120" height="120"><video muted loop playsinline preload="none" aria-hidden="true" data-src="{JULIA_VID}"></video><i class="jdot" aria-hidden="true"></i></span>
 <div><small class="jn">Julia · digitale Assistentin</small><h2>Problem jetzt lösen lassen</h2><p>Julia hilft Ihnen sofort weiter. Rund um die Uhr erreichbar, ab 30 Min. vor Ort.</p></div></div>
 <div class="btns"><a class="btn btn-white" href="{TEL}">Anrufen {TELH}</a><a class="btn btn-line" href="{WA}">WhatsApp</a></div></div></div></section>'''
