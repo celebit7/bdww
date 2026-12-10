@@ -7,7 +7,7 @@ DOMAIN = 'https://thermendienst.de'
 TEL, TELH = 'tel:+493025559736', '030 2555 9736'
 WA, WAH = 'https://wa.me/493075666759', '030 7566 6759'
 MAIL = 'service@thermendienst.de'
-FIRMA = 'Perlecom GmbH'
+FIRMA = 'H2 Trocknung GmbH i. G.'
 ANSCHRIFT = ADR = 'Frankfurter Allee 65, 10247 Berlin'
 HERO = '/assets/img/meister.webp'  # altes Meister-Foto (Reserve)
 CDN = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3II3RdI5ZSCDxpVX8duKBt7O8ln/'
@@ -357,7 +357,7 @@ def build():
     # Rechtstexte
     def legal(slug, title, inner):
         out[slug] = page(slug, title, title, f'<section class="band"><div class="wrap text"><h1 style="font-size:40px">{title}</h1>{inner}</div></section>', noindex=slug in ('impressum','datenschutz'))
-    legal('impressum','Impressum', f'''<h2>Angaben gemäß § 5 DDG</h2><p>{FIRMA}<br>Frankfurter Allee 65<br>10247 Berlin</p>
+    legal('impressum','Impressum', f'''<h2>Angaben gemäß § 5 DDG</h2><p>{FIRMA} (vormals Perlecom GmbH)<br>Frankfurter Allee 65<br>10247 Berlin</p>
 <h2>Vertreten durch</h2><p>Geschäftsführer: Ubeydullah Tabu</p><h2>Kontakt</h2><p>Telefon: {TELH}<br>E-Mail: {MAIL}</p>
 <h2>Registereintrag</h2><p>Registergericht: Amtsgericht Charlottenburg<br>Registernummer: HRB 272219 B</p>
 <h2>Ausführender Meisterbetrieb</h2><p>Die handwerklichen Arbeiten führt unser Partner-Meisterbetrieb in Zusammenarbeit aus: Hauptstadt Haustechniker GmbH i. G. (vormals BeDeWo Plus UG (haftungsbeschränkt)), Landhausstraße 31, 10717 Berlin, eingetragen in die Handwerksrolle der Handwerkskammer Berlin, Blücherstraße 68, 10961 Berlin. Berufsbezeichnungen: Elektrotechnikermeister sowie Installateur- und Heizungsbauermeister, verliehen in Deutschland. Berufsrechtliche Regelung: Handwerksordnung (HwO). Berufshaftpflichtversicherung: LVM Landwirtschaftlicher Versicherungsverein Münster a.G., Kolde-Ring 21, 48126 Münster, Geltungsraum: Deutschland.</p>
