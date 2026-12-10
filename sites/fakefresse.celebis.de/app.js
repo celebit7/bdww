@@ -65,7 +65,20 @@ const leet=t=>t.toLowerCase().replace(/0/g,'o').replace(/[1!|]/g,'i').replace(/3
 const isBad=t=>{const n=norm(leet(t));return !!n&&BAD.some(b=>b[0]==='='?n===b.slice(1):n.includes(b));};
 const clean=s=>{s=String(s||'');if(isBad(s.replace(/\s+/g,'')))return s.split(/(\s+)/).map(w=>/\s/.test(w)?w:'*'.repeat(Math.max(3,w.length))).join('');return s.split(/(\s+)/).map(w=>isBad(w)?'*'.repeat(Math.max(3,w.length)):w).join('');};
 /* Haptik: im App-Paket \u00fcber Capacitor, im Browser \u00fcber Vibration */
-const buzz=k=>{try{const Hp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(Hp){if(k==='win')Hp.notification({type:'SUCCESS'});else Hp.impact({style:k==='turn'?'HEAVY':'MEDIUM'});return;}if(navigator.vibrate)navigator.vibrate(k==='turn'?[40,60,40]:20);}catch(e){}};
+/* T\u00f6ne: kleine Synthesizer-Kl\u00e4nge ohne Dateien, abschaltbar \u00fcber \ud83d\udd0a */
+let AC=null,MUTE=(()=>{try{return localStorage.getItem('ff_mute')==='1';}catch(e){return false;}})();
+const tone=(f,t0,d,type,v,f2)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,AC.currentTime+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,AC.currentTime+t0+d);g.gain.setValueAtTime(0.0001,AC.currentTime+t0);g.gain.exponentialRampToValueAtTime(v||.18,AC.currentTime+t0+.015);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+t0+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d+.05);};
+const sfx=k=>{if(MUTE)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  if(k==='click')tone(660,0,.06,'triangle',.07);
+  else if(k==='tap')tone(520,0,.12,'sine',.14,780);
+  else if(k==='turn'){tone(587,0,.14,'square',.08);tone(880,.13,.22,'square',.08);}
+  else if(k==='swish')tone(300,0,.22,'sine',.06,900);
+  else if(k==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.28,'triangle',.13));}
+  else if(k==='lose'){tone(392,0,.25,'sawtooth',.06,196);tone(330,.2,.35,'sawtooth',.06,165);}
+}catch(e){}};
+window.FF_MUTE=m=>{MUTE=m;};try{const b=document.getElementById('mute');if(b&&MUTE)b.textContent='\ud83d\udd07';}catch(e){}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.btn,.chip,.lnk'))sfx('click');},true);
+const buzz=k=>{sfx(k);try{const Hp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(Hp){if(k==='win')Hp.notification({type:'SUCCESS'});else Hp.impact({style:k==='turn'?'HEAVY':'MEDIUM'});return;}if(navigator.vibrate)navigator.vibrate(k==='turn'?[40,60,40]:20);}catch(e){}};
 const shareLink=code=>(CFG.shareBase||(NATIVE?'':location.origin+location.pathname))+'#'+code;
 const openExt=u=>{try{const B=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Browser;if(B&&!/^mailto:|^https:\/\/wa\.me/.test(u)){B.open({url:u});return;}}catch(e){}window.open(u,'_blank')||(location.href=u);};
 async function shareInvite(code,wa){const url=shareLink(code),text='Spiel Fake Fresse mit mir! Gruppe '+code+': '+url;
@@ -157,7 +170,9 @@ function paint(h){
   /* Eingaben beim Neuzeichnen behalten */
   const a=document.activeElement,keep={};app.querySelectorAll('input[type=text]').forEach(i=>keep[i.id]=i.value);
   const focusId=a&&a.id&&a.tagName==='INPUT'?a.id:null;
+  const hd=(h.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>|class="lbl">([^<]*)/)||[])[0]||'';
   app.innerHTML=h;
+  if(hd!==paint.k){if(paint.k!==undefined){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');sfx('swish');}paint.k=hd;}
   Object.entries(keep).forEach(([id,v])=>{const i=document.getElementById(id);if(i&&v)i.value=v;});
   if(focusId){const i=document.getElementById(focusId);if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length);}catch(e){}}}
 }
@@ -336,7 +351,7 @@ function cardHtml(role,cat,word,info,smName){
   return `<div class="card"><p class="cat">${esc(cat)}</p><div class="word">${esc(word)}</div><p>Das ist das Geheimwort. Verrate es nicht direkt.</p></div>`;
 }
 const ringHtml=()=>`<svg class="ring" viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="#3b2c7a" stroke-width="14"/><circle id="arc" cx="110" cy="110" r="96" fill="none" stroke="#3fd6ff" stroke-width="14" stroke-linecap="round" transform="rotate(-90 110 110)" stroke-dasharray="603" stroke-dashoffset="0"/><text id="tt" x="110" y="126" text-anchor="middle" fill="#f3efff" font-family="Lilita One" font-size="48"></text></svg>`;
-function ringTick(left,tot,doneText){const arc=document.getElementById('arc'),tt=document.getElementById('tt'),tl=document.getElementById('tl');if(!tt)return;const s=Math.ceil(left/1000);tt.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(arc)arc.setAttribute('stroke-dashoffset',603*(1-Math.min(1,left/tot)));if(!left){if(arc)arc.setAttribute('stroke','#ff4f8b');else tt.classList.add('over');if(tl&&doneText)tl.textContent=doneText;}}
+function ringTick(left,tot,doneText){const arc=document.getElementById('arc'),tt=document.getElementById('tt'),tl=document.getElementById('tl');if(!tt)return;const s=Math.ceil(left/1000);if(s<=5&&s!==ringTick.s){ringTick.s=s;sfx(s?'click':'lose');}else if(s>5)ringTick.s=null;tt.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(arc)arc.setAttribute('stroke-dashoffset',603*(1-Math.min(1,left/tot)));if(!left){if(arc)arc.setAttribute('stroke','#ff4f8b');else tt.classList.add('over');if(tl&&doneText)tl.textContent=doneText;}}
 const guessHtml=(smName,mine)=>`<div class="panel center">${mask()}<p class="big win">Enttarnt!</p>${mine?`<p><b>${esc(smName)}</b> ist die Fake Fresse. Letzte Chance: Wenn du das Wort err\u00e4tst, gewinnst du trotzdem.</p>
   <form id="gf"><input type="text" id="gin" placeholder="Das Wort ist \u2026" autocomplete="off"><button class="btn gold">Raten</button></form><div class="links"><button class="lnk" id="nog">Ich wei\u00df es nicht</button></div>`:`<p><b>${esc(smName)}</b> ist die Fake Fresse und hat jetzt eine letzte Chance, das Wort zu erraten.</p><p class="hint" id="cd"></p>`}</div>`;
 
@@ -569,7 +584,9 @@ O.hostHandle=m=>{const H=H_();if(!H)return;const now=Date.now();let p=H.players.
   if(m.t==='hello'){
     if(SAFE.isBlocked(m.did)||(H.banned||[]).includes(m.did)){O.t.send({t:'deny',to:m.pid});return;}
     const nmx=clean(String(m.name||'Gast').slice(0,24))||'Gast';
-    const avx=avPlayable(String(m.av||''))?String(m.av):AVP[0];const lvx=Math.max(0,Math.min(100,parseInt(m.lv)||0));
+    let avx=avPlayable(String(m.av||''))?String(m.av):AVP[0];
+    /* Doppelte Bilder in einer Gruppe vermeiden: wer sp\u00e4ter kommt, bekommt eine freie Figur */
+    if(H.players.some(x=>x.pid!==m.pid&&x.av===avx)){const used=H.players.filter(x=>x.pid!==m.pid).map(x=>x.av),free=GUEST.concat(AVP).filter(a=>!used.includes(a));if(free.length)avx=free[rnd(Math.min(free.length,GUEST.filter(a=>!used.includes(a)).length||free.length))];}const lvx=Math.max(0,Math.min(100,parseInt(m.lv)||0));
     if(p){p.name=nmx;p.av=avx;p.lv=lvx;p.pub=m.pub;p.did=String(m.did||'');p.last=now;}
     else{if(H.players.length>=12){O.t.send({t:'deny',to:m.pid,why:'full'});return;}p={pid:m.pid,did:String(m.did||''),name:nmx,av:avx,lv:lvx,pub:m.pub,score:0,last:now};H.players.push(p);}
     O.broadcast();O.sendPriv(m.pid);return;}

@@ -9,6 +9,6 @@ window.SM_CONFIG=window.SM_CONFIG||{
   shareBase:'https://fakefresse.celebis.de/',
   turnUrl:'https://wugdvtpnychnvzvxwwkz.supabase.co/functions/v1/turn',
   contact:'info@bdw-plus.de',
-  accounts:false,   /* Konten/Level/Bestenliste: auf true, sobald die Datenbank (sql/01_konten.sql) eingerichtet ist */
+  accounts:true,    /* Konten/Level/Bestenliste: Datenbank eingerichtet 10.12.2026 */
   passkeys:false    /* Passkey-Anmeldung: auf true, sobald Passkeys in Supabase Auth aktiviert sind */
 };
