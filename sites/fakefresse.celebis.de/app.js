@@ -31,6 +31,12 @@ const gs=(()=>{const st=()=>!ONLINE_REAL&&!NATIVE?sessionStorage:localStorage;re
 /* Ger\u00e4te-ID: zuf\u00e4llig, bleibt auf dem Ger\u00e4t. Dient nur zum Blockieren und f\u00fcr Meldungen. */
 const AVS=[["h01-witzbold","Witzbold"],["h02-knolle","Knolle"],["h03-brocken","Brocken"],["h04-spargel","Spargel"],["h05-sportskanone","Sportskanone"],["h06-chef","Chef"],["h07-irre","Die Irre"],["h08-arrogante","Die Arrogante"],["h09-naivchen","Naivchen"],["h10-oma","Oma Power"],["h11-zocker","Zocker"],["h12-osmane","Osmane"],["h13-kurde","Kurde"],["h14-deutscher","Deutscher"],["h15-araber","Araber"],["h16-amerikaner","Amerikaner"],["h17-pakistaner","Pakistaner"],["h18-perser","Perser"],["h19-italiener","Italiener"],["h20-spion","Spion"],["h21-suesse-spionin","S\u00fc\u00dfe Spionin"],["h22-suesser-spion","S\u00fc\u00dfer Spion"],["h23-huebsche-spionin","H\u00fcbsche Spionin"],["h24-geheimagent","Geheimagent"],["h25-spionin","Spionin"],["h26-tarnspion","Tarn-Spion"],["h27-verkleidung","Verkleidungs-Spion"]];
 const avOk=a=>AVS.some(x=>x[0]===a)?a:'';
+const SPY=AVS.slice(19).map(x=>x[0]),AVP=AVS.slice(0,19).map(x=>x[0]);
+/* Spielerbild: automatisch eine Nicht-Spion-Figur. Spion-Figuren gibt es nur f\u00fcr die Fake Fresse der Runde. */
+const avPlayer=a=>avOk(a)&&!SPY.includes(a)?a:AVP[rnd(AVP.length)];
+const avName=a=>(AVS.find(x=>x[0]===a)||['',''])[1];
+const avRoll=cur=>`<div class="me-row avroll">${avImg(cur,'big')}<span><b>${esc(avName(cur))}</b><small>Dein Bild wird automatisch gew\u00e4hlt.</small></span><button type="button" class="chip" data-roll>\ud83c\udfb2 Anderes</button></div>`;
+const bindRoll=(get,set)=>app.querySelectorAll('[data-roll]').forEach(b=>b.onclick=()=>{let a;do{a=AVP[rnd(AVP.length)];}while(a===get()&&AVP.length>1);set(a);const row=b.closest('.avroll');row.querySelector('img').src='av/'+a+'.jpg';row.querySelector('b').textContent=avName(a);});
 const avImg=(a,c)=>avOk(a)?`<img class="av${c?' '+c:''}" src="av/${a}.jpg" alt="">`:'';
 const DID=(()=>{const st=!ONLINE_REAL&&!NATIVE?sessionStorage:localStorage;let d='';try{d=JSON.parse(st.getItem('ff_did'))||'';}catch(e){}if(!d){d='d'+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join('');try{st.setItem('ff_did',JSON.stringify(d));}catch(e){}}return d;})();
 /* Wortfilter: grobe Beleidigungen, Hetze, Sexuelles werden durch Sterne ersetzt (Namen und Hinweise) */
@@ -67,7 +73,7 @@ function drawRound(n,cfg,memo,textMode){
   if(cfg.hint==='schwer'||cfg.hint==='ultra'){const x=Math.random(),fk=cfg.hint==='schwer'?.4:.7,real=cfg.hint==='schwer'?1:.8;
     if(x<fk){const o=pool.filter(p=>p[1]!==word&&norm(p[2])!==norm(hint));if(o.length){hints=[pick(o)[2]];fakeHint=true;}}
     else if(x<real)hints=[hint];}
-  return {cat,word,hint,hints,fakeHint,tip,pkg,extra,faked:null,sm,seer,order};
+  return {cat,word,hint,hints,fakeHint,tip,pkg,extra,faked:null,sm,seer,order,spyAv:pick(SPY)};
 }
 /* Punkte + Strafe. votes: {voter:target}, alles Indizes. names: Index->Name */
 function scoreRound(r,n,cfg,names){
@@ -112,7 +118,7 @@ function scoreTable(rows,played,plus){
 }
 function resultHtml(o){ /* o: groupWins, smName, word, guess, right, caught, accusedName, seerName, pun, punFor */
   return `<div class="panel center"><p class="big ${o.groupWins?'win':'lose'}">${o.groupWins?'Die Gruppe gewinnt!':'Die Fake Fresse gewinnt!'}</p>
-  ${o.smAv?`<div class="hero">${avImg(o.smAv,'xl')}</div>`:''}<p>${esc(o.smName)} war die Fake Fresse.<br>Das Wort war <b style="color:var(--gold)">${esc(o.word)}</b>.</p>
+  ${o.smAv?`<div class="hero">${avImg(o.smAv,'xl spy')}</div>`:''}<p>${esc(o.smName)} war die Fake Fresse.<br>Das Wort war <b style="color:var(--gold)">${esc(o.word)}</b>.</p>
   ${o.fakeHint?'<p class="hint">\ud83d\udd75\ufe0f Ihr Hinweis war <b>gef\u00e4lscht</b>.</p>':''}${o.guess?`<p class="hint">Getippt: \u201e${esc(o.guess)}\u201c \u2013 ${o.right?'richtig!':'falsch.'}</p>`:''}
   ${!o.caught?`<p class="hint">${o.accusedName!=null?esc(o.accusedName)+' wurde zu Unrecht verd\u00e4chtigt.':'Zweimal Gleichstand oder keine Stimmen.'}</p>`:''}
   ${o.seerName?`<p class="hint">Der Wissende war ${esc(o.seerName)}.</p>`:''}
@@ -234,7 +240,7 @@ L.tally=()=>{const r=L.S.r,c={};Object.values(r.votes).forEach(v=>c[v]=(c[v]||0)
 L.finish=()=>{const S=L.S,r=S.r,o=scoreRound(r,S.players.length,S.cfg,S.players.map(p=>p.name));S.players.forEach((p,i)=>p.score+=o.pts[i]);Object.assign(r,o);S.played++;S.phase='result';};
 L.render=()=>{
   clearInterval(timer);ls.set('storymaker_v1',L.S);
-  const S=L.S,P=S.players,r=S.r,name=i=>avImg(P[i].av||AVS[i%AVS.length][0])+esc(P[i].name);let h='';
+  const S=L.S,P=S.players,r=S.r,name=i=>avImg(P[i].av||AVP[i%AVP.length])+esc(P[i].name);let h='';
   if(S.phase==='setup'){
     h=`<div class="panel"><p class="lbl">Spieler <small class="hint">${P.length} von 12 \u00b7 ab 3</small></p><div class="pchips">${P.map((p,i)=>`<span class="pc">${esc(p.name)}<button data-del="${i}" aria-label="${esc(p.name)} entfernen">\u00d7</button></span>`).join('')}</div>
     <form class="add" id="addf"><input type="text" id="newp" maxlength="18" placeholder="Name eingeben" autocomplete="off"><button class="btn" ${P.length>=12?'disabled':''}>+</button></form></div>${settingsHtml(S.cfg)}${scoreTable(P,S.played)}
@@ -243,7 +249,7 @@ L.render=()=>{
   }else if(S.phase==='pass'){const p=r.order[r.i];
     h=`<div class="card back"><p class="cat">Karte ${r.i+1} von ${P.length}</p><p>Gib das Handy an</p><div class="who">${name(p)}</div><p>Niemand sonst schaut hin.</p></div><div class="actions"><button class="btn" id="show">Ich bin ${name(p)} \u2013 Karte zeigen</button></div>`;
   }else if(S.phase==='card'){const p=r.order[r.i];
-    h=cardHtml(p===r.sm?'sm':p===r.seer?'seer':'word',r.cat,r.word,{hints:r.hints,tipName:r.tip>=0?P[r.tip].name:'',pkg:r.pkg,extra:r.extra},P[r.sm].name)+`<div class="actions"><button class="btn" id="hide">Gesehen \u2013 verstecken</button></div>`;
+    h=cardHtml(p===r.sm?'sm':p===r.seer?'seer':'word',r.cat,r.word,{hints:r.hints,tipName:r.tip>=0?P[r.tip].name:'',pkg:r.pkg,extra:r.extra,spyAv:r.spyAv},P[r.sm].name)+`<div class="actions"><button class="btn" id="hide">Gesehen \u2013 verstecken</button></div>`;
   }else if(S.phase==='clues'){
     h=`<div class="panel"><h2>Hinweis-Runde</h2><p class="hint" style="margin:0 0 12px">Reihum sagt jeder <b>ein Wort</b> zum Geheimwort. Nicht zu deutlich, sonst err\u00e4t es die Fake Fresse. Wer will, macht eine zweite Runde.</p><ol class="order">${r.order.map(i=>`<li>${name(i)}</li>`).join('')}</ol></div><div class="actions"><button class="btn gold" id="talk">Diskussion starten</button></div>`;
   }else if(S.phase==='talk'){
@@ -257,7 +263,7 @@ L.render=()=>{
   }else if(S.phase==='guess'){
     h=guessHtml(P[r.sm].name,true);
   }else if(S.phase==='result'){
-    h=resultHtml({groupWins:r.groupWins,smName:P[r.sm].name,smAv:P[r.sm].av||AVS[r.sm%AVS.length][0],fakeHint:r.fakeHint,word:r.word,guess:r.guess,right:r.right,caught:r.caught,accusedName:r.accused!=null?P[r.accused].name:null,seerName:r.seer>=0?P[r.seer].name:'',pun:r.pun,punFor:r.punFor,pkgHtml:pkgResult(r.pkg,r.extra,null,i=>P[i].name)})
+    h=resultHtml({groupWins:r.groupWins,smName:P[r.sm].name,smAv:r.spyAv,fakeHint:r.fakeHint,word:r.word,guess:r.guess,right:r.right,caught:r.caught,accusedName:r.accused!=null?P[r.accused].name:null,seerName:r.seer>=0?P[r.seer].name:'',pun:r.pun,punFor:r.punFor,pkgHtml:pkgResult(r.pkg,r.extra,null,i=>P[i].name)})
      +tallyHtml(Object.entries(r.votes).map(([v,t])=>[P[v].name,P[t].name]),r.tie?'Stichwahl':'Abstimmung',P[r.sm].name)
      +scoreTable(P.map((p,i)=>({...p,i})),S.played,p=>r.pts[p.i])+`<div class="actions"><button class="btn gold" id="next">N\u00e4chste Runde</button></div><div class="links"><button class="lnk" id="setup">Spieler und Einstellungen</button></div>`;
   }
@@ -305,7 +311,7 @@ function fakeHtml(list,sel){ /* list=[[index,name,text]] */
   ${sel!=null?`<form class="add" id="fkf"><input type="text" id="fkIn" maxlength="30" placeholder="Neuer Hinweis" autocomplete="off"><button class="btn pink">OK</button></form>`:''}</div>`;
 }
 function cardHtml(role,cat,word,info,smName){
-  if(role==='sm')return `<div class="card sm">${mask()}<div class="role">Du bist die Fake Fresse</div><p>Du kennst das Wort nicht. H\u00f6r gut zu und bluffe.</p><p class="cat" style="margin-top:12px">Thema: ${esc(cat)}</p>${smExtras(info||{})}</div>`;
+  if(role==='sm')return `<div class="card sm">${info&&info.spyAv?`<div class="hero">${avImg(info.spyAv,'xl spy')}</div>`:mask()}<div class="role">Du bist die Fake Fresse</div><p>Du kennst das Wort nicht. H\u00f6r gut zu und bluffe.</p><p class="cat" style="margin-top:12px">Thema: ${esc(cat)}</p>${smExtras(info||{})}</div>`;
   if(role==='seer')return `<div class="card"><div class="role" style="color:var(--cyan)">Der Wissende</div><p><b style="color:var(--gold);font-size:22px">${esc(smName)}</b><br>ist die Fake Fresse.</p><p>Du kennst das Wort nicht. Bluffe unauff\u00e4llig und hilf beim Enttarnen.</p><p class="cat" style="margin-top:12px">Thema: ${esc(cat)}</p></div>`;
   return `<div class="card"><p class="cat">${esc(cat)}</p><div class="word">${esc(word)}</div><p>Das ist das Geheimwort. Verrate es nicht direkt.</p></div>`;
 }
@@ -323,7 +329,7 @@ O.store=()=>NATIVE?localStorage:sessionStorage;
 O.pid=(()=>{let id='';try{id=O.store().getItem('sm_pid')||'';}catch(e){}if(!id){id='p'+Math.random().toString(36).slice(2,11);try{O.store().setItem('sm_pid',id);}catch(e){}}return id;})();
 O.setPid=id=>{O.pid=id;try{O.store().setItem('sm_pid',id);}catch(e){}};
 O.name=ls.get('sm_name','');
-O.av=avOk(ls.get('ff_av',''))||AVS[rnd(AVS.length)][0];
+O.av=avPlayer(ls.get('ff_av',''));ls.set('ff_av',O.av);
 
 /* ================= KONTO, LEVEL, BESTENLISTE ================= */
 /* Rang wechselt alle 10 Level. Jedes Level braucht mehr Punkte: von L nach L+1 sind es 20*L. */
@@ -373,7 +379,7 @@ const API={
     const sb=await API.sb(),{error}=await sb.rpc('delete_me');if(error)throw error;await sb.auth.signOut({scope:'local'});}
 };
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
-ACC.apply=p=>{ACC.prof=p;if(p){O.name=p.name;O.av=avOk(p.av)||O.av;}};
+ACC.apply=p=>{ACC.prof=p;if(p){O.name=p.name;O.av=avPlayer(p.av||O.av);}};
 ACC.init=async()=>{if(!ACC_ON)return;try{const u=await withTimeout(API.session(),5000);if(u){ACC.user=u;let p=await withTimeout(API.profile(),5000);
     if(!p){const md=u.user_metadata||{};p=await API.setProfile(String(md.name||O.name||'Spieler').replace(/^gast[:\s]*/i,'').slice(0,18)||'Spieler',avOk(md.av)||O.av);}ACC.apply(p);}}catch(e){}};
 ACC.myName=()=>ACC.user&&ACC.prof?ACC.prof.name:GP+(O.name||'').replace(/^gast[:\s]*/i,'');
@@ -389,7 +395,7 @@ ACC.entry=next=>{MODE='acc';
   on('eAcc',()=>ACC.login('in',next));on('eGuest',()=>{ACC.mode='guest';ls.set('ff_mode','guest');next();});};
 ACC.login=(tab,next)=>{MODE='acc';next=next||home;const up=tab==='up';
   paint(`<div class="panel"><div class="seg two"><button class="chip" id="tIn" aria-pressed="${!up}">Anmelden</button><button class="chip" id="tUp" aria-pressed="${up}">Neues Konto</button></div>
-  <form id="af" autocomplete="on">${up?`<p class="lbl">Dein Profilbild</p><div class="avpick">${AVS.map(([a,t])=>`<button type="button" data-av="${a}" aria-pressed="${O.av===a}" title="${esc(t)}">${avImg(a)}</button>`).join('')}</div>
+  <form id="af" autocomplete="on">${up?`${avRoll(O.av)}
   <p class="lbl" style="margin-top:14px">Dein Spielname</p><input type="text" id="aN" maxlength="18" placeholder="z. B. Deniz" autocomplete="nickname" value="${esc((O.name||'').replace(/^gast[:\s]*/i,''))}">`:''}
   <p class="lbl" style="margin-top:14px">E-Mail oder Handynummer</p><input type="text" id="aL" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="name@mail.de oder 0151 \u2026">
   <p class="lbl" style="margin-top:14px">Passwort</p><input type="password" id="aP" name="password" minlength="6" autocomplete="${up?'new-password':'current-password'}" placeholder="mindestens 6 Zeichen">
@@ -398,7 +404,7 @@ ACC.login=(tab,next)=>{MODE='acc';next=next||home;const up=tab==='up';
   <p class="hint" id="amsg">${up?'Einfaches Passwort reicht, mindestens 6 Zeichen. Dein Handy kann es sich mit Face ID merken.':'Tipp: Dein iPhone f\u00fcllt gespeicherte Passw\u00f6rter mit Face ID aus.'}</p></div>
   <div class="links"><button class="lnk" id="aGuest">Lieber als Gast spielen</button></div>${legalLinks()}`);
   bindLegal();const msg=t=>{document.getElementById('amsg').textContent=t;};
-  document.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{O.av=b.dataset.av;ls.set('ff_av',O.av);document.querySelectorAll('[data-av]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  bindRoll(()=>O.av,a=>{O.av=a;ls.set('ff_av',a);});
   on('tIn',()=>ACC.login('in',next));on('tUp',()=>ACC.login('up',next));
   on('aGuest',()=>{ACC.mode='guest';ls.set('ff_mode','guest');next();});
   const done=async u=>{ACC.user=u;let p=await API.profile().catch(()=>null);if(!p)p=await API.setProfile((O.name||'Spieler').replace(/^gast[:\s]*/i,'').slice(0,18)||'Spieler',O.av);ACC.apply(p);ACC.mode='user';ls.set('ff_mode','user');buzz('win');next();};
@@ -415,12 +421,12 @@ ACC.profile=()=>{if(!ACC.user||!ACC.prof){ACC.login('in',home);return;}MODE='acc
   <div class="stats"><div><b>${p.xp}</b><span>Punkte</span></div><div><b>${p.rounds}</b><span>Runden</span></div><div><b>${p.wins}</b><span>Siege</span></div><div><b>${p.bluffs}</b><span>Bluffs</span></div><div><b>${p.caught}</b><span>L\u00fcgner erwischt</span></div></div>
   <p class="hint">Punkte gibt es in Online-Runden: Mitspielen +10, Sieg +50, als Fake Fresse unentdeckt +25, Fake Fresse richtig gew\u00e4hlt +15.</p></div>
   <button class="btn gold" id="pBoard">\ud83c\udfc6 Bestenliste</button>
-  <div class="panel"><p class="lbl">Profilbild</p><div class="avpick">${AVS.map(([a,t])=>`<button data-av="${a}" aria-pressed="${p.av===a}" title="${esc(t)}">${avImg(a)}</button>`).join('')}</div>
+  <div class="panel">${avRoll(p.av)}
   <p class="lbl" style="margin-top:14px">Spielname</p><input type="text" id="pN" maxlength="18" value="${esc(p.name)}" autocomplete="off">
   <button class="btn" id="pSave">Speichern</button>${PK_OK?'<button class="btn" id="pPk">\ud83d\udd11 Passkey einrichten (Face ID / Fingerabdruck)</button>':''}<p class="hint" id="pmsg"></p></div>
   <div class="links"><button class="lnk" id="pHome">Zur\u00fcck</button><button class="lnk" id="pOut">Abmelden</button><button class="lnk" id="pDel">Konto l\u00f6schen</button></div>`);
   const msg=t=>{document.getElementById('pmsg').textContent=t;};let av=p.av;
-  document.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{av=b.dataset.av;document.querySelectorAll('[data-av]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  bindRoll(()=>av,a=>{av=a;});
   on('pBoard',()=>ACC.board());on('pHome',home);
   on('pSave',async()=>{const n=clean(document.getElementById('pN').value.trim()).replace(/^gast[:\s]*/i,'');if(!n){msg('Bitte einen Namen eingeben.');return;}
     try{ACC.apply(await API.setProfile(n,av));ls.set('ff_av',av);ls.set('sm_name',n);ACC.profile();}catch(e){msg(authErr(e));}});
@@ -471,14 +477,14 @@ O.join=()=>{
   if(saved&&pre){O.resume(saved);return;}
   const last=gs.get('ff_last',null);
   if(pre&&O.name&&last&&last.code===pre.toUpperCase()&&Date.now()-last.at<3*3600e3&&!O.autoTried){O.autoTried=true;paint('<div class="panel center"><p>Verbinde wieder mit Gruppe '+esc(pre.toUpperCase())+' \u2026</p></div>');O.connect(pre.toUpperCase(),false);return;}
-  paint(`<div class="panel">${ACC.user&&ACC.prof?`<div class="me-row">${avImg(ACC.prof.av,'big')}<span><b>${esc(ACC.prof.name)}</b><small>Level ${lvOf(ACC.prof.xp)} \u00b7 ${esc(rankOf(lvOf(ACC.prof.xp)))}</small></span></div>`:`<p class="lbl">Dein Profilbild</p><div class="avpick">${AVS.map(([a,t])=>`<button data-av="${a}" aria-pressed="${O.av===a}" title="${esc(t)}">${avImg(a)}</button>`).join('')}</div>
+  paint(`<div class="panel">${ACC.user&&ACC.prof?`<div class="me-row">${avImg(ACC.prof.av,'big')}<span><b>${esc(ACC.prof.name)}</b><small>Level ${lvOf(ACC.prof.xp)} \u00b7 ${esc(rankOf(lvOf(ACC.prof.xp)))}</small></span></div>`:`${avRoll(O.av)}
   <p class="lbl" style="margin-top:14px">Dein Spielname</p><div class="gname"><span>Gast:</span><input type="text" id="nm" maxlength="18" placeholder="z. B. Deniz" autocomplete="off" value="${esc((O.name||'').replace(/^gast[:\s]*/i,''))}"></div>
   ${ACC_ON?'<p class="hint">Ohne Konto spielst du als Gast. <button class="lnk inl" id="jAcc">Anmelden</button> f\u00fcr Level und Bestenliste.</p>':''}`}
   ${saved?`<button class="btn gold" id="resume">Meine Gruppe ${esc(saved.code)} fortsetzen</button>`:''}<button class="btn ${saved?'':'gold'}" id="mk">Neue Gruppe erstellen</button>
   <p class="hint">Nur private Gruppen: Mitspielen kann nur, wer euren Code hat.</p>
   <p class="lbl" style="margin-top:20px">Oder mit Code beitreten</p><form class="add" id="jf"><input type="text" id="cd4" maxlength="4" placeholder="Code, z. B. K7QZ" autocomplete="off" style="text-transform:uppercase" value="${esc(pre.toUpperCase())}"><button class="btn">Los</button></form>
   <p class="hint" id="jmsg"></p></div><div class="links"><button class="lnk" id="homeB">Zur\u00fcck zur Auswahl</button></div>`);
-  document.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{O.av=b.dataset.av;ls.set('ff_av',O.av);document.querySelectorAll('[data-av]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  bindRoll(()=>O.av,a=>{O.av=a;ls.set('ff_av',a);});
   on('resume',()=>{if(!nm())return;O.resume(saved);});
   const nm=()=>{if(ACC.user&&ACC.prof){O.name=ACC.prof.name;return O.name;}const v=clean(document.getElementById('nm').value.trim()).replace(/^gast[:\s]*/i,'');if(!v){document.getElementById('jmsg').textContent='Bitte zuerst einen Namen eingeben.';return null;}O.name=v;ls.set('sm_name',v);return v;};
   on('jAcc',()=>ACC.login('in',()=>{MODE='online';O.join();}));
@@ -521,11 +527,11 @@ O.publicState=()=>{const H=H_(),r=H.r,now=Date.now();
   if(r){Object.assign(s,{cat:r.cat,order:r.order.map(i=>r.pids[i]),turn:r.turn,clueRound:r.clueRound,clues:r.clues,seen:r.seen,cand:r.cand.map(i=>r.pids[i]),voted:Object.keys(r.votes).map(i=>r.pids[i]),counts:Object.values(r.votes).reduce((a,t)=>(a[r.pids[t]]=(a[r.pids[t]]||0)+1,a),{}),lastVotes:r.lastVotes?Object.entries(r.lastVotes).map(([v,t])=>[r.pids[v],r.pids[t]]):null,tie:r.tie,endAt:r.endAt,
     accused:r.accused!=null?r.pids[r.accused]:null,cam:r.cam?r.cam.map(i=>r.pids[i]):null});
     if(H.phase==='guess')s.smPid=r.pids[r.sm];
-    if(H.phase==='result')s.res={groupWins:r.groupWins,smPid:r.pids[r.sm],word:r.word,guess:r.guess,right:r.right,caught:r.caught,seerPid:r.seer>=0?r.pids[r.seer]:null,pkg:r.pkg,extra:r.extra,faked:r.faked,fakeHint:r.fakeHint,pun:r.pun,punFor:r.punFor,pts:Object.fromEntries(Object.entries(r.pts).map(([i,v])=>[r.pids[i],v])),votes:Object.fromEntries(Object.entries(r.votes).map(([v,t])=>[r.pids[v],r.pids[t]]))};}
+    if(H.phase==='result')s.res={groupWins:r.groupWins,smPid:r.pids[r.sm],word:r.word,guess:r.guess,right:r.right,caught:r.caught,seerPid:r.seer>=0?r.pids[r.seer]:null,pkg:r.pkg,extra:r.extra,faked:r.faked,fakeHint:r.fakeHint,spyAv:r.spyAv,pun:r.pun,punFor:r.punFor,pts:Object.fromEntries(Object.entries(r.pts).map(([i,v])=>[r.pids[i],v])),votes:Object.fromEntries(Object.entries(r.votes).map(([v,t])=>[r.pids[v],r.pids[t]]))};}
   return s;};
 O.broadcast=()=>{const s=O.publicState();O.t.send({t:'state',s});O.onState(s);O.saveHost();};
 O.sendPriv=async pid=>{const H=H_(),r=H.r;if(!r)return;const i=r.pids.indexOf(pid);if(i<0)return;const p=H.players.find(x=>x.pid===pid);
-  const card={rid:H.rid,role:i===r.sm?'sm':i===r.seer?'seer':'word',cat:r.cat,word:i===r.sm||i===r.seer?'':r.word,hints:i===r.sm?r.hints:[],tipName:i===r.sm&&r.tip>=0?(H.players.find(x=>x.pid===r.pids[r.tip])||{}).name||'':'',pkg:i===r.sm?r.pkg:'',extra:i===r.sm?r.extra:'',smName:i===r.seer?H.players.find(x=>x.pid===r.pids[r.sm]).name:''};
+  const card={rid:H.rid,role:i===r.sm?'sm':i===r.seer?'seer':'word',cat:r.cat,word:i===r.sm||i===r.seer?'':r.word,hints:i===r.sm?r.hints:[],tipName:i===r.sm&&r.tip>=0?(H.players.find(x=>x.pid===r.pids[r.tip])||{}).name||'':'',pkg:i===r.sm?r.pkg:'',extra:i===r.sm?r.extra:'',spyAv:i===r.sm?r.spyAv:'',smName:i===r.seer?H.players.find(x=>x.pid===r.pids[r.sm]).name:''};
   if(pid===O.pid){O.priv=card;O.render();return;}
   O.t.send({t:'priv',to:pid,box:await seal(p.pub,card)});};
 O.hostLoop=()=>{clearInterval(O.loop);let beat=0;O.loop=setInterval(()=>{const H=H_();if(!H)return;const r=H.r,now=Date.now();
@@ -537,7 +543,7 @@ O.hostHandle=m=>{const H=H_();if(!H)return;const now=Date.now();let p=H.players.
   if(m.t==='hello'){
     if(SAFE.isBlocked(m.did)||(H.banned||[]).includes(m.did)){O.t.send({t:'deny',to:m.pid});return;}
     const nmx=clean(String(m.name||'Gast').slice(0,24))||'Gast';
-    const avx=avOk(String(m.av||''));
+    const avx=avPlayer(String(m.av||''));
     if(p){p.name=nmx;p.av=avx;p.pub=m.pub;p.did=String(m.did||'');p.last=now;}
     else{if(H.players.length>=12){O.t.send({t:'deny',to:m.pid,why:'full'});return;}p={pid:m.pid,did:String(m.did||''),name:nmx,av:avx,pub:m.pub,score:0,last:now};H.players.push(p);}
     O.broadcast();O.sendPriv(m.pid);return;}
@@ -678,7 +684,7 @@ O.render=()=>{
   }
   else if(s.phase==='result'){
     const R=s.res;ACC.onResult(s);
-    h+=ACC.gainHtml(s)+resultHtml({groupWins:R.groupWins,smName:nm(R.smPid),smAv:(s.players.find(p=>p.pid===R.smPid)||{}).av,fakeHint:R.fakeHint,word:R.word,guess:R.guess,right:R.right,caught:R.caught,accusedName:s.accused?nm(s.accused):null,seerName:R.seerPid?nm(R.seerPid):'',pun:R.pun,punFor:R.punFor,pkgHtml:pkgResult(R.pkg,R.extra,R.faked?{who:R.faked.pid,orig:R.faked.orig,text:R.faked.text}:null,nm)});
+    h+=ACC.gainHtml(s)+resultHtml({groupWins:R.groupWins,smName:nm(R.smPid),smAv:R.spyAv,fakeHint:R.fakeHint,word:R.word,guess:R.guess,right:R.right,caught:R.caught,accusedName:s.accused?nm(s.accused):null,seerName:R.seerPid?nm(R.seerPid):'',pun:R.pun,punFor:R.punFor,pkgHtml:pkgResult(R.pkg,R.extra,R.faked?{who:R.faked.pid,orig:R.faked.orig,text:R.faked.text}:null,nm)});
     h+=tallyHtml(Object.entries(R.votes).map(([v,t])=>[nm(v),nm(t)]),s.tie?'Stichwahl':'Abstimmung',nm(R.smPid))+scoreTable(s.players,s.played,p=>R.pts[p.pid]);
 
     h+=isHost?`<div class="actions"><button class="btn gold" id="start">N\u00e4chste Runde</button></div><div class="links"><button class="lnk" id="lobby">Spieler und Einstellungen</button></div>`:`<p class="tag">${E(s.hostPid)} startet die n\u00e4chste Runde.</p>`;
@@ -774,9 +780,9 @@ B.vote=()=>{const S=B.S,r=S.r;r.votes={0:r.sel};for(let i=1;i<S.players.length;i
 B.finish=()=>{const S=B.S,r=S.r,o=scoreRound(r,S.players.length,B.cfg(),S.players.map(p=>p.name));S.players.forEach((p,i)=>p.score+=o.pts[i]);Object.assign(r,o);S.played++;S.phase='result';B.render();};
 B.render=()=>{
   clearInterval(timer);ls.set('storymaker_bots',B.S);
-  const S=B.S,P=S.players,r=S.r,nm=i=>avImg(i===0?(ACC.prof&&ACC.prof.av||O.av):AVS[(i*5+3)%AVS.length][0])+esc(P[i].name);let h='';
+  const S=B.S,P=S.players,r=S.r,nm=i=>avImg(i===0?O.av:AVP[(i*5+3)%AVP.length])+esc(P[i].name);let h='';
   const clueHtml=()=>r.clues.length?`<ul class="clues">${r.clues.map(c=>`<li><span>${nm(c.who)}${c.who===0&&P[0].name!=='Ich'?' (du)':''}</span><b>${esc(c.text)}</b></li>`).join('')}</ul>`:'<p class="hint">Noch keine Hinweise.</p>';
-  const info=r?{hints:r.hints,tipName:r.tip>=0&&P[r.tip]?P[r.tip].name:'',pkg:r.pkg,extra:r.extra,fakeUsed:!!r.faked}:{};
+  const info=r?{hints:r.hints,tipName:r.tip>=0&&P[r.tip]?P[r.tip].name:'',pkg:r.pkg,extra:r.extra,fakeUsed:!!r.faked,spyAv:r.spyAv}:{};
   const fakeBox=()=>r.sm===0&&r.pkg==='fake'&&!r.faked&&!r.tie?fakeHtml(r.clues.map((c,k)=>[k,P[c.who].name,c.text]).filter(([k])=>r.clues[k].who!==0),r.fkSel):'';
   const line=()=>r.sm===0?smLine(info):r.seer===0?`<p class="tag">Du bist der Wissende \u00b7 ${nm(r.sm)} ist die Fake Fresse</p>`:`<p class="tag">Dein Wort: <b>${esc(r.word)}</b></p>`;
   if(S.phase==='setup'){
@@ -798,7 +804,7 @@ B.render=()=>{
   }else if(S.phase==='guess'){
     h=guessHtml(P[0].name,true);
   }else if(S.phase==='result'){
-    h=resultHtml({groupWins:r.groupWins,smName:P[r.sm].name,smAv:r.sm===0?(ACC.prof&&ACC.prof.av||O.av):AVS[(r.sm*5+3)%AVS.length][0],fakeHint:r.fakeHint,word:r.word,guess:r.guess,right:r.right,caught:r.caught,accusedName:r.accused!=null?P[r.accused].name:null,seerName:r.seer>=0?P[r.seer].name:'',pun:r.pun,punFor:r.punFor,pkgHtml:pkgResult(r.pkg,r.extra,r.faked,i=>P[i].name)})
+    h=resultHtml({groupWins:r.groupWins,smName:P[r.sm].name,smAv:r.spyAv,fakeHint:r.fakeHint,word:r.word,guess:r.guess,right:r.right,caught:r.caught,accusedName:r.accused!=null?P[r.accused].name:null,seerName:r.seer>=0?P[r.seer].name:'',pun:r.pun,punFor:r.punFor,pkgHtml:pkgResult(r.pkg,r.extra,r.faked,i=>P[i].name)})
      +tallyHtml(Object.entries(r.votes).map(([v,t])=>[P[v].name,P[t].name]),r.tie?'Stichwahl':'Abstimmung',P[r.sm].name)
      +scoreTable(P.map((p,i)=>({...p,i})),S.played,p=>r.pts[p.i])
      +`<details class="panel set"><summary><b>Alle Hinweise</b><small>${r.clues.length}</small></summary><div class="sec">${clueHtml()}</div></details>
