@@ -168,7 +168,11 @@ def fc_form(marke='', code='', title='Fehlercode an uns senden'):
 CTA = f'''<section class="band" style="padding-top:0"><div class="wrap"><div class="cta"><div><h2>Problem jetzt lösen lassen</h2><p>Rund um die Uhr erreichbar, ab 30 Min. vor Ort.</p></div>
 <div class="btns"><a class="btn btn-white" href="{TEL}">Anrufen {TELH}</a><a class="btn btn-line" href="/termin">Termin buchen</a></div></div></div></section>'''
 
-CTA_TOP = CTA.replace('class="band" style="padding-top:0"','class="band ctatop"',1)
+JULIA_IMG = CM_BASE+'c909c5f3-366c-4383-bf51-8cdcfd3d677a.jpg'
+JULIA_VID = CM_BASE+'a0acd7eb-5c32-43b2-95c1-d8cbccfb8050.mp4'
+CTA_TOP = f'''<section class="band ctatop"><div class="wrap"><div class="cta jcta"><div class="jl"><span class="jav"><img src="{JULIA_IMG}" alt="Julia vom Kundenservice" width="120" height="120"><video muted loop playsinline preload="none" aria-hidden="true" data-src="{JULIA_VID}"></video><i class="jdot" aria-hidden="true"></i></span>
+<div><small class="jn">Julia · Kundenservice</small><h2>Problem jetzt lösen lassen</h2><p>Julia hilft Ihnen sofort weiter. Rund um die Uhr erreichbar, ab 30 Min. vor Ort.</p></div></div>
+<div class="btns"><a class="btn btn-white" href="{TEL}">Anrufen {TELH}</a><a class="btn btn-line" href="{WA}">WhatsApp</a></div></div></div></section>'''
 
 def faq(items):
     return ''.join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(items))
