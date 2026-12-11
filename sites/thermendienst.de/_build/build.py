@@ -16,7 +16,7 @@ CREW_AKTION = CDN + 'b74b4591-d698-4bb0-8c03-b1ed6cbae50f.mp4'  # 3 Monteure: Ki
 CREW_LOOP = CDN + 'd6213279-2efa-4e62-a74b-60e4285d6e78.mp4'    # Ruhe-Loop
 CREW_POSTER = CDN + '2b4f24d1-0712-4117-87b6-0aa2e0e197d7.jpg'
 ETA = '<p class="eta">schnell vor Ort. Bei Verkehr, Baustellen oder gesperrten Straßen kann es länger dauern.</p>'
-LOGO = '<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#ff5a1f"/><path d="M7 19 20 8l13 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 18v14M27 18v14M13 25h14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>'
+LOGO = '<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#ff5a1f"/><path d="M7 19 20 8l13 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 22h13M20 22v10.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>'
 
 SVC = [  # slug, kurz, kicker, h1, lead, preise, foto, text1, text2, liste, faq, title
  ('gastherme-berlin','Gastherme','Therme und Warmwasser','Gastherme Reparatur und Wartung in Berlin',
