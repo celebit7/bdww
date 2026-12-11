@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var TEL='tel:+493082690221',WA='https://wa.me/493075666759';
+var TEL='tel:+493082690221',WA='https://wa.me/493082690410';
 /* Daten einmal laden */
 var FCP=null;var fcData=function(){return FCP||(FCP=fetch('js/fehlercodes.json').then(function(r){return r.json()}).then(function(j){return j.brands}))};
 var fcSlug=function(t){return String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
