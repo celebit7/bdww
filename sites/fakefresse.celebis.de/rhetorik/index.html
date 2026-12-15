@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rhetorik-Trainer</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f0f);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a5a5a5);--line:light-dark(#e2e2e2,#2a2a2a);--panel:light-dark(#f4f4f4,#1a1a1a);--acc:#ff4a1c;--w:light-dark(#fff,#f2f2f2);--g:#8a8a8a;--b:light-dark(#111,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Sofia Sans Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+button,select,textarea,input{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:10px;border:2px solid var(--ink);background:none;color:var(--ink);padding:0 16px;cursor:pointer;font-weight:600}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:150px}
+.hero div{display:flex;align-items:flex-end;padding:14px 18px;font-family:"Sofia Sans Condensed",Impact,sans-serif;font-weight:800;font-size:clamp(20px,4vw,34px)}
+.hw{background:#fff;color:#111;border-bottom:1px solid #ddd}.hg{background:#8a8a8a;color:#fff}.hb{background:#111;color:#fff}
+.top{padding:22px 0 8px}.top h1{font-size:clamp(34px,6vw,52px)}.top p{color:var(--mut);margin:6px 0 0;max-width:62ch}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-size:13px;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+</style>
+<header>
+<div class="hero"><div class="hw">weiß</div><div class="hg">grau</div><div class="hb">schwarz</div></div>
+<div class="wrap top">
+<span class="tag">Testseite · Prototyp</span>
+<h1>Rhetorik-Trainer</h1>
+<p>Sprich oder tippe deine Antwort, oder lade ein Gespräch hoch. Die KI zeigt, welche Rhetorik du benutzt, welche Tricks andere bei dir anwenden und wie du besser wirst.</p>
+</div>
+</header>
+
+<style>
+.card{background:var(--panel);border-radius:14px;padding:18px;margin:16px 0}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.task{border-left:4px solid var(--acc);padding:4px 0 4px 12px;margin:0 0 12px}
+.task b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.hint{font-size:13px;color:var(--mut)}
+#part{font-size:14px;color:var(--mut);font-style:italic;min-height:1.2em}
+label.file{display:inline-flex;align-items:center;min-height:44px;border:2px dashed var(--mut);border-radius:10px;padding:0 14px;cursor:pointer;font-weight:600}
+label.file input{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<main class="wrap">
+<section class="card" aria-label="Eingabe">
+<div class="modes" role="group" aria-label="Art">
+<button id="m-uebung" aria-pressed="true">Übung</button>
+<button id="m-frei" aria-pressed="false">Freier Text</button>
+<button id="m-gespraech" aria-pressed="false">Gespräch prüfen</button>
+</div>
+<div class="task" id="task"><b id="taskLbl">Übung</b><span id="taskTxt"></span></div>
+<textarea id="ta" placeholder="Deine Antwort, so wie du sie sagen würdest …"></textarea>
+<div id="part" aria-live="polite"></div>
+<div class="row">
+<button id="mic" hidden>🎙 Sprechen</button>
+<label class="file" id="fileLbl" hidden>Datei laden (.txt)<input id="file" type="file" accept=".txt,.md,.srt,.vtt,text/plain"></label>
+<button id="next">Andere Übung</button>
+<button id="go" class="main">Bewerten</button>
+</div>
+<p class="hint" id="hint">Falls der Sprechen-Knopf fehlt: Mikrofon-Taste der Tastatur zum Diktieren nutzen. Plaud-Transkripte als Text einfügen oder als .txt laden.</p>
+<div class="row" id="codeRow" hidden><input id="code" type="password" autocomplete="off" placeholder="Zugangscode" style="min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)"><span class="hint">Nur für Tester. Wird auf diesem Gerät gemerkt.</span></div>
+</section>
+
+<style>
+#out{display:none}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.score b{font-family:"Sofia Sans Condensed",Impact,sans-serif;font-size:64px;line-height:1;color:var(--acc)}
+.mix{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:12px 0 6px}
+.mix span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.mw{background:#fff;color:#111}.mg{background:#8a8a8a;color:#fff}.mb{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+h2{font-size:28px;margin:0 0 8px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.tech{border-top:1px solid var(--line);padding:10px 0}
+.tech q{display:block;font-style:italic;margin:4px 0}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:20px;border:1px solid var(--line)}
+.p-weiß{background:#fff;color:#111}.p-grau{background:#8a8a8a;color:#fff}.p-schwarz{background:#111;color:#fff}
+.better{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;border:1px solid var(--line)}
+#err{color:var(--acc);font-weight:600}
+</style>
+<p id="err" aria-live="polite"></p>
+<section id="out" aria-live="polite">
+<div class="card">
+<div class="score"><b id="sc">–</b><span id="verdict"></span></div>
+<div class="mix" id="mix"></div>
+<p class="hint">Anteil weißer, grauer und schwarzer Rhetorik im Text</p>
+</div>
+<div class="grid">
+<div class="card"><h2>Stark</h2><ul id="good"></ul></div>
+<div class="card"><h2>Besser machen</h2><ul id="tips"></ul></div>
+</div>
+<div class="card"><h2>Erkannte Techniken</h2><div id="techs"></div></div>
+<div class="card"><h2>So klingt es besser</h2><div class="better" id="better"></div><div class="row"><button id="copy">Kopieren</button></div></div>
+</section>
+
+<style>
+.hist{display:grid;gap:6px}
+.hrow{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px}
+.hbar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.hbar i{display:block;height:100%;background:var(--acc)}
+</style>
+<section class="card" id="histCard" hidden>
+<h2>Dein Verlauf</h2>
+<div class="hist" id="hist"></div>
+</section>
+<p class="hint" style="margin:24px 0 8px">Schwarze Rhetorik wird hier zum Erkennen und Abwehren erklärt. Nimm Gespräche mit anderen nur mit deren Zustimmung auf.</p>
+<p class="hint" style="margin:0 0 40px">Testseite der BeDeWo Plus UG (haftungsbeschränkt), Landhausstraße 31, 10717 Berlin, Geschäftsführer Ubeydullah Tabu, AG Charlottenburg HRB 267639, info@bdw-plus.de. Datenschutz: Dein Text wird zur Bewertung an die KI von Anthropic übermittelt und von uns nicht gespeichert. Der Verlauf bleibt nur auf deinem Gerät.</p>
+</main>
+
+<script>
+{
+const EX=[
+"Ein Kunde sagt: „Das ist mir zu teuer, die Konkurrenz macht das für die Hälfte.“ Antworte ihm.",
+"Dein Mitarbeiter kommt zum dritten Mal zu spät. Sprich ihn darauf an.",
+"Stell dein Unternehmen in 30 Sekunden einer Hausverwaltung vor.",
+"Ein Kunde droht mit einer schlechten Google-Bewertung, wenn du nicht kostenlos nacharbeitest. Reagiere.",
+"Überzeuge deinen Geschäftspartner, ein neues Projekt erst in drei Monaten zu starten.",
+"Jemand unterbricht dich in einer Besprechung ständig. Hol dir das Wort zurück.",
+"Verhandle mit einem Lieferanten 10 % Rabatt bei gleicher Lieferzeit.",
+"Ein Kunde zweifelt deine Rechnung an: „Dafür haben Sie doch nie so lange gebraucht.“ Antworte ruhig und klar."
+];
+const $=id=>document.getElementById(id);
+let mode="uebung",ex=Math.floor(Math.random()*EX.length),dict=null,listening=false,last=null;
+
+function setMode(m){
+ mode=m;
+ for(const k of ["uebung","frei","gespraech"])$("m-"+k).setAttribute("aria-pressed",k===m);
+ $("task").hidden=m==="frei";
+ $("next").hidden=m!=="uebung";
+ $("fileLbl").hidden=m!=="gespraech";
+ if(m==="uebung"){$("taskLbl").textContent="Übung";$("taskTxt").textContent=EX[ex];$("ta").placeholder="Deine Antwort, so wie du sie sagen würdest …"}
+ if(m==="gespraech"){$("taskLbl").textContent="Gespräch prüfen";$("taskTxt").textContent="Füge das Transkript ein (z. B. aus Plaud). Die KI zeigt, wer welche Technik benutzt und wie du reagieren kannst.";$("ta").placeholder="Sprecher 1: …\nSprecher 2: …"}
+ if(m==="frei")$("ta").placeholder="Ein Text, eine Rede, eine Nachricht – was du bewerten lassen willst …";
+}
+$("m-uebung").onclick=()=>setMode("uebung");
+$("m-frei").onclick=()=>setMode("frei");
+$("m-gespraech").onclick=()=>setMode("gespraech");
+$("next").onclick=()=>{ex=(ex+1+Math.floor(Math.random()*(EX.length-1)))%EX.length;setMode("uebung")};
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();$("ta").value=t.slice(0,60000)};
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+ dict=new SR();dict.lang="de-DE";dict.continuous=true;dict.interimResults=true;$("mic").hidden=false;
+ dict.onresult=e=>{let part="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){const ta=$("ta");ta.value+=(ta.value&&!/\s$/.test(ta.value)?" ":"")+r[0].transcript.trim()}else part+=r[0].transcript}$("part").textContent=part};
+ dict.onend=()=>{listening=false;$("part").textContent="";$("mic").textContent="🎙 Sprechen"};
+ dict.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")$("mic").hidden=true};
+}
+$("mic").onclick=()=>{
+ if(!dict)return;
+ if(listening){dict.stop();return}
+ try{dict.start();listening=true;$("mic").textContent="■ Stopp"}catch(e){}
+};
+let code="";try{code=localStorage.getItem("rt_code")||""}catch(e){}
+$("code").value=code;
+
+const li=(ul,arr)=>{ul.replaceChildren(...(arr||[]).map(t=>{const l=document.createElement("li");l.textContent=String(t);return l}))};
+function show(r){
+ $("out").style.display="block";
+ $("sc").textContent=Math.round(+r.gesamt||0);
+ $("verdict").textContent=r.urteil||"";
+ let w=+r.weiss||0,g=+r.grau||0,s=+r.schwarz||0;const sum=w+g+s||1;w=Math.round(w/sum*100);g=Math.round(g/sum*100);s=100-w-g;
+ $("mix").replaceChildren(...[["mw",w,"weiß"],["mg",g,"grau"],["mb",s,"schwarz"]].filter(x=>x[1]>0).map(([c,v,n])=>{const e=document.createElement("span");e.className=c;e.style.width=v+"%";e.textContent=v>=12?n+" "+v+" %":v+"%";return e}));
+ li($("good"),r.staerken);li($("tips"),r.tipps);
+ $("techs").replaceChildren(...(r.techniken||[]).map(t=>{
+  const d=document.createElement("div");d.className="tech";
+  const p=document.createElement("span");const art=["weiß","grau","schwarz"].includes(t.art)?t.art:"grau";p.className="pill p-"+art;p.textContent=art;
+  const n=document.createElement("b");n.textContent=" "+(t.technik||"");
+  const q=document.createElement("q");q.textContent=t.zitat||"";
+  const wi=document.createElement("div");wi.textContent="Wirkung: "+(t.wirkung||"");
+  const ab=document.createElement("div");ab.textContent="Abwehr: "+(t.abwehr||"");
+  d.append(p,n,q,wi,ab);return d}));
+ if(!(r.techniken||[]).length)$("techs").textContent="Keine besonderen Techniken erkannt.";
+ $("better").textContent=r.bessere_version||"";
+ last=r.bessere_version||"";
+ $("out").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function hist(add){
+ let h=[];try{h=JSON.parse(localStorage.getItem("rt_hist")||"[]")}catch(e){}
+ if(add){h.unshift(add);h=h.slice(0,10);try{localStorage.setItem("rt_hist",JSON.stringify(h))}catch(e){}}
+ if(!h.length)return;
+ $("histCard").hidden=false;
+ $("hist").replaceChildren(...h.map(x=>{
+  const r=document.createElement("div");r.className="hrow";
+  const a=document.createElement("span");a.textContent=x.d;
+  const b=document.createElement("div");b.className="hbar";const i=document.createElement("i");i.style.width=Math.max(0,Math.min(100,x.s))+"%";b.append(i);
+  const c=document.createElement("b");c.textContent=x.s;
+  r.append(a,b,c);return r}));
+}
+hist();
+
+$("go").onclick=async()=>{
+ const text=$("ta").value.trim();$("err").textContent="";
+ if(text.length<15){$("err").textContent="Bitte etwas mehr Text eingeben (mindestens ein Satz).";return}
+ if(listening&&dict){try{dict.stop()}catch(e){}}
+ const btn=$("go");btn.disabled=true;btn.textContent="Bewerte …";
+ try{
+  code=$("code").value.trim();
+  const res=await fetch("api.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,modus:mode,aufgabe:mode==="uebung"?EX[ex]:"",zugang:code})});
+  const j=await res.json().catch(()=>({fehler:"Server antwortet nicht richtig."}));
+  if(res.status===401){$("codeRow").hidden=false;$("code").focus();throw {msg:"Bitte den Zugangscode eingeben."}}
+  if(!res.ok||!j.ergebnis)throw {msg:j.fehler||"Bewertung fehlgeschlagen."};
+  try{localStorage.setItem("rt_code",code)}catch(e){}
+  const r=j.ergebnis;
+  show(r);
+  const now=new Date();hist({d:now.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})+" "+now.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}),s:Math.round(+r.gesamt||0)});
+ }catch(e){
+  $("err").textContent=(e&&e.msg)||"Keine Verbindung. Bitte noch einmal versuchen.";
+ }finally{btn.disabled=false;btn.textContent="Bewerten"}
+};
+$("copy").onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(last).then(()=>{$("copy").textContent="Kopiert"},()=>{})};
+setMode("uebung");
+}
+</script>
+</body>
+</html>
