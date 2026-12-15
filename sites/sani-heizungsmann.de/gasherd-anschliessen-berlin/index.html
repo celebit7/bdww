@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gasherd anschlie&szlig;en Berlin: Festpreis ab 129 &euro;, Anfahrt 0 &euro;</title>
+<meta name="description" content="Gasherd anschlie&szlig;en in Berlin vom Fachbetrieb: Festpreis ab 129 &euro;, Anfahrt 0 &euro;, Dichtheitspr&uuml;fung inklusive. Meist am selben oder n&auml;chsten Tag. 030 2555 9736.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://sani-heizungsmann.de/gasherd-anschliessen-berlin/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1420; --ink2:#3a4756; --ink3:#6b7885; --line:#e3e8ee; --bg:#fff; --soft:#f6f8fa;
+  --accent:#2f8fe0; --accent-ink:#08131f; --dark:#0b1a28; --alert:#c0392b;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+ color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;
+ font-feature-settings:"kern" 1}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15}
+
+/* --- Topbar --- */
+.topbar{background:var(--dark);color:#fff;font-size:12.5px;letter-spacing:.02em;padding:9px 0}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;text-align:center}
+.topbar span{white-space:nowrap;opacity:.82}
+.topbar b{color:var(--accent);opacity:1;font-weight:600}
+
+/* --- Header --- */
+header{position:relative;overflow:hidden;background:var(--dark);color:#fff;padding:34px 0 34px}
+header .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.42}
+header .vid{opacity:0;transition:opacity .8s ease}
+header .vid.on{opacity:.42}
+.vpause{position:absolute;right:14px;top:14px;z-index:3;width:34px;height:34px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:12px;
+ cursor:pointer;line-height:1;backdrop-filter:blur(4px)}
+header .veil{position:absolute;inset:0;z-index:1;
+ background:linear-gradient(180deg,rgba(13,20,32,.72) 0%,rgba(13,20,32,.88) 55%,rgba(13,20,32,.96) 100%)}
+header .wrap{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;
+ letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--accent);display:block}
+header h1{font-size:34px;font-weight:800;letter-spacing:-.03em}
+header .sub{margin-top:14px;font-size:16.5px;color:#cdd6e0;max-width:34em}
+
+.points{list-style:none;margin-top:18px;display:grid;gap:7px}
+.points li{position:relative;padding-left:26px;font-size:15.5px;font-weight:600;color:#fff}
+.points li:before{content:"";position:absolute;left:0;top:7px;width:15px;height:9px;
+ border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);
+ transform:rotate(-45deg)}
+
+/* --- CTA --- */
+.callbox{display:flex;align-items:center;gap:14px;background:var(--accent);color:var(--accent-ink);
+ border-radius:var(--r);margin-top:24px;padding:15px 18px;text-decoration:none;
+ box-shadow:0 10px 28px rgba(0,0,0,.30)}
+.callbox .ic{flex:0 0 42px;height:42px;border-radius:50%;background:rgba(0,0,0,.12);
+ display:flex;align-items:center;justify-content:center;font-size:20px}
+.callbox .txt{flex:1;min-width:0}
+.callbox .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.72}
+.callbox .num{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.callbox .hint{display:block;font-size:13px;opacity:.78;font-weight:500}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;
+ background:#25d366;border:0;color:#08240f;
+ padding:14px;border-radius:var(--r);text-decoration:none;font-weight:700;font-size:15.5px;
+ box-shadow:0 6px 18px rgba(37,211,102,.22)}
+.wa svg{width:20px;height:20px;flex:0 0 20px;fill:#08240f}
+
+/* --- Tiles --- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.tile{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
+ border-radius:11px;padding:13px 10px;text-align:center}
+.tile b{display:block;font-size:17px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.tile span{font-size:11.5px;color:#9fadbb;display:block;margin-top:3px;line-height:1.35}
+
+/* --- Sections --- */
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-size:25px;font-weight:800;margin-bottom:6px}
+.lead{color:var(--ink3);font-size:16px;margin-bottom:22px}
+h3{font-size:17px;font-weight:700;margin:22px 0 7px}
+p{margin-bottom:13px;color:var(--ink2)}
+
+/* --- Media --- */
+.pic{margin:22px 0 0;border-radius:var(--r);overflow:hidden;line-height:0;border:1px solid var(--line)}
+.pic img{width:100%;height:auto;display:block}
+.pic.inline{margin:22px 0}
+.piccap{font-size:13px;color:var(--ink3);padding:10px 12px;background:var(--soft);line-height:1.5}
+
+/* --- Steps --- */
+.steps{counter-reset:s;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 50px;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0;padding-top:4px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:14px;width:32px;height:32px;
+ border-radius:9px;background:var(--dark);color:var(--accent);font-weight:700;
+ display:flex;align-items:center;justify-content:center;font-size:14px}
+.steps li:first-child:before{top:4px}
+.steps b{display:block;font-size:16px;font-weight:700;margin-bottom:2px}
+.steps span{font-size:15px;color:var(--ink2)}
+
+/* --- Table --- */
+table{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;padding:0 0 10px;font-size:11.5px;font-weight:700;letter-spacing:.1em;
+ text-transform:uppercase;color:var(--ink3);border-bottom:2px solid var(--ink)}
+td{padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+td.p{font-weight:700;text-align:right;white-space:nowrap;color:var(--ink)}
+tr:first-child td{border-top:0}
+.note{font-size:13.5px;color:var(--ink3);margin-top:16px;line-height:1.6}
+
+table.vgl td:nth-child(2),table.vgl td:nth-child(3){text-align:left;font-weight:600;white-space:normal}
+table.vgl th:nth-child(2){color:var(--ink)}
+table.vgl td.j{color:#0f7a41}
+table.vgl td.n{color:#a8392b}
+table.vgl td.j:before{content:"✓ ";font-weight:700}
+table.vgl td.n:before{content:"✕ ";font-weight:700}
+table.vgl td:first-child{color:var(--ink3);font-weight:500}
+@media(max-width:560px){table.vgl{font-size:13.5px}table.vgl td{padding:9px 4px}}
+
+/* --- Cards --- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h4{font-size:14px;font-weight:700;margin-bottom:11px;display:flex;align-items:center;gap:8px}
+.card h4:before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.card.yes h4:before{background:#158a4a}
+.card.no h4:before{background:var(--alert)}
+.card ul{list-style:none}
+.card li{font-size:14.5px;color:var(--ink2);padding:6px 0 6px 17px;position:relative;line-height:1.5}
+.card li:before{content:"";position:absolute;left:0;top:13px;width:5px;height:1.5px;background:var(--ink3)}
+.card li a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+
+/* --- Trust --- */
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.trust span{border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:13.5px;
+ font-weight:600;color:var(--ink2);background:var(--soft)}
+.quote{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:18px 0;
+ font-size:16.5px;color:var(--ink);font-weight:500}
+
+/* --- FAQ --- */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{font-weight:650;cursor:pointer;font-size:16px;list-style:none;padding:15px 30px 15px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:4px;top:13px;font-size:20px;
+ color:var(--ink3);font-weight:400;line-height:1}
+.faq details[open] summary:after{content:"\2013"}
+.faq p{margin:0 0 16px;font-size:15px;color:var(--ink2)}
+
+/* --- Closing --- */
+.closing{background:var(--dark);color:#fff;border-bottom:0}
+.closing h2{color:#fff;text-align:center}
+.closing .lead{color:#9fadbb;text-align:center}
+
+/* --- Footer --- */
+footer{background:#070c14;color:#8b98a6;padding:32px 0 104px;font-size:14px}
+footer b{color:#fff}
+footer a{color:#c9d3dd}
+.fine{margin-top:16px;font-size:12.5px;color:#6b7885;line-height:1.65}
+
+/* --- Sticky --- */
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(13,20,32,.97);
+ backdrop-filter:blur(8px);padding:10px 14px;display:flex;gap:9px;z-index:60;
+ border-top:1px solid rgba(255,255,255,.10)}
+.sticky a{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;
+ border-radius:11px;text-decoration:none;font-weight:700;font-size:16px}
+.sticky .c{flex:1;background:var(--accent);color:var(--accent-ink)}
+.sticky .w{flex:0 0 32%;background:#25d366;color:#08240f}
+.sticky .w svg{width:19px;height:19px;fill:#08240f}
+
+@media(max-width:560px){
+ body{font-size:16.5px}
+ header h1{font-size:28px}
+ h2{font-size:22px}
+ .callbox .num{font-size:25px}
+ .two{grid-template-columns:1fr}
+ .tiles{gap:7px}
+ .tile b{font-size:15.5px}
+ .tile span{font-size:11px}
+}
+</style>
+<link rel="preload" as="image" href="" fetchpriority="high">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Plumber", "name": "Sani Heizungsmann", "url": "https://sani-heizungsmann.de/gasherd-anschliessen-berlin/", "telephone": "+493025559736", "priceRange": "EUR", "areaServed": {"@type": "City", "name": "Berlin"}, "address": {"@type": "PostalAddress", "streetAddress": "Landhausstr. 31", "postalCode": "10717", "addressLocality": "Berlin", "addressRegion": "BE", "addressCountry": "DE"}, "geo": {"@type": "GeoCoordinates", "latitude": 52.4938, "longitude": 13.3246}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gasherd anschliessen, vorhandene Gassteckdose"}, "priceCurrency": "EUR", "description": "ab 129 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gasherd anschliessen, fester Leitungsanschluss"}, "priceCurrency": "EUR", "description": "ab 189 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gas-Sicherheitsschlauch mit Thermosicherung, montiert"}, "priceCurrency": "EUR", "description": "ab 39 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gassteckdose nachtraeglich setzen"}, "priceCurrency": "EUR", "description": "ab 249 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gasleitung in der Wohnung verlaengern, je Meter"}, "priceCurrency": "EUR", "description": "ab 89 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dichtheitspruefung mit Protokoll"}, "priceCurrency": "EUR", "description": "im Preis enthalten"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Altgeraet abklemmen und mitnehmen"}, "priceCurrency": "EUR", "description": "39 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Anfahrt in ganz Berlin"}, "priceCurrency": "EUR", "description": "0 EUR"}], "potentialAction": {"@type": "CommunicateAction", "name": "Notdienst anrufen", "target": "tel:+493025559736"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was kostet es, einen Gasherd anschliessen zu lassen?", "acceptedAnswer": {"@type": "Answer", "text": "Bei vorhandener Gassteckdose ab 129 Euro als Festpreis, inklusive Anfahrt und Dichtheitspruefung. Bei festem Leitungsanschluss ab 189 Euro. Den Preis nennen wir vor dem Termin."}}, {"@type": "Question", "name": "Darf ich den Gasherd selbst anschliessen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Arbeiten an der Gasinstallation duerfen nur eingetragene Fachbetriebe ausfuehren - wir sind einer. Wer selbst anschliesst, riskiert den Versicherungsschutz. Nur wenn eine Gassteckdose vorhanden ist und nichts an der Leitung geaendert wird, ist das Einstecken unkritisch - pruefen lassen sollten Sie es trotzdem."}}, {"@type": "Question", "name": "Wie schnell koennen Sie kommen?", "acceptedAnswer": {"@type": "Answer", "text": "Meist am selben oder naechsten Tag. Sagen Sie am Telefon, ob eine Gassteckdose vorhanden ist - danach richtet sich, wie lange wir einplanen."}}, {"@type": "Question", "name": "Muss der Gasschlauch getauscht werden?", "acceptedAnswer": {"@type": "Answer", "text": "Auf jedem Sicherheitsschlauch steht ein Datum. Aelter als zehn Jahre gehoert er getauscht. Wir bringen grundsaetzlich einen neuen mit, er kostet ab 39 Euro montiert."}}, {"@type": "Question", "name": "Bekomme ich ein Protokoll?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Nach der Dichtheitspruefung bekommen Sie ein kurzes Protokoll. Das ist im Schadensfall wichtig und wird von Hausverwaltungen oft verlangt."}}, {"@type": "Question", "name": "Meine Kueche ist klein - geht ein Gasherd ueberhaupt?", "acceptedAnswer": {"@type": "Answer", "text": "Fuer einen Gasherd sind mindestens 20 Kubikmeter Raumvolumen und ausreichende Belueftung noetig. Wir pruefen das vor Ort und sagen es Ihnen ehrlich, wenn es nicht zulaessig ist."}}, {"@type": "Question", "name": "Ich will von Gas auf Elektro umsteigen.", "acceptedAnswer": {"@type": "Answer", "text": "Machen wir gemeinsam: wir klemmen den Gasherd ab und verschliessen die Leitung fachgerecht, unser Elektrobetrieb setzt den Starkstromanschluss zum Festpreis. Sagen Sie es beim Anruf, dann laeuft es an einem Tag."}}]}</script>
+
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+function bedewoUpdc(){var s=CookieConsent.acceptedCategory('analytics')?'granted':'denied';var w=CookieConsent.acceptedCategory('ads')?'granted':'denied';gtag('consent','update',{analytics_storage:s,ad_storage:w,ad_user_data:w,ad_personalization:w});}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11549929255"></script>
+<script>
+gtag('js',new Date());
+gtag('config','AW-11549929255');
+gtag('config','G-KD6R5P0N9P');
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded',function(){CookieConsent.run({guiOptions:{consentModal:{layout:'box',position:'bottom left'}},categories:{necessary:{readOnly:true},analytics:{},ads:{}},language:{default:'de',translations:{de:{consentModal:{title:'Wir verwenden Cookies',description:'Wir nutzen Cookies fuer Statistik und Werbung. Details in der <a href="/datenschutz/">Datenschutzerklaerung</a>.',acceptAllBtn:'Alle akzeptieren',acceptNecessaryBtn:'Nur notwendige',showPreferencesBtn:'Einstellungen'},preferencesModal:{title:'Cookie-Einstellungen',acceptAllBtn:'Alle akzeptieren',acceptNecessaryBtn:'Nur notwendige',savePreferencesBtn:'Auswahl speichern',sections:[{title:'Notwendig',description:'Fuer den Betrieb der Seite erforderlich.',linkedCategory:'necessary'},{title:'Statistik',description:'Hilft zu verstehen, wie die Seite genutzt wird.',linkedCategory:'analytics'},{title:'Werbung',description:'Misst den Erfolg unserer Google-Anzeigen.',linkedCategory:'ads'}]}}}},onConsent:bedewoUpdc,onChange:bedewoUpdc});});
+</script>
+
+<style id="mobil-schutz">html,body{max-width:100%;overflow-x:hidden}img,video,iframe{max-width:100%;height:auto}.tabellen-rahmen{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px}.tabellen-rahmen table{min-width:340px}@media(max-width:420px){.tabellen-rahmen table{font-size:13px}.tabellen-rahmen th,.tabellen-rahmen td{padding:8px 9px}}@media(max-width:440px){header.site .container{gap:8px;padding-left:12px;padding-right:12px}header.site .brand{gap:8px;min-width:0}header.site .brand .lgm{width:38px;height:38px;flex:0 0 auto}header.site .brand-txt{font-size:15px;line-height:1.15}header.site .brand-txt small{font-size:10px}header.site .header-cta{flex:0 0 auto}header.site .header-cta .btn{padding:10px 12px;font-size:13px;white-space:nowrap}}@media(max-width:379px){header.site .brand-txt small{display:none}header.site .header-cta .btn{font-size:0;padding:11px 13px}header.site .header-cta .btn::after{content:"\1F4DE Anrufen";font-size:13px;font-weight:700}}</style>
+<style id="sani-bilder">
+.sb-rechts{display:grid;gap:20px;align-content:center}
+.sb-visual{position:relative}
+.sb-photo{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -30px rgba(0,0,0,.65);aspect-ratio:4/2.9;background:#0a2540;line-height:0}
+.sb-photo img{width:100%;height:100%;object-fit:cover;object-position:center 24%;display:block}
+.sb-chip{position:absolute;left:14px;top:14px;background:rgba(12,35,64,.72);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:700;backdrop-filter:blur(6px)}
+.sb-note{position:absolute;right:12px;bottom:9px;color:#fff;opacity:.6;font-size:11px;line-height:1;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.sb-siegel{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+.sb-sg{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:7px 13px 7px 7px}
+.sb-sg-i{line-height:0;flex:0 0 auto}
+.sb-sg-i svg{display:block}
+.sb-sg-t b{display:block;font-size:13.5px;font-weight:700;color:#fff;line-height:1.2}
+.sb-sg-t small{display:block;font-size:11px;opacity:.72;line-height:1.25}
+@media(max-width:620px){.sb-siegel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}.sb-sg{padding:6px 8px 6px 6px;gap:7px}.sb-sg-i svg{width:44px;height:44px}.sb-sg-t b{font-size:12px}.sb-sg-t small{font-size:10px}}
+.sb-nachweise{background:rgba(127,127,127,.06);border-top:1px solid rgba(127,127,127,.16);border-bottom:1px solid rgba(127,127,127,.16);padding:18px 20px}
+.sb-nw-in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.sb-nw-kopf{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;font-weight:700;margin-right:4px}
+.sb-nw{display:flex;align-items:center;gap:11px;padding:10px 14px;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.26);border-radius:12px;line-height:1.25}
+.sb-nw-i{flex:0 0 auto;opacity:.85;line-height:0}
+.sb-nw-t small{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.65}
+.sb-nw-t b{display:block;font-size:13.5px;font-weight:650}
+@media(max-width:560px){.sb-nw-in{gap:8px}.sb-nw{padding:8px 11px;gap:9px}.sb-nw-t b{font-size:12.5px}.sb-nw-kopf{width:100%;text-align:center;margin:0 0 2px}}
+.sb-hero{padding:30px 24px 6px}
+.sb-hero-in{position:relative;max-width:1140px;margin:0 auto;border-radius:20px;overflow:hidden;line-height:0;box-shadow:0 26px 60px -32px rgba(12,35,64,.6)}
+.sb-hero-in img{display:block;width:100%;height:360px;object-fit:cover;object-position:center 40%}
+.sb-hero-in img.hoch{object-position:center 22%}
+@media(max-width:900px){.sb-rechts{display:flex;flex-direction:column}.sb-visual{order:2}.sb-hero{padding:22px 18px 4px}.sb-hero-in img{height:280px}}
+@media(max-width:560px){.sb-photo{aspect-ratio:4/2.6}.sb-hero{padding:16px 14px 2px}.sb-hero-in{border-radius:16px}.sb-hero-in img{height:210px}}
+</style>
+</head>
+<body data-fall="gasherd">
+
+<div class="topbar"><div class="wrap">
+  <span><b>SHK-Meisterbetrieb</b> &ndash; Innung SHK Berlin</span>
+  <span><b>Eigene Monteure</b> &ndash; keine Vermittlung</span>
+  <span>24 Stunden erreichbar</span>
+  <span>Festnetz 030</span>
+</div></div>
+
+<header>
+  
+  <div class="wrap">
+    <div class="eyebrow">Gasherd anschlie&szlig;en Berlin &ndash; Gas-Fachbetrieb</div>
+    <h1>Gasherd anschlie&szlig;en in Berlin.<br>Festpreis ab 129 &euro;, Termin am selben Tag.</h1>
+    <div class="sub">Einen Gasherd darf nicht jeder anschlie&szlig;en &ndash; und das ist auch gut so. Wir sind daf&uuml;r eingetragen. Bei uns kommt ein Monteur, der Gas machen darf, pr&uuml;ft die Leitung auf Dichtheit und gibt Ihnen ein Protokoll. Der Preis steht vorher fest.</div>
+
+    <div class="meisterkarte" style="margin:18px 0;padding:12px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;max-width:520px"><div style="line-height:1.35"><div style="font-weight:700">Ihr Meister koordiniert den Einsatz</div><div style="font-size:13px;opacity:.8">Sanit&auml;r- und Heizungsbauermeister seit 1987 &middot; 39 Jahre im Beruf</div></div></div>
+<div class="zertleiste" style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px;max-width:680px"><div style="display:flex;align-items:center;gap:11px;padding:10px 14px;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.26);border-radius:12px;line-height:1.25"><span style="flex:0 0 auto"><span style="opacity:.9;display:block"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s5 4.5 5 9a5 5 0 0 1-10 0c0-1.6.6-3 1.4-4.2"/><path d="M12 22a3 3 0 0 0 3-3c0-1.7-3-4-3-4s-3 2.3-3 4a3 3 0 0 0 3 3z"/></svg></span></span><span><span style="display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.65">Eingetragen</span><span style="display:block;font-size:13.5px;font-weight:650">GASAG Installateurverzeichnis</span></span></div><div style="display:flex;align-items:center;gap:11px;padding:10px 14px;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.26);border-radius:12px;line-height:1.25"><span style="flex:0 0 auto"><span style="opacity:.9;display:block"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z"/></svg></span></span><span><span style="display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.65">Eingetragen</span><span style="display:block;font-size:13.5px;font-weight:650">Berliner Wasserbetriebe</span></span></div><div style="display:flex;align-items:center;gap:11px;padding:10px 14px;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.26);border-radius:12px;line-height:1.25"><span style="flex:0 0 auto"><span style="opacity:.9;display:block"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6z"/><path d="M9 12l2 2 4-4"/></svg></span></span><span><span style="display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.65">Mitglied</span><span style="display:block;font-size:13.5px;font-weight:650">Innung SHK Berlin</span></span></div></div>
+<ul class="points"><li>SHK-Meisterbetrieb, Innungsbetrieb der Innung SHK Berlin</li><li><b>Eingetragener Gas-Fachbetrieb</b> &ndash; Installateurverzeichnis Berlin</li><li><b>Festpreis ab 129 &euro;</b> &ndash; Sie kennen ihn vor dem Termin</li><li><b>Anfahrt 0 &euro;</b> in ganz Berlin</li><li>Dichtheitspr&uuml;fung mit Protokoll geh&ouml;rt dazu</li><li>Meist am selben oder n&auml;chsten Tag</li></ul>
+
+    <a class="callbox" href="tel:+493025559736">
+      <span class="ic">&#9742;</span>
+      <span class="txt">
+        <span class="lbl">Jetzt anrufen &ndash; 24 Stunden</span>
+        <span class="num">030 2555 9736</span>
+        <span class="hint">Anfahrt 0 &euro; &ndash; Festpreis vor dem Termin</span>
+      </span>
+    </a>
+    <a class="wa" href="https://wa.me/493075666759?text=Notfall%3A%20Gasherd anschliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15s-.77.96-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.13h-.01c-1.52 0-3.02-.41-4.32-1.18l-.31-.18-3.21.84.86-3.13-.2-.32a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24z"/></svg>WhatsApp &ndash; Foto vom Anschluss senden</a>
+
+    <div class="tiles"><div class="tile"><b>ab 129 &euro;</b><span>Festpreis Anschluss</span></div><div class="tile"><b>0 &euro;</b><span>Anfahrt</span></div><div class="tile"><b>meist 1 Tag</b><span>bis zum Termin</span></div></div>
+  </div>
+</header>
+<div class="sb-hero"><div class="sb-hero-in"><img src="/assets/bilder/sani-hand-ventil.jpg" alt="Sani Heizungsmann – Meisterbetrieb für Sanitär und Heizung in Berlin" fetchpriority="high"><span class="sb-note">Symbolfoto</span></div></div>
+
+
+<section><div class="wrap">
+  <h2>Was Sie vorher wissen sollten</h2>
+  <p class="lead">F&uuml;nf Dinge, die dar&uuml;ber entscheiden, ob der Termin in einer halben Stunde erledigt ist oder ein zweiter n&ouml;tig wird.</p>
+  <ol class="steps"><li><b>Gassteckdose oder fester Anschluss?</b><span>Schauen Sie hinter den alten Herd. Ist dort eine Gassteckdose, geht es schnell. Ist die Leitung fest verschraubt, brauchen wir mehr Zeit &ndash; sagen Sie es am Telefon.</span></li><li><b>Wie alt ist der Schlauch?</b><span>Sicherheitsschl&auml;uche haben ein aufgedrucktes Datum. &Auml;lter als zehn Jahre hei&szlig;t: neu. Wir bringen einen mit, damit der Termin nicht daran scheitert.</span></li><li><b>Passt der neue Herd &uuml;berhaupt?</b><span>Gasherd und Gas-Elektro-Kombi brauchen unterschiedliche Anschl&uuml;sse, und der Backofen braucht oft zus&auml;tzlich Strom. Schicken Sie uns per WhatsApp ein Foto vom Typenschild.</span></li><li><b>Ist die K&uuml;che gro&szlig; genug?</b><span>F&uuml;r einen Gasherd sind mindestens 20 Kubikmeter Raumvolumen und eine ausreichende Bel&uuml;ftung n&ouml;tig. Wir pr&uuml;fen das vor Ort und sagen es Ihnen ehrlich, wenn es nicht geht.</span></li><li><b>Soll das Altger&auml;t weg?</b><span>Sagen Sie es beim Anruf. Abklemmen und Mitnehmen kostet 39 &euro; &ndash; nachtr&auml;glich wird daraus ein zweiter Termin.</span></li></ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Was es kostet</h2>
+  <p class="lead">Die Anfahrt kostet nichts. Sie zahlen nur die Arbeitszeit &ndash; und den Preis h&ouml;ren Sie, bevor wir anfangen. Alle Betr&auml;ge inklusive Mehrwertsteuer.</p>
+  <div class="tabellen-rahmen"><table>
+    <tr><th>Leistung</th><th style="text-align:right">Preis</th></tr>
+    <tr><td><b>Gasherd anschlie&szlig;en, vorhandene Gassteckdose</b></td><td class="p"><b>ab 129 &euro;</b></td></tr><tr><td>Gasherd anschlie&szlig;en, fester Leitungsanschluss</td><td class="p">ab 189 &euro;</td></tr><tr><td>Gas-Sicherheitsschlauch mit Thermosicherung, montiert</td><td class="p">ab 39 &euro;</td></tr><tr><td>Gassteckdose nachtr&auml;glich setzen</td><td class="p">ab 249 &euro;</td></tr><tr><td>Gasleitung in der Wohnung verl&auml;ngern, je Meter</td><td class="p">ab 89 &euro;</td></tr><tr><td>Dichtheitspr&uuml;fung mit Protokoll</td><td class="p">im Preis enthalten</td></tr><tr><td>Altger&auml;t abklemmen und mitnehmen</td><td class="p">39 &euro;</td></tr><tr><td><b>Anfahrt in ganz Berlin</b></td><td class="p"><b>0 &euro;</b></td></tr>
+  </table></div>
+  <p class="note">Der Festpreis gilt f&uuml;r den Anschluss eines handels&uuml;blichen Gasherds bei vorhandenem, betriebsbereitem Gasanschluss, inklusive Anfahrt, Montage und Dichtheitspr&uuml;fung. Muss eine Leitung ge&auml;ndert oder eine Gassteckdose gesetzt werden, nennen wir Ihnen den Preis vor Beginn und Sie entscheiden. Die Anfahrt ist in ganz Berlin kostenlos. Alle Preise sind Bruttopreise inklusive 19 % Mehrwertsteuer. Material und Ausstattung werden gesondert ausgewiesen. <b>Sie bekommen den verbindlichen Gesamtpreis schriftlich, bevor gearbeitet wird &ndash; und wir fangen erst nach Ihrer Freigabe an.</b></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Warum Gas nicht jeder anschlie&szlig;en darf</h2>
+  <p>Arbeiten an der Gasinstallation d&uuml;rfen in Berlin nur Betriebe ausf&uuml;hren, die daf&uuml;r zugelassen und
+im Installateurverzeichnis des Netzbetreibers eingetragen sind. Das ist keine F&ouml;rmlichkeit: Wer ohne diese
+Berechtigung an einer Gasleitung arbeitet, bringt Sie um Ihren Versicherungsschutz &ndash; und im Zweifel um mehr.</p>
+<h3>Wir sind eingetragen</h3>
+<p>Unser Betrieb ist im Installateurverzeichnis in Berlin eingetragen und darf an Gasleitungen arbeiten.
+Fragen Sie danach &ndash; bei jedem Betrieb. Ein seri&ouml;ser beantwortet das ohne Z&ouml;gern. Wer ausweicht, ist der
+Falsche. Das gilt f&uuml;r jedes Kleinanzeigen-Angebot &bdquo;Herd anschlie&szlig;en 40 &euro;&ldquo; genauso wie f&uuml;r uns.</p>
+<h3>Was beim Termin passiert</h3>
+<p>Alte Verbindung l&ouml;sen, Anschluss pr&uuml;fen, neuen Sicherheitsschlauch montieren, Herd anschlie&szlig;en,
+Dichtheitspr&uuml;fung, Funktionsprobe an allen Flammen. Danach bekommen Sie ein kurzes Protokoll. Das brauchen Sie,
+wenn einmal etwas passiert &ndash; und die Hausverwaltung will es oft auch sehen.</p>
+<h3>Der Schlauch ist das h&auml;ufigste Problem</h3>
+<p>Gas-Sicherheitsschl&auml;uche altern. Auf jedem steht ein Datum. &Auml;lter als zehn Jahre geh&ouml;rt getauscht, spr&ouml;de
+oder gekn&uuml;lt sofort. Wir bringen grunds&auml;tzlich einen neuen mit, damit der Termin nicht an 39 &euro; scheitert.</p>
+<h3>Elektroherd statt Gasherd?</h3>
+<p>Wenn Sie umsteigen wollen: den Starkstromanschluss macht unser Elektro-Kollegenbetrieb,
+Hauptstadt Elektriker, zum Festpreis. Sagen Sie es beim Anruf, dann stimmen wir die Termine ab &ndash; erst Gas ab,
+dann Strom dran, an einem Tag.</p>
+<h3>Mieter</h3>
+<p>Sie d&uuml;rfen Ihren eigenen Herd anschlie&szlig;en lassen. Ver&auml;nderungen an der Gasleitung selbst &ndash; etwa eine neue
+Gassteckdose &ndash; brauchen die Zustimmung des Vermieters. Wir sagen Ihnen am Telefon, in welchen Fall Ihr Vorhaben
+f&auml;llt, bevor jemand losf&auml;hrt.</p>
+  
+</div></section>
+
+<section><div class="wrap">
+  <h2>Daf&uuml;r rufen Sie uns an &ndash; und daf&uuml;r nicht</h2>
+  <p class="lead">Ehrlich gesagt spart Ihnen das Geld: Ein Einsatz, den wir nicht l&ouml;sen k&ouml;nnen, kostet Sie trotzdem die Anfahrt.</p>
+  <div class="two">
+    <div class="card yes"><h4>Das machen wir sofort</h4><ul><li>Neuen Gasherd anschlie&szlig;en, Gassteckdose vorhanden</li><li>Gasherd tauschen, Altger&auml;t abklemmen und mitnehmen</li><li>Gas-Sicherheitsschlauch erneuern</li><li>Gassteckdose nachtr&auml;glich setzen</li><li>Gasleitung in der Wohnung verl&auml;ngern oder umlegen</li><li>Dichtheitspr&uuml;fung mit Protokoll</li><li>Gasgeruch &ndash; rufen Sie zuerst 0800 111 22 44 (St&ouml;rungsdienst Gas)</li></ul></div>
+    <div class="card no"><h4>Daf&uuml;r sind wir nicht der Richtige</h4><ul><li>Elektroherd mit Starkstrom &ndash; das macht unser Elektrobetrieb, wir vermitteln den Termin</li><li>Reparatur am Herd selbst &ndash; das ist Sache des Herstellers</li><li>Verstopfte Abfl&uuml;sse und Rohrreinigung</li><li>Neuen Gas-Hausanschluss beantragen &ndash; das l&auml;uft &uuml;ber den Netzbetreiber</li><li>Arbeiten an einer Leitung, die sichtbar defekt ist, ohne vorherige Freigabe des Netzbetreibers</li></ul></div>
+  </div>
+</div></section>
+
+
+<section><div class="wrap">
+  <h2>Fachbetrieb oder &bdquo;kenn da wen&ldquo;?</h2>
+  <p class="lead">Bei Gas ist der Unterschied nicht Geschmackssache. Ein falsch montierter Anschluss f&auml;llt erst auf, wenn es zu sp&auml;t ist &ndash; und die Versicherung fragt danach.</p>
+  <div class="tabellen-rahmen"><table class="vgl">
+    <tr><th>&nbsp;</th><th>Wir</th><th>&Uuml;blich</th></tr>
+    <tr><td>Wer arbeitet</td><td class="j">eigener Monteur, eingetragener Gas-Fachbetrieb</td><td class="n">&bdquo;Handwerker&ldquo; ohne Gas-Berechtigung</td></tr><tr><td>Preis</td><td class="j">Festpreis, vor dem Termin bekannt</td><td class="n">Stundenlohn plus Material</td></tr><tr><td>Anfahrt</td><td class="j">0 &euro;</td><td class="n">wird berechnet</td></tr><tr><td>Dichtheitspr&uuml;fung</td><td class="j">geh&ouml;rt dazu, mit Protokoll</td><td class="n">&bdquo;passt schon&ldquo;</td></tr><tr><td>Sicherheitsschlauch</td><td class="j">neu, mit Thermosicherung</td><td class="n">alter Schlauch bleibt dran</td></tr><tr><td>Altger&auml;t</td><td class="j">abklemmen und mitnehmen m&ouml;glich</td><td class="n">bleibt stehen</td></tr><tr><td>Termin</td><td class="j">meist am selben oder n&auml;chsten Tag</td><td class="n">&bdquo;n&auml;chste Woche&ldquo;</td></tr><tr><td>Rechnung</td><td class="j">mit Steuernummer, Lohn getrennt</td><td class="n">bar, ohne Beleg</td></tr>
+  </table></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>F&uuml;nf Fragen, bevor jemand an Ihre Gasleitung geht</h2>
+  <div class="quote">Stellen Sie diese f&uuml;nf Fragen <b>jedem</b>, der Ihnen einen Gasherd anschlie&szlig;en will &ndash; auch uns.</div>
+  <ol class="steps">
+    <li><b>Wie hei&szlig;t Ihre Firma im Handelsregister?</b><span>Vermittler weichen aus oder nennen einen anderen Namen als am Telefon.</span></li>
+    <li><b>Ist das eine Festnetznummer aus Berlin?</b><span>030 hei&szlig;t ortsans&auml;ssig. Reine 0157-, 0152- oder 0800-Nummern deuten auf ein bundesweites Callcenter hin.</span></li>
+    <li><b>Was kostet die Anfahrt, und was der Stundensatz &ndash; brutto?</b><span>Eine seri&ouml;se Antwort kommt sofort und ohne Umschweife.</span></li>
+    <li><b>Kommt ein eigener Monteur oder ein Subunternehmer?</b><span>Wir schicken eigene Leute. Immer.</span></li>
+    <li><b>Bekomme ich eine Rechnung mit Steuernummer?</b><span>Barzahlung ohne Rechnung ist das gr&ouml;&szlig;te Warnsignal.</span></li>
+  </ol>
+  <div class="trust">
+    <span>SHK-Meisterbetrieb</span><span>Eingetragen in der Handwerksrolle, Handwerkskammer Berlin</span>
+    <span>Mitglied der Innung SHK Berlin</span><span>Gas-Fachbetrieb, im Installateurverzeichnis eingetragen</span>
+    <span>Eigene Monteure &ndash; keine Vermittlung</span><span>Festpreis nach Diagnose</span>
+    <span>Rechnung mit Umsatzsteuer</span><span>EC- und Kartenzahlung</span><span>Auch f&uuml;r Hausverwaltungen</span>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ihre Rechte</h2>
+  <h3>Preise</h3>
+  <p>Alle genannten Betr&auml;ge sind Endpreise inklusive Mehrwertsteuer. Zuschl&auml;ge gelten nur auf die
+  Arbeitszeit, nie auf die Gesamtrechnung. Vor Arbeitsbeginn nennen wir Ihnen den verbindlichen
+  Gesamtpreis &ndash; ohne Ihre Freigabe passiert nichts.</p>
+  <h3>Widerrufsrecht</h3>
+  <p>Bei einem Vertrag, der bei Ihnen zu Hause geschlossen wird, haben Sie grunds&auml;tzlich 14 Tage
+  Widerrufsrecht. Bei dringenden Reparaturarbeiten, um die Sie uns ausdr&uuml;cklich gebeten haben,
+  d&uuml;rfen wir auf Ihren Wunsch sofort anfangen. Die Widerrufsbelehrung bekommen Sie schriftlich,
+  bevor der Monteur beginnt.</p>
+  <h3>Rechnung</h3>
+  <p>Sie erhalten immer eine Rechnung mit Umsatzsteuer und unserer Steuernummer. Barzahlung ohne
+  Rechnung gibt es bei uns nicht. EC- und Kartenzahlung sind vor Ort m&ouml;glich.</p>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>H&auml;ufige Fragen</h2>
+  <details><summary>Was kostet es, einen Gasherd anschliessen zu lassen?</summary><p>Bei vorhandener Gassteckdose ab 129 Euro als Festpreis, inklusive Anfahrt und Dichtheitspruefung. Bei festem Leitungsanschluss ab 189 Euro. Den Preis nennen wir vor dem Termin.</p></details><details><summary>Darf ich den Gasherd selbst anschliessen?</summary><p>Nein. Arbeiten an der Gasinstallation duerfen nur eingetragene Fachbetriebe ausfuehren - wir sind einer. Wer selbst anschliesst, riskiert den Versicherungsschutz. Nur wenn eine Gassteckdose vorhanden ist und nichts an der Leitung geaendert wird, ist das Einstecken unkritisch - pruefen lassen sollten Sie es trotzdem.</p></details><details><summary>Wie schnell koennen Sie kommen?</summary><p>Meist am selben oder naechsten Tag. Sagen Sie am Telefon, ob eine Gassteckdose vorhanden ist - danach richtet sich, wie lange wir einplanen.</p></details><details><summary>Muss der Gasschlauch getauscht werden?</summary><p>Auf jedem Sicherheitsschlauch steht ein Datum. Aelter als zehn Jahre gehoert er getauscht. Wir bringen grundsaetzlich einen neuen mit, er kostet ab 39 Euro montiert.</p></details><details><summary>Bekomme ich ein Protokoll?</summary><p>Ja. Nach der Dichtheitspruefung bekommen Sie ein kurzes Protokoll. Das ist im Schadensfall wichtig und wird von Hausverwaltungen oft verlangt.</p></details><details><summary>Meine Kueche ist klein - geht ein Gasherd ueberhaupt?</summary><p>Fuer einen Gasherd sind mindestens 20 Kubikmeter Raumvolumen und ausreichende Belueftung noetig. Wir pruefen das vor Ort und sagen es Ihnen ehrlich, wenn es nicht zulaessig ist.</p></details><details><summary>Ich will von Gas auf Elektro umsteigen.</summary><p>Machen wir gemeinsam: wir klemmen den Gasherd ab und verschliessen die Leitung fachgerecht, unser Elektrobetrieb setzt den Starkstromanschluss zum Festpreis. Sagen Sie es beim Anruf, dann laeuft es an einem Tag.</p></details>
+</div></section>
+
+<section class="closing"><div class="wrap">
+  <h2>Gasherd anschlie&szlig;en? Rufen Sie an.</h2>
+  <p class="lead">SHK-Meisterbetrieb aus Berlin. Eigene Monteure, keine Vermittlung.</p>
+  <a class="callbox" href="tel:+493025559736" style="max-width:440px;margin:20px auto 0">
+    <span class="ic">&#9742;</span>
+    <span class="txt">
+      <span class="lbl">24 Stunden erreichbar</span>
+      <span class="num">030 2555 9736</span>
+      <span class="hint">Anfahrt 0 &euro; &ndash; Festpreis vor dem Termin</span>
+    </span>
+  </a>
+</div></section>
+
+<footer><div class="wrap">
+  <b>Sani Heizungsmann</b> &middot; Sanit&auml;r, Heizung und Rohrnotdienst Berlin<br>
+  Telefon <a href="tel:+493025559736">030 2555 9736</a> &middot; WhatsApp <a href="https://wa.me/493075666759">030 7566 6759</a><br>
+  <a href="/impressum/">Impressum</a> &middot; <a href="/datenschutz/">Datenschutz</a> &middot; <a href="/agb/">AGB &amp; Widerruf</a>
+  <p class="fine">Preise inkl. gesetzlicher Mehrwertsteuer. Anfahrt und Arbeitszeit werden vor Beginn
+  genannt. Zuschl&auml;ge gelten ausschlie&szlig;lich auf die Arbeitszeit. Bei Auftr&auml;gen au&szlig;erhalb
+  unserer Gesch&auml;ftsr&auml;ume gilt das gesetzliche Widerrufsrecht; auf ausdr&uuml;cklichen
+  Kundenwunsch beginnen wir mit dringenden Reparaturarbeiten vor Fristablauf.</p>
+</div></footer>
+
+<div class="sticky">
+  <a class="c" href="tel:+493025559736">&#9742; 030 2555 9736</a>
+  <a class="w" href="https://wa.me/493075666759?text=Notfall%3A%20Gasherd anschliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15s-.77.96-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.13h-.01c-1.52 0-3.02-.41-4.32-1.18l-.31-.18-3.21.84.86-3.13-.2-.32a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24z"/></svg>WhatsApp</a>
+</div>
+<script>
+(function(){var v=document.getElementById('heroVid'),b=document.getElementById('heroToggle');
+if(!v||!v.dataset.src)return;
+var wide=window.matchMedia('(min-width:1000px)').matches;
+var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var c=navigator.connection||{};var slow=c.saveData||/2g/.test(c.effectiveType||'');
+if(!wide||calm||slow)return;
+var s=document.createElement('source');s.src=v.dataset.src;s.type='video/mp4';
+v.appendChild(s);v.load();
+v.play().then(function(){v.classList.add('on');b.hidden=false;}).catch(function(){});
+b.addEventListener('click',function(){var p=v.paused;if(p){v.play();}else{v.pause();}
+b.textContent=p?'II':'▶';b.setAttribute('aria-label',p?'Hintergrundvideo pausieren':'Hintergrundvideo abspielen');});})();
+</script>
+
+<script>
+var _cv=false;function _conv(){if(_cv)return;_cv=true;gtag('event','conversion',{'send_to':'AW-11549929255/Ac3vCKnVp9kcEKfet4Mr','value':1.0,'currency':'EUR'});}
+document.addEventListener('click',function(e){
+  var a=(e.target&&e.target.closest)?e.target.closest('a'):null; if(!a)return;
+  var h=a.getAttribute('href')||'';
+  var fall=document.body.getAttribute('data-fall')||'';
+  if(h.indexOf('tel:')===0){gtag('event','anruf_klick',{nummer:h.replace('tel:',''),fall:fall});_conv();}
+  else if(h.indexOf('wa.me')>-1||h.indexOf('whatsapp')>-1){gtag('event','whatsapp_klick',{fall:fall});_conv();}
+  else if(h.indexOf('mailto:')===0){gtag('event','email_klick',{fall:fall});}
+});
+// Scroll-Tiefe 50% als Engagement-Signal
+var _s50=false;window.addEventListener('scroll',function(){if(_s50)return;
+ var p=(window.scrollY+window.innerHeight)/document.body.scrollHeight;
+ if(p>0.5){_s50=true;gtag('event','scroll_50',{fall:document.body.getAttribute('data-fall')||''});}});
+</script>
+
+</body></html>

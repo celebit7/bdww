@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rohrbruch Berlin: 24h Notdienst &ndash; Meisterbetrieb, Festnetz, Festpreis</title>
+<meta name="description" content="Wasserrohrbruch in Berlin? Meisterbetrieb, 24 h erreichbar unter 030 2555 9736. Anfahrt 0 &euro;, Rohrbruch-Notdienst ab 250 &euro;. Kein Vermittler.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://sani-heizungsmann.de/rohrbruch-berlin-24h/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1420; --ink2:#3a4756; --ink3:#6b7885; --line:#e3e8ee; --bg:#fff; --soft:#f6f8fa;
+  --accent:#2f8fe0; --accent-ink:#08131f; --dark:#0b1a28; --alert:#c0392b;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+ color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;
+ font-feature-settings:"kern" 1}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15}
+
+/* --- Topbar --- */
+.topbar{background:var(--dark);color:#fff;font-size:12.5px;letter-spacing:.02em;padding:9px 0}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;text-align:center}
+.topbar span{white-space:nowrap;opacity:.82}
+.topbar b{color:var(--accent);opacity:1;font-weight:600}
+
+/* --- Header --- */
+header{position:relative;overflow:hidden;background:var(--dark);color:#fff;padding:34px 0 34px}
+header .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.42}
+header .vid{opacity:0;transition:opacity .8s ease}
+header .vid.on{opacity:.42}
+.vpause{position:absolute;right:14px;top:14px;z-index:3;width:34px;height:34px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:12px;
+ cursor:pointer;line-height:1;backdrop-filter:blur(4px)}
+header .veil{position:absolute;inset:0;z-index:1;
+ background:linear-gradient(180deg,rgba(13,20,32,.72) 0%,rgba(13,20,32,.88) 55%,rgba(13,20,32,.96) 100%)}
+header .wrap{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;
+ letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--accent);display:block}
+header h1{font-size:34px;font-weight:800;letter-spacing:-.03em}
+header .sub{margin-top:14px;font-size:16.5px;color:#cdd6e0;max-width:34em}
+
+.points{list-style:none;margin-top:18px;display:grid;gap:7px}
+.points li{position:relative;padding-left:26px;font-size:15.5px;font-weight:600;color:#fff}
+.points li:before{content:"";position:absolute;left:0;top:7px;width:15px;height:9px;
+ border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);
+ transform:rotate(-45deg)}
+
+/* --- CTA --- */
+.callbox{display:flex;align-items:center;gap:14px;background:var(--accent);color:var(--accent-ink);
+ border-radius:var(--r);margin-top:24px;padding:15px 18px;text-decoration:none;
+ box-shadow:0 10px 28px rgba(0,0,0,.30)}
+.callbox .ic{flex:0 0 42px;height:42px;border-radius:50%;background:rgba(0,0,0,.12);
+ display:flex;align-items:center;justify-content:center;font-size:20px}
+.callbox .txt{flex:1;min-width:0}
+.callbox .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.72}
+.callbox .num{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.callbox .hint{display:block;font-size:13px;opacity:.78;font-weight:500}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;
+ background:#25d366;border:0;color:#08240f;
+ padding:14px;border-radius:var(--r);text-decoration:none;font-weight:700;font-size:15.5px;
+ box-shadow:0 6px 18px rgba(37,211,102,.22)}
+.wa svg{width:20px;height:20px;flex:0 0 20px;fill:#08240f}
+
+/* --- Tiles --- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.tile{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
+ border-radius:11px;padding:13px 10px;text-align:center}
+.tile b{display:block;font-size:17px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.tile span{font-size:11.5px;color:#9fadbb;display:block;margin-top:3px;line-height:1.35}
+
+/* --- Sections --- */
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-size:25px;font-weight:800;margin-bottom:6px}
+.lead{color:var(--ink3);font-size:16px;margin-bottom:22px}
+h3{font-size:17px;font-weight:700;margin:22px 0 7px}
+p{margin-bottom:13px;color:var(--ink2)}
+
+/* --- Media --- */
+.pic{margin:22px 0 0;border-radius:var(--r);overflow:hidden;line-height:0;border:1px solid var(--line)}
+.pic img{width:100%;height:auto;display:block}
+.pic.inline{margin:22px 0}
+.piccap{font-size:13px;color:var(--ink3);padding:10px 12px;background:var(--soft);line-height:1.5}
+
+/* --- Steps --- */
+.steps{counter-reset:s;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 50px;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0;padding-top:4px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:14px;width:32px;height:32px;
+ border-radius:9px;background:var(--dark);color:var(--accent);font-weight:700;
+ display:flex;align-items:center;justify-content:center;font-size:14px}
+.steps li:first-child:before{top:4px}
+.steps b{display:block;font-size:16px;font-weight:700;margin-bottom:2px}
+.steps span{font-size:15px;color:var(--ink2)}
+
+/* --- Table --- */
+table{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;padding:0 0 10px;font-size:11.5px;font-weight:700;letter-spacing:.1em;
+ text-transform:uppercase;color:var(--ink3);border-bottom:2px solid var(--ink)}
+td{padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+td.p{font-weight:700;text-align:right;white-space:nowrap;color:var(--ink)}
+tr:first-child td{border-top:0}
+.note{font-size:13.5px;color:var(--ink3);margin-top:16px;line-height:1.6}
+
+table.vgl td:nth-child(2),table.vgl td:nth-child(3){text-align:left;font-weight:600;white-space:normal}
+table.vgl th:nth-child(2){color:var(--ink)}
+table.vgl td.j{color:#0f7a41}
+table.vgl td.n{color:#a8392b}
+table.vgl td.j:before{content:"✓ ";font-weight:700}
+table.vgl td.n:before{content:"✕ ";font-weight:700}
+table.vgl td:first-child{color:var(--ink3);font-weight:500}
+@media(max-width:560px){table.vgl{font-size:13.5px}table.vgl td{padding:9px 4px}}
+
+/* --- Cards --- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h4{font-size:14px;font-weight:700;margin-bottom:11px;display:flex;align-items:center;gap:8px}
+.card h4:before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.card.yes h4:before{background:#158a4a}
+.card.no h4:before{background:var(--alert)}
+.card ul{list-style:none}
+.card li{font-size:14.5px;color:var(--ink2);padding:6px 0 6px 17px;position:relative;line-height:1.5}
+.card li:before{content:"";position:absolute;left:0;top:13px;width:5px;height:1.5px;background:var(--ink3)}
+.card li a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+
+/* --- Trust --- */
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.trust span{border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:13.5px;
+ font-weight:600;color:var(--ink2);background:var(--soft)}
+.quote{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:18px 0;
+ font-size:16.5px;color:var(--ink);font-weight:500}
+
+/* --- FAQ --- */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{font-weight:650;cursor:pointer;font-size:16px;list-style:none;padding:15px 30px 15px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:4px;top:13px;font-size:20px;
+ color:var(--ink3);font-weight:400;line-height:1}
+.faq details[open] summary:after{content:"\2013"}
+.faq p{margin:0 0 16px;font-size:15px;color:var(--ink2)}
+
+/* --- Closing --- */
+.closing{background:var(--dark);color:#fff;border-bottom:0}
+.closing h2{color:#fff;text-align:center}
+.closing .lead{color:#9fadbb;text-align:center}
+
+/* --- Footer --- */
+footer{background:#070c14;color:#8b98a6;padding:32px 0 104px;font-size:14px}
+footer b{color:#fff}
+footer a{color:#c9d3dd}
+.fine{margin-top:16px;font-size:12.5px;color:#6b7885;line-height:1.65}
+
+/* --- Sticky --- */
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(13,20,32,.97);
+ backdrop-filter:blur(8px);padding:10px 14px;display:flex;gap:9px;z-index:60;
+ border-top:1px solid rgba(255,255,255,.10)}
+.sticky a{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;
+ border-radius:11px;text-decoration:none;font-weight:700;font-size:16px}
+.sticky .c{flex:1;background:var(--accent);color:var(--accent-ink)}
+.sticky .w{flex:0 0 32%;background:#25d366;color:#08240f}
+.sticky .w svg{width:19px;height:19px;fill:#08240f}
+
+@media(max-width:560px){
+ body{font-size:16.5px}
+ header h1{font-size:28px}
+ h2{font-size:22px}
+ .callbox .num{font-size:25px}
+ .two{grid-template-columns:1fr}
+ .tiles{gap:7px}
+ .tile b{font-size:15.5px}
+ .tile span{font-size:11px}
+}
+</style>
+<link rel="preload" as="image" href="data:image/jpeg;base64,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" fetchpriority="high">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Plumber", "name": "Sani Heizungsmann", "url": "https://sani-heizungsmann.de/rohrbruch-berlin-24h/", "telephone": "+493025559736", "priceRange": "EUR", "areaServed": {"@type": "City", "name": "Berlin"}, "address": {"@type": "PostalAddress", "streetAddress": "Landhausstr. 31", "postalCode": "10717", "addressLocality": "Berlin", "addressRegion": "BE", "addressCountry": "DE"}, "geo": {"@type": "GeoCoordinates", "latitude": 52.4938, "longitude": 13.3246}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Rohrbruch-Notdienst: Ortung, Freilegen, Abdichten"}, "priceCurrency": "EUR", "description": "ab 250 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Anfahrt in ganz Berlin"}, "priceCurrency": "EUR", "description": "0 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Monteurstunde Mo-Fr 7-18 Uhr"}, "priceCurrency": "EUR", "description": "89 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Monteurstunde Mo-Fr 18-22 Uhr"}, "priceCurrency": "EUR", "description": "109 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Monteurstunde 22-7 Uhr, Sa, So"}, "priceCurrency": "EUR", "description": "129 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Monteurstunde Feiertag"}, "priceCurrency": "EUR", "description": "149 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Leckortung mit Messtechnik"}, "priceCurrency": "EUR", "description": "ab 190 EUR"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Notabdichtung, damit Sie wieder Wasser haben"}, "priceCurrency": "EUR", "description": "ab 120 EUR"}], "potentialAction": {"@type": "CommunicateAction", "name": "Notdienst anrufen", "target": "tel:+493025559736"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie schnell sind Sie wirklich da?", "acceptedAnswer": {"@type": "Answer", "text": "Meistens sind wir30 Min vor Ort* bei Ihnen. Bei dichtem Verkehr, Baustellen oder gesperrten Strassen kann es auch laenger dauern - dann sagen wir Ihnen das am Telefon, statt Sie warten zu lassen. Das geht, weil wir eigene Monteure in allen Bezirken haben. Ein Vermittler muss erst jemanden suchen, der Zeit hat."}}, {"@type": "Question", "name": "Was kostet der Einsatz nachts?", "acceptedAnswer": {"@type": "Answer", "text": "Die Anfahrt bleibt auch nachts 0 EUR. Monteurstunde 129 EUR. Der Zuschlag gilt nur auf die Arbeitszeit. Den Gesamtpreis nennen wir Ihnen verbindlich, bevor gearbeitet wird."}}, {"@type": "Question", "name": "Zahle ich bar?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, Sie bekommen eine ordentliche Rechnung mit Umsatzsteuer - wichtig fuer Ihre Versicherung. EC- und Kartenzahlung vor Ort ist moeglich."}}, {"@type": "Question", "name": "Sind Sie ein Vermittler?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Wir sind ein eingetragener Berliner Betrieb mit eigenen Monteuren, Festnetznummer und vollstaendigem Impressum. Es kommt niemand, den wir nicht kennen."}}, {"@type": "Question", "name": "Ich bin Mieter - wer zahlt?", "acceptedAnswer": {"@type": "Answer", "text": "Bei einem Rohrbruch an der Gebaeudeinstallation zahlt in der Regel der Eigentuemer bzw. die Gebaeudeversicherung. Wichtig: Informieren Sie Ihre Hausverwaltung, bevor Sie beauftragen - sonst kann die Kostenuebernahme strittig werden. Bei Gefahr im Verzug duerfen Sie Sofortmassnahmen veranlassen."}}]}</script>
+
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+function bedewoUpdc(){var s=CookieConsent.acceptedCategory('analytics')?'granted':'denied';var w=CookieConsent.acceptedCategory('ads')?'granted':'denied';gtag('consent','update',{analytics_storage:s,ad_storage:w,ad_user_data:w,ad_personalization:w});}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11549929255"></script>
+<script>
+gtag('js',new Date());
+gtag('config','AW-11549929255');
+gtag('config','G-KD6R5P0N9P');
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+<script defer src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded',function(){CookieConsent.run({guiOptions:{consentModal:{layout:'box',position:'bottom left'}},categories:{necessary:{readOnly:true},analytics:{},ads:{}},language:{default:'de',translations:{de:{consentModal:{title:'Wir verwenden Cookies',description:'Wir nutzen Cookies fuer Statistik und Werbung. Details in der <a href="/datenschutz/">Datenschutzerklaerung</a>.',acceptAllBtn:'Alle akzeptieren',acceptNecessaryBtn:'Nur notwendige',showPreferencesBtn:'Einstellungen'},preferencesModal:{title:'Cookie-Einstellungen',acceptAllBtn:'Alle akzeptieren',acceptNecessaryBtn:'Nur notwendige',savePreferencesBtn:'Auswahl speichern',sections:[{title:'Notwendig',description:'Fuer den Betrieb der Seite erforderlich.',linkedCategory:'necessary'},{title:'Statistik',description:'Hilft zu verstehen, wie die Seite genutzt wird.',linkedCategory:'analytics'},{title:'Werbung',description:'Misst den Erfolg unserer Google-Anzeigen.',linkedCategory:'ads'}]}}}},onConsent:bedewoUpdc,onChange:bedewoUpdc});});
+</script>
+
+<style id="mobil-schutz">html,body{max-width:100%;overflow-x:hidden}img,video,iframe{max-width:100%;height:auto}.tabellen-rahmen{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px}.tabellen-rahmen table{min-width:340px}@media(max-width:420px){.tabellen-rahmen table{font-size:13px}.tabellen-rahmen th,.tabellen-rahmen td{padding:8px 9px}}@media(max-width:440px){header.site .container{gap:8px;padding-left:12px;padding-right:12px}header.site .brand{gap:8px;min-width:0}header.site .brand .lgm{width:38px;height:38px;flex:0 0 auto}header.site .brand-txt{font-size:15px;line-height:1.15}header.site .brand-txt small{font-size:10px}header.site .header-cta{flex:0 0 auto}header.site .header-cta .btn{padding:10px 12px;font-size:13px;white-space:nowrap}}@media(max-width:379px){header.site .brand-txt small{display:none}header.site .header-cta .btn{font-size:0;padding:11px 13px}header.site .header-cta .btn::after{content:"\1F4DE Anrufen";font-size:13px;font-weight:700}}</style>
+<style id="sani-bilder">
+.sb-rechts{display:grid;gap:20px;align-content:center}
+.sb-visual{position:relative}
+.sb-photo{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -30px rgba(0,0,0,.65);aspect-ratio:4/2.9;background:#0a2540;line-height:0}
+.sb-photo img{width:100%;height:100%;object-fit:cover;object-position:center 24%;display:block}
+.sb-chip{position:absolute;left:14px;top:14px;background:rgba(12,35,64,.72);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:700;backdrop-filter:blur(6px)}
+.sb-note{position:absolute;right:12px;bottom:9px;color:#fff;opacity:.6;font-size:11px;line-height:1;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.sb-siegel{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+.sb-sg{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:7px 13px 7px 7px}
+.sb-sg-i{line-height:0;flex:0 0 auto}
+.sb-sg-i svg{display:block}
+.sb-sg-t b{display:block;font-size:13.5px;font-weight:700;color:#fff;line-height:1.2}
+.sb-sg-t small{display:block;font-size:11px;opacity:.72;line-height:1.25}
+@media(max-width:620px){.sb-siegel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}.sb-sg{padding:6px 8px 6px 6px;gap:7px}.sb-sg-i svg{width:44px;height:44px}.sb-sg-t b{font-size:12px}.sb-sg-t small{font-size:10px}}
+.sb-nachweise{background:rgba(127,127,127,.06);border-top:1px solid rgba(127,127,127,.16);border-bottom:1px solid rgba(127,127,127,.16);padding:18px 20px}
+.sb-nw-in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.sb-nw-kopf{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;font-weight:700;margin-right:4px}
+.sb-nw{display:flex;align-items:center;gap:11px;padding:10px 14px;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.26);border-radius:12px;line-height:1.25}
+.sb-nw-i{flex:0 0 auto;opacity:.85;line-height:0}
+.sb-nw-t small{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.65}
+.sb-nw-t b{display:block;font-size:13.5px;font-weight:650}
+@media(max-width:560px){.sb-nw-in{gap:8px}.sb-nw{padding:8px 11px;gap:9px}.sb-nw-t b{font-size:12.5px}.sb-nw-kopf{width:100%;text-align:center;margin:0 0 2px}}
+.sb-hero{padding:30px 24px 6px}
+.sb-hero-in{position:relative;max-width:1140px;margin:0 auto;border-radius:20px;overflow:hidden;line-height:0;box-shadow:0 26px 60px -32px rgba(12,35,64,.6)}
+.sb-hero-in img{display:block;width:100%;height:360px;object-fit:cover;object-position:center 40%}
+.sb-hero-in img.hoch{object-position:center 22%}
+@media(max-width:900px){.sb-rechts{display:flex;flex-direction:column}.sb-visual{order:2}.sb-hero{padding:22px 18px 4px}.sb-hero-in img{height:280px}}
+@media(max-width:560px){.sb-photo{aspect-ratio:4/2.6}.sb-hero{padding:16px 14px 2px}.sb-hero-in{border-radius:16px}.sb-hero-in img{height:210px}}
+</style>
+</head>
+<body data-fall="rohrbruch">
+
+<div class="topbar"><div class="wrap">
+  <span><b>SHK-Meisterbetrieb</b> &ndash; Innung SHK Berlin</span>
+  <span><b>Eigene Monteure</b> &ndash; keine Vermittlung</span>
+  <span>24 Stunden erreichbar</span>
+  <span>Festnetz 030</span>
+</div></div>
+
+<header>
+  <img class="bgvid" src="data:image/jpeg;base64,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" alt="" aria-hidden="true"><video class="bgvid vid" id="heroVid" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" data-src="../media/hero-rohrbruch.mp4"></video><button type="button" id="heroToggle" class="vpause" hidden aria-label="Hintergrundvideo pausieren">II</button><div class="veil"></div>
+  <div class="wrap">
+    <div class="eyebrow">24/7 Sanit&auml;r- und Heizungsnotdienst Berlin</div>
+    <h1>Wasserrohrbruch in Berlin?<br>30 Min vor Ort*.</h1>
+    <div class="sub">SHK-Meisterbetrieb mit eigenen Monteuren. Sie erreichen sofort einen Menschen &ndash; kein Callcenter, keine Weiterleitung.</div>
+
+    <div class="meisterkarte" style="margin:18px 0;padding:12px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;max-width:520px"><div style="line-height:1.35"><div style="font-weight:700">Ihr Meister koordiniert den Einsatz</div><div style="font-size:13px;opacity:.8">Sanit&auml;r- und Heizungsbauermeister seit 1987 &middot; 39 Jahre im Beruf</div></div></div>
+<div class="zertleiste" style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px;max-width:680px"><div style="display:flex;align-items:center;gap:11px;padding:10px 14px;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.26);border-radius:12px;line-height:1.25"><span style="flex:0 0 auto"><span style="opacity:.9;display:block"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s5 4.5 5 9a5 5 0 0 1-10 0c0-1.6.6-3 1.4-4.2"/><path d="M12 22a3 3 0 0 0 3-3c0-1.7-3-4-3-4s-3 2.3-3 4a3 3 0 0 0 3 3z"/></svg></span></span><span><span style="display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.65">Eingetragen</span><span style="display:block;font-size:13.5px;font-weight:650">GASAG Installateurverzeichnis</span></span></div><div style="display:flex;align-items:center;gap:11px;padding:10px 14px;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.26);border-radius:12px;line-height:1.25"><span style="flex:0 0 auto"><span style="opacity:.9;display:block"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z"/></svg></span></span><span><span style="display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.65">Eingetragen</span><span style="display:block;font-size:13.5px;font-weight:650">Berliner Wasserbetriebe</span></span></div><div style="display:flex;align-items:center;gap:11px;padding:10px 14px;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.26);border-radius:12px;line-height:1.25"><span style="flex:0 0 auto"><span style="opacity:.9;display:block"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6z"/><path d="M9 12l2 2 4-4"/></svg></span></span><span><span style="display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.65">Mitglied</span><span style="display:block;font-size:13.5px;font-weight:650">Innung SHK Berlin</span></span></div></div>
+<ul class="points"><li>SHK-Meisterbetrieb, Innungsbetrieb der Innung SHK Berlin</li><li>Eigene Monteure &ndash; keine Vermittlung an Subunternehmer</li><li>30 Min vor Ort*, 24 Stunden erreichbar</li><li><b>Anfahrt 0 &euro; &ndash; Sie zahlen nur die Arbeitszeit</b></li><li><b>Schriftlicher Festpreis</b>, bevor wir anfangen</li><li>Stornierung kostenlos, solange der Monteur nicht losgefahren ist</li></ul>
+
+    <a class="callbox" href="tel:+493025559736">
+      <span class="ic">&#9742;</span>
+      <span class="txt">
+        <span class="lbl">Jetzt anrufen &ndash; 24 Stunden</span>
+        <span class="num">030 2555 9736</span>
+        <span class="hint">Sie sprechen direkt mit einem Monteur</span>
+      </span>
+    </a>
+    <a class="wa" href="https://wa.me/493075666759?text=Notfall%3A%20Rohrbruch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15s-.77.96-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.13h-.01c-1.52 0-3.02-.41-4.32-1.18l-.31-.18-3.21.84.86-3.13-.2-.32a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24z"/></svg>WhatsApp &ndash; Foto vom Schaden senden</a>
+
+    <div class="tiles"><div class="tile"><b>30 Min*</b><span>bis wir bei Ihnen sind</span></div><div class="tile"><b>0 &euro;</b><span>Anfahrt &ndash; immer</span></div><div class="tile"><b>24/7</b><span>auch nachts und sonntags</span></div></div>
+  </div>
+</header>
+<div class="sb-hero"><div class="sb-hero-in"><img class="hoch" src="/assets/bilder/sani-monteur-bad.jpg" alt="Sani Heizungsmann – Meisterbetrieb für Sanitär und Heizung in Berlin" fetchpriority="high"><span class="sb-note">Symbolfoto</span></div></div>
+
+
+<section><div class="wrap">
+  <h2>Solange Sie auf uns warten</h2>
+  <p class="lead">Diese f&uuml;nf Dinge k&ouml;nnen Sie sofort selbst tun. Sie begrenzen den Schaden und sparen Zeit, wenn wir da sind.</p>
+  <ol class="steps"><li><b>Haupthahn zudrehen</b><span>Meist im Keller oder im Bad hinter einer Klappe. Wasser abstellen stoppt den Schaden sofort &ndash; das ist der wichtigste Schritt.</span></li><li><b>Strom im betroffenen Bereich abschalten</b><span>Wenn Wasser in die Naehe von Steckdosen, Verteilern oder Elektrogeraeten laeuft: Sicherung raus.</span></li><li><b>Wasser aufnehmen und Moebel hochstellen</b><span>Handtuecher, Eimer, Nasssauger. Moebel und Kartons vom Boden holen.</span></li><li><b>Fotos machen &ndash; vor dem Aufwischen</b><span>Ihre Versicherung braucht Bilder vom Schaden im Originalzustand. Senden Sie uns die Fotos gern per WhatsApp.</span></li><li><b>Nichts wegwerfen</b><span>Beschaedigte Gegenstaende aufheben, bis der Gutachter sie gesehen hat.</span></li></ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Was es kostet</h2>
+  <p class="lead">Die Anfahrt kostet nichts. Sie zahlen nur die Arbeitszeit &ndash; und den Preis h&ouml;ren Sie, bevor wir anfangen. Alle Betr&auml;ge inklusive Mehrwertsteuer.</p>
+  <div class="tabellen-rahmen"><table>
+    <tr><th>Leistung</th><th style="text-align:right">Preis</th></tr>
+    <tr><td>Rohrbruch-Notdienst: Ortung, Freilegen, Abdichten</td><td class="p">ab 250 &euro;</td></tr><tr><td><b>Anfahrt in ganz Berlin</b></td><td class="p"><b>0 &euro;</b></td></tr><tr><td>Monteurstunde Mo&ndash;Fr 7-18 Uhr</td><td class="p">89 &euro;</td></tr><tr><td>Monteurstunde Mo&ndash;Fr 18-22 Uhr</td><td class="p">109 &euro;</td></tr><tr><td>Monteurstunde 22-7 Uhr, Sa, So</td><td class="p">129 &euro;</td></tr><tr><td>Monteurstunde Feiertag</td><td class="p">149 &euro;</td></tr><tr><td>Leckortung mit Messtechnik</td><td class="p">ab 190 &euro;</td></tr><tr><td>Notabdichtung, damit Sie wieder Wasser haben</td><td class="p">ab 120 &euro;</td></tr>
+  </table></div>
+  <p class="note">Die Anfahrt ist in ganz Berlin kostenlos &ndash; auch nachts, am Wochenende und an Feiertagen. Sie zahlen ausschlie&szlig;lich die Arbeitszeit und das verbaute Material. Alle Preise sind Bruttopreise inklusive 19 % Mehrwertsteuer. Der Zuschlag f&uuml;r Abend, Nacht, Wochenende und Feiertag gilt ausschlie&szlig;lich auf die Arbeitszeit, nicht auf die Gesamtrechnung. Angefangene Viertelstunden werden viertelst&uuml;ndlich abgerechnet. Material wird gesondert ausgewiesen. <b>Sie bekommen den verbindlichen Gesamtpreis genannt, bevor gearbeitet wird &ndash; und wir fangen erst nach Ihrer Freigabe an.</b></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Versicherung: Sie duerfen sich Ihre Firma selbst aussuchen</h2>
+  <p>Viele Anrufer glauben, sie muessten den Betrieb nehmen, den die Versicherung nennt. Das stimmt nicht. Sie waehlen den Installateur &ndash; und auch die Trocknungsfirma &ndash; selbst aus. Lassen Sie sich da nicht unter Druck setzen.</p>
+<h3>Was Ihre Versicherung normalerweise uebernimmt</h3>
+<p>Die Gebaeudeversicherung zahlt in der Regel die Suche nach dem Leck, die Reparatur des Rohres und die Trocknung. Die Hausratversicherung kommt fuer beschaedigte Einrichtung auf. Wir schreiben unsere Rechnung so, dass Ihre Versicherung sie ohne Rueckfragen bearbeiten kann: mit Schadensort, Ursache, Leckortungsprotokoll und Fotodokumentation.</p>
+<h3>Was Sie tun sollten</h3>
+<p>Melden Sie den Schaden Ihrer Versicherung noch am selben Tag &ndash; auch wenn noch nicht klar ist, wie gross er ist. Sofortmassnahmen zur Schadensbegrenzung duerfen und sollen Sie vorher durchfuehren lassen; genau dafuer sind wir da.</p>
+  
+</div></section>
+
+<section><div class="wrap">
+  <h2>Daf&uuml;r rufen Sie uns an &ndash; und daf&uuml;r nicht</h2>
+  <p class="lead">Ehrlich gesagt spart Ihnen das Geld: Ein Einsatz, den wir nicht l&ouml;sen k&ouml;nnen, kostet Sie trotzdem die Anfahrt.</p>
+  <div class="two">
+    <div class="card yes"><h4>Das machen wir sofort</h4><ul><li>Wasser laeuft aus Wand, Decke oder Boden</li><li>Feuchter Fleck, der groesser wird</li><li>Wasserzaehler dreht sich, obwohl alles zu ist</li><li>Rohr in Bad, Kueche, Keller oder Steigleitung undicht</li><li>Heizungsrohr verliert Wasser</li><li>Notabdichtung, damit Sie ueber Nacht Wasser haben</li></ul></div>
+    <div class="card no"><h4>Daf&uuml;r sind wir nicht der Richtige</h4><ul><li>Reine Trocknung ohne Rohrschaden (dafuer Trocknungsfirma)</li><li>Gutachten fuer einen Rechtsstreit</li><li>Verstopfte Abfl&uuml;sse, Rohrreinigung und Kanalarbeiten &ndash; das machen wir nicht</li><li>Schaeden, bei denen die Hausverwaltung bereits eine andere Firma beauftragt hat</li></ul></div>
+  </div>
+</div></section>
+
+
+<section><div class="wrap">
+  <h2>Echter Fachbetrieb oder Vermittlungsportal?</h2>
+  <p class="lead">Beides sieht bei Google gleich aus. Der Unterschied f&auml;llt erst auf, wenn jemand vor der T&uuml;r steht.</p>
+  <div class="tabellen-rahmen"><table class="vgl">
+    <tr><th>&nbsp;</th><th>Wir</th><th>Portal</th></tr>
+    <tr><td>Wer kommt</td><td class="j">eigener Monteur</td><td class="n">Subunternehmer</td></tr><tr><td>Wer geht ans Telefon</td><td class="j">unsere Disposition</td><td class="n">Callcenter</td></tr><tr><td>Telefonnummer</td><td class="j">030 Festnetz Berlin</td><td class="n">0800, 0157, 0152</td></tr><tr><td>Impressum</td><td class="j">Berliner Adresse</td><td class="n">oft anderes Bundesland</td></tr><tr><td>Preis</td><td class="j">schriftlich vor Beginn</td><td class="n">&bdquo;ab&ldquo;-Preis, Rest vor Ort</td></tr><tr><td>Anfahrt</td><td class="j">0 &euro;, immer</td><td class="n">&bdquo;heute kostenlos&ldquo;</td></tr><tr><td>Was Sie zahlen</td><td class="j">nur die Arbeitszeit</td><td class="n">Anfahrt und Pauschalen obendrauf</td></tr><tr><td>Zuschlag nachts</td><td class="j">nur auf die Arbeitszeit</td><td class="n">oft auf die Gesamtrechnung</td></tr><tr><td>Rechnung</td><td class="j">mit Steuernummer</td><td class="n">Barzahlung erw&uuml;nscht</td></tr><tr><td>Stornierung</td><td class="j">kostenlos, bis der Monteur losf&auml;hrt</td><td class="n">Anfahrt wird berechnet</td></tr>
+  </table></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>F&uuml;nf Fragen an jeden Notdienst</h2>
+  <div class="quote">Stellen Sie diese f&uuml;nf Fragen <b>jedem</b> Notdienst am Telefon &ndash; auch uns.</div>
+  <ol class="steps">
+    <li><b>Wie hei&szlig;t Ihre Firma im Handelsregister?</b><span>Vermittler weichen aus oder nennen einen anderen Namen als am Telefon.</span></li>
+    <li><b>Ist das eine Festnetznummer aus Berlin?</b><span>030 hei&szlig;t ortsans&auml;ssig. Reine 0157-, 0152- oder 0800-Nummern deuten auf ein bundesweites Callcenter hin.</span></li>
+    <li><b>Was kostet die Anfahrt, und was der Stundensatz &ndash; brutto?</b><span>Eine seri&ouml;se Antwort kommt sofort und ohne Umschweife.</span></li>
+    <li><b>Kommt ein eigener Monteur oder ein Subunternehmer?</b><span>Wir schicken eigene Leute. Immer.</span></li>
+    <li><b>Bekomme ich eine Rechnung mit Steuernummer?</b><span>Barzahlung ohne Rechnung ist das gr&ouml;&szlig;te Warnsignal.</span></li>
+  </ol>
+  <div class="trust">
+    <span>SHK-Meisterbetrieb</span><span>Eingetragen in der Handwerksrolle, Handwerkskammer Berlin</span>
+    <span>Mitglied der Innung SHK Berlin</span><span>Gas-Fachbetrieb, im Installateurverzeichnis eingetragen</span>
+    <span>Eigene Monteure &ndash; keine Vermittlung</span><span>Festpreis nach Diagnose</span>
+    <span>Rechnung mit Umsatzsteuer</span><span>EC- und Kartenzahlung</span><span>Auch f&uuml;r Hausverwaltungen</span>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ihre Rechte</h2>
+  <h3>Preise</h3>
+  <p>Alle genannten Betr&auml;ge sind Endpreise inklusive Mehrwertsteuer. Zuschl&auml;ge gelten nur auf die
+  Arbeitszeit, nie auf die Gesamtrechnung. Vor Arbeitsbeginn nennen wir Ihnen den verbindlichen
+  Gesamtpreis &ndash; ohne Ihre Freigabe passiert nichts.</p>
+  <h3>Widerrufsrecht</h3>
+  <p>Bei einem Vertrag, der bei Ihnen zu Hause geschlossen wird, haben Sie grunds&auml;tzlich 14 Tage
+  Widerrufsrecht. Bei dringenden Reparaturarbeiten, um die Sie uns ausdr&uuml;cklich gebeten haben,
+  d&uuml;rfen wir auf Ihren Wunsch sofort anfangen. Die Widerrufsbelehrung bekommen Sie schriftlich,
+  bevor der Monteur beginnt.</p>
+  <h3>Rechnung</h3>
+  <p>Sie erhalten immer eine Rechnung mit Umsatzsteuer und unserer Steuernummer. Barzahlung ohne
+  Rechnung gibt es bei uns nicht. EC- und Kartenzahlung sind vor Ort m&ouml;glich.</p>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>H&auml;ufige Fragen</h2>
+  <details><summary>Wie schnell sind Sie wirklich da?</summary><p>Meistens sind wir30 Min vor Ort* bei Ihnen. Bei dichtem Verkehr, Baustellen oder gesperrten Strassen kann es auch laenger dauern &ndash; dann sagen wir Ihnen das am Telefon, statt Sie warten zu lassen. Das geht, weil wir eigene Monteure in allen Bezirken haben. Ein Vermittler muss erst jemanden suchen, der Zeit hat.</p></details><details><summary>Was kostet der Einsatz nachts?</summary><p>Die Anfahrt bleibt auch nachts 0 &euro;. Monteurstunde 129 &euro;. Der Zuschlag gilt nur auf die Arbeitszeit. Den Gesamtpreis nennen wir Ihnen verbindlich, bevor gearbeitet wird.</p></details><details><summary>Zahle ich bar?</summary><p>Nein, Sie bekommen eine ordentliche Rechnung mit Umsatzsteuer &ndash; wichtig fuer Ihre Versicherung. EC- und Kartenzahlung vor Ort ist moeglich.</p></details><details><summary>Sind Sie ein Vermittler?</summary><p>Nein. Wir sind ein eingetragener Berliner Betrieb mit eigenen Monteuren, Festnetznummer und vollstaendigem Impressum. Es kommt niemand, den wir nicht kennen.</p></details><details><summary>Ich bin Mieter &ndash; wer zahlt?</summary><p>Bei einem Rohrbruch an der Gebaeudeinstallation zahlt in der Regel der Eigentuemer bzw. die Gebaeudeversicherung. Wichtig: Informieren Sie Ihre Hausverwaltung, bevor Sie beauftragen &ndash; sonst kann die Kostenuebernahme strittig werden. Bei Gefahr im Verzug duerfen Sie Sofortmassnahmen veranlassen.</p></details>
+</div></section>
+
+<section class="closing"><div class="wrap">
+  <h2>Es laeuft gerade Wasser? Dann rufen Sie jetzt an.</h2>
+  <p class="lead">SHK-Meisterbetrieb aus Berlin. Eigene Monteure, keine Vermittlung.</p>
+  <a class="callbox" href="tel:+493025559736" style="max-width:440px;margin:20px auto 0">
+    <span class="ic">&#9742;</span>
+    <span class="txt">
+      <span class="lbl">24 Stunden erreichbar</span>
+      <span class="num">030 2555 9736</span>
+      <span class="hint">Sie sprechen direkt mit einem Monteur</span>
+    </span>
+  </a>
+</div></section>
+
+<footer><div class="wrap">
+  <b>Sani Heizungsmann</b> &middot; Sanit&auml;r, Heizung und Rohrnotdienst Berlin<br>
+  Telefon <a href="tel:+493025559736">030 2555 9736</a> &middot; WhatsApp <a href="https://wa.me/493075666759">030 7566 6759</a><br>
+  <a href="/impressum/">Impressum</a> &middot; <a href="/datenschutz/">Datenschutz</a> &middot; <a href="/agb/">AGB &amp; Widerruf</a>
+  <p class="fine">Preise inkl. gesetzlicher Mehrwertsteuer. Anfahrt und Arbeitszeit werden vor Beginn
+  genannt. Zuschl&auml;ge gelten ausschlie&szlig;lich auf die Arbeitszeit. Bei Auftr&auml;gen au&szlig;erhalb
+  unserer Gesch&auml;ftsr&auml;ume gilt das gesetzliche Widerrufsrecht; auf ausdr&uuml;cklichen
+  Kundenwunsch beginnen wir mit dringenden Reparaturarbeiten vor Fristablauf.</p>
+</div></footer>
+
+<div class="sticky">
+  <a class="c" href="tel:+493025559736">&#9742; 030 2555 9736</a>
+  <a class="w" href="https://wa.me/493075666759?text=Notfall%3A%20Rohrbruch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15s-.77.96-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.13h-.01c-1.52 0-3.02-.41-4.32-1.18l-.31-.18-3.21.84.86-3.13-.2-.32a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24z"/></svg>WhatsApp</a>
+</div>
+<script>
+(function(){var v=document.getElementById('heroVid'),b=document.getElementById('heroToggle');
+if(!v||!v.dataset.src)return;
+var wide=window.matchMedia('(min-width:1000px)').matches;
+var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var c=navigator.connection||{};var slow=c.saveData||/2g/.test(c.effectiveType||'');
+if(!wide||calm||slow)return;
+var s=document.createElement('source');s.src=v.dataset.src;s.type='video/mp4';
+v.appendChild(s);v.load();
+v.play().then(function(){v.classList.add('on');b.hidden=false;}).catch(function(){});
+b.addEventListener('click',function(){var p=v.paused;if(p){v.play();}else{v.pause();}
+b.textContent=p?'II':'▶';b.setAttribute('aria-label',p?'Hintergrundvideo pausieren':'Hintergrundvideo abspielen');});})();
+</script>
+
+<script>
+var _cv=false;function _conv(){if(_cv)return;_cv=true;gtag('event','conversion',{'send_to':'AW-11549929255/Ac3vCKnVp9kcEKfet4Mr','value':1.0,'currency':'EUR'});}
+document.addEventListener('click',function(e){
+  var a=(e.target&&e.target.closest)?e.target.closest('a'):null; if(!a)return;
+  var h=a.getAttribute('href')||'';
+  var fall=document.body.getAttribute('data-fall')||'';
+  if(h.indexOf('tel:')===0){gtag('event','anruf_klick',{nummer:h.replace('tel:',''),fall:fall});_conv();}
+  else if(h.indexOf('wa.me')>-1||h.indexOf('whatsapp')>-1){gtag('event','whatsapp_klick',{fall:fall});_conv();}
+  else if(h.indexOf('mailto:')===0){gtag('event','email_klick',{fall:fall});}
+});
+// Scroll-Tiefe 50% als Engagement-Signal
+var _s50=false;window.addEventListener('scroll',function(){if(_s50)return;
+ var p=(window.scrollY+window.innerHeight)/document.body.scrollHeight;
+ if(p>0.5){_s50=true;gtag('event','scroll_50',{fall:document.body.getAttribute('data-fall')||''});}});
+</script>
+
+<p class="zeit-hinweis" style="font-size:12px;line-height:1.5;opacity:.75;margin:20px auto;max-width:720px;padding:0 20px">* In der Regel dauert es 30 Min, bis wir vor Ort sind. Stau, Verkehr, Baustellen und anderes k&ouml;nnen diese Zeit beeinflussen.</p>
+</body></html>
