@@ -46,7 +46,7 @@ var CALC={
  when:[['jetzt','Notfall, jetzt'],['woche','Diese Woche'],['egal','Wann es passt']],
  P:{
   not:['ab','149 €','An- und Abfahrt wie Arbeitszeit. Mo–Fr ab 18 Uhr +50 %, Wochenende und Feiertage +100 %.'],
-  tw:['ab','189 €','Reinigung, Einstellung, Abgasmessung und Wartungsprotokoll. Material, falls nötig, zusätzlich.'],
+  tw:['ab','189 €','Reinigung, Einstellung, Abgasmessung und Wartungsprotokoll. Material nur bei Bedarf, Preis immer vorab.'],
   dle:['ab','380 €','Montage und Prüfung am vorhandenen Anschluss, bis 60 Min. Arbeitszeit. Gerät extra, An- und Abfahrt wie Arbeitszeit. Gesamtpreis vor Arbeitsbeginn.'],
   bk:['ab','250 €','Reinigen, Anode und Sicherheitsventil prüfen.'],
   bt:['ab','700 €','Nur Montage, Gerät extra. Das Gerät richtet sich nach Größe, Sie bekommen vorher ein Angebot.'],

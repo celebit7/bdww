@@ -26,7 +26,7 @@ SVC = [  # slug, kurz, kicker, h1, lead, preise, foto, text1, text2, liste, faq,
   'Unsere Installateur- und Heizungsbauermeister reparieren und warten Gasthermen und Kombithermen aller gängigen Hersteller. Sie sprechen direkt mit dem Betrieb, der auch zu Ihnen kommt, und erfahren den Preis vor Arbeitsbeginn.',
   'Eine jährliche Thermenwartung spart Gas, verhindert Ausfälle im Winter und sichert die Herstellergarantie. Sie bekommen ein Wartungsprotokoll, das Sie auch für Vermieter, Hausverwaltung oder Versicherung nutzen können.',
   ['Thermen-Notdienst rund um die Uhr','Fehlercodes und Störungen beheben','Thermenwartung mit Abgasmessung','Wasserdruck einstellen und nachfüllen','Zündung, Brenner und Pumpe reparieren','Ausdehnungsgefäß prüfen und tauschen','Thermentausch mit Angebot','Protokoll für Vermieter und Hausverwaltung'],
-  [('Was kostet eine Thermenwartung in Berlin?','Die Thermenwartung gibt es ab 189 € inklusive Protokoll, zzgl. Material, falls nötig. Den Gesamtpreis nennen wir vor Arbeitsbeginn.'),
+  [('Was kostet eine Thermenwartung in Berlin?','Die Thermenwartung gibt es ab 189 € inklusive Protokoll. Braucht es Material, nennen wir Ihnen den Preis vorher. Sie zahlen nichts, was nicht abgesprochen ist. Den Gesamtpreis nennen wir vor Arbeitsbeginn.'),
    ('Was kostet der Thermen-Notdienst?','Ab 149 €. An- und Abfahrt berechnen wir wie Arbeitszeit. Mo–Fr ab 18 Uhr kommen 50 % dazu, am Wochenende sowie an Sonn- und Feiertagen 100 %.'),
    ('Wer zahlt die Thermenwartung in der Mietwohnung?','Das regelt der Mietvertrag. Ist sie vereinbart, kann der Vermieter die Wartung als Betriebskosten umlegen. Den Auftrag erteilt in der Regel der Vermieter oder die Hausverwaltung.')],
   'Gastherme Berlin: Notdienst, Reparatur, Wartung','Reparatur ab 250 €'),
@@ -200,7 +200,7 @@ TRUST = '''<section class="band dark"><div class="wrap">
 PRICE_BLOCK = '''<section class="band mist" id="preise"><div class="wrap split">
 <div><p class="kick">Preisgarantie</p><h2>Sie kennen den Preis, bevor wir anfangen</h2>
 <p class="lead" style="margin-top:14px">Ab-Preise sind Mindestpreise für den beschriebenen Umfang. Alles darüber rechnen wir nach tatsächlicher Arbeitszeit ab und nennen Ihnen den Gesamtpreis vor Arbeitsbeginn. Wird es teurer, fragen wir vorher.</p>
-<ul class="ticks"><li>Thermen- und Heizungsnotdienst ab 149 €</li><li>Thermenwartung ab 189 € zzgl. Material</li><li>Durchlauferhitzer tauschen ab 380 €</li><li>Boiler entkalken ab 250 €, tauschen ab 700 € (nur Montage)</li><li>Öfen und Nachtspeicher: Preis auf Anfrage, je nach Modell ab 399 €</li></ul>
+<ul class="ticks"><li>Thermen- und Heizungsnotdienst ab 149 €</li><li>Thermenwartung ab 189 €</li><li>Durchlauferhitzer tauschen ab 380 €</li><li>Boiler entkalken ab 250 €, tauschen ab 700 € (nur Montage)</li><li>Öfen und Nachtspeicher: Preis auf Anfrage, je nach Modell ab 399 €</li></ul>
 <p style="font-size:15px;color:var(--mut);margin-top:16px">Alle Preise inkl. 19 % MwSt. An- und Abfahrt berechnen wir wie Arbeitszeit. Außerhalb der regulären Zeiten kommen Zuschläge dazu. Geräte und Material extra.</p><div class="rates"><h3>Stundensätze und Zuschläge</h3><table><tr><th></th><th>netto</th><th>inkl. 19 % MwSt.</th></tr><tr><td>Monteur</td><td>89,00 €</td><td>105,91 €</td></tr><tr><td>Meister</td><td>159,00 €</td><td>189,21 €</td></tr><tr><td>Ingenieur</td><td>189,00 €</td><td>224,91 €</td></tr></table><p>Pro Person und Stunde. Reguläre Zeiten: Mo–Fr 7–18 Uhr. An- und Abfahrt berechnen wir wie Arbeitszeit.</p><ul><li>Mo–Fr ab 18 Uhr: +50 %</li><li>Samstag, Sonntag und Feiertage: +100 %</li></ul></div></div>
 <div class="bill desk"><span class="stamp">Musterrechnung</span><h3 style="margin-bottom:10px">Durchlauferhitzer tauschen</h3><table>
 <tr><td>Montage und Prüfung am vorhandenen Anschluss (bis 60 Min.)</td><td>319,33 €</td></tr><tr><td>Netto</td><td>319,33 €</td></tr><tr><td>19 % MwSt.</td><td>60,67 €</td></tr><tr class="sum"><td>Gesamt ab</td><td>380,00 €</td></tr></table>
@@ -218,7 +218,7 @@ def build():
     out = {}
     # Startseite
     cards = ''.join(f'<a class="card" href="/{s[0]}">{card_ph(s[0], s[6], s[1])}<div class="in"><h3>{s[1]}</h3><p>{s[2]}</p><span class="pr">{s[12]}</span></div></a>' for s in SVC)
-    home_faq = [('Was kostet eine Thermenwartung?','Ab 189 € inklusive Protokoll, zzgl. Material, falls nötig.'),
+    home_faq = [('Was kostet eine Thermenwartung?','Ab 189 € inklusive Protokoll. Material nur bei Bedarf und immer mit Preis vorab.'),
         ('Meine Therme zeigt einen Fehlercode. Was tun?','Code im <a href="/fehlercode">Fehlercode-Finder</a> eingeben oder ein Foto per WhatsApp schicken. Wir sagen Ihnen kostenlos, was los ist.'),
         ('Dürfen Sie Durchlauferhitzer anschließen?','Ja. Als eingetragener Elektro-Meisterbetrieb schließen wir Starkstromgeräte an und prüfen Leitung und Absicherung.'),
         ETA_FAQ]
@@ -287,9 +287,9 @@ def build():
         out[slug] = page(slug, title, lead, body, schema=[BUSINESS, faq_schema(fq)])
 
     # Wartung
-    wfaq = [('Was kostet eine Thermenwartung?','Die Thermenwartung gibt es ab 189 € inklusive Protokoll, zzgl. Material, falls nötig.'),('Wie oft sollte gewartet werden?','Thermen und Heizungen einmal im Jahr, Boiler je nach Wasserhärte alle ein bis zwei Jahre.'),('Bieten Sie Wartungsverträge für Hausverwaltungen an?','Ja. Für alle Objekte zu festen Preisen, mit Protokollen pro Objekt und Wohnung.')]
+    wfaq = [('Was kostet eine Thermenwartung?','Die Thermenwartung gibt es ab 189 € inklusive Protokoll. Braucht es Material, nennen wir Ihnen den Preis vorher. Sie zahlen nichts, was nicht abgesprochen ist.'),('Wie oft sollte gewartet werden?','Thermen und Heizungen einmal im Jahr, Boiler je nach Wasserhärte alle ein bis zwei Jahre.'),('Bieten Sie Wartungsverträge für Hausverwaltungen an?','Ja. Für alle Objekte zu festen Preisen, mit Protokollen pro Objekt und Wohnung.')]
     body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Wartung und Prüfung</p><h1>Thermenwartung in Berlin</h1><p class="lead">Regelmäßig gewartet heißt: weniger Ausfälle, sichere Anlagen und alle Nachweise griffbereit. Für Privatkunden, Hausverwaltungen und Gewerbe.</p>
-<div class="btns"><a class="btn btn-fire" href="/termin?thema=Wartung">Wartung buchen</a></div><ul class="pills"><li>Thermenwartung ab 189 € zzgl. Material</li><li>Boiler entkalken ab 250 €</li><li>Berlin und Umland</li><li>Termine auch an Feiertagen</li></ul></div>{ph('technikraum','Wartung')}</div></section>
+<div class="btns"><a class="btn btn-fire" href="/termin?thema=Wartung">Wartung buchen</a></div><ul class="pills"><li>Thermenwartung ab 189 €</li><li>Alle Preise vorab abgesprochen</li><li>Boiler entkalken ab 250 €</li><li>Berlin und Umland</li><li>Termine auch an Feiertagen</li></ul></div>{ph('technikraum','Wartung')}</div></section>
 <section class="band"><div class="wrap"><div class="head"><div><p class="kick">Leistungen</p><h2>Was wir regelmäßig für Sie prüfen</h2></div><p>Alle Preise inkl. 19 % MwSt.</p></div>
 <div class="tools"><div class="tool"><h3>Thermenwartung</h3><p>Gastherme reinigen, Brenner und Zündung einstellen, Abgas und Dichtheit prüfen, Wartungsprotokoll. Einmal im Jahr, am besten vor dem Winter.</p></div>
 <div class="tool"><h3>Heizungswartung</h3><p>Gas-, Öl- und Brennwertheizungen: Reinigung, Einstellung, Sicherheitsprüfung und Protokoll.</p></div>
@@ -452,7 +452,7 @@ def build():
 <div class="btns" style="margin-top:20px"><a class="btn btn-fire" href="{TEL}">Jetzt anrufen</a><a class="btn btn-line" href="/#calc">Richtpreis berechnen</a></div></div></div></section>
 <section class="band"><div class="wrap" style="max-width:820px">
 <h2>Thermen, Boiler und Durchlauferhitzer in {name}</h2><p>In {name} finden wir oft {typ}. Wir reparieren und warten Gasthermen aller gängigen Marken, entkalken und tauschen Boiler und schließen Durchlauferhitzer als eingetragener Elektro-Meisterbetrieb an.</p>
-<ul class="ticks"><li>Thermen- und Heizungsnotdienst ab 149 €</li><li>Thermenwartung ab 189 € zzgl. Material</li><li>Durchlauferhitzer tauschen ab 380 €</li><li>Boiler entkalken ab 250 €</li></ul>
+<ul class="ticks"><li>Thermen- und Heizungsnotdienst ab 149 €</li><li>Thermenwartung ab 189 €</li><li>Durchlauferhitzer tauschen ab 380 €</li><li>Boiler entkalken ab 250 €</li></ul>
 <h2>So läuft es ab</h2><p>Sie rufen an oder schicken ein Foto per WhatsApp. Wir nennen Ihnen den Preis vor Arbeitsbeginn, kommen nach {name} und schicken Rechnung, Fotos und Protokoll digital.</p>
 <h2>Häufige Fragen</h2>{faq(q)}</div></section>{CTA}'''
         out[sl] = page(sl, f'Thermen-Notdienst {name}: Gastherme, Boiler, Durchlauferhitzer', f'Thermen-Notdienst in Berlin-{name}: Gastherme, Boiler und Durchlauferhitzer vom Meisterbetrieb. Preis vor Arbeitsbeginn, ab 30 Min. vor Ort.', body, schema=[BUSINESS, faq_schema(q)])
