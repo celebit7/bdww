@@ -122,7 +122,7 @@ def page(path, title, desc, body, active='', noindex=False, schema=None):
 <div class="ff-btn"><button class="btn btn-fire" type="submit">Code prüfen</button><a class="btn btn-wa" id="fcf-w" href="{WA}">Per WhatsApp an uns</a><button class="btn btn-line" type="button" id="fcf-x">Ich weiß es nicht</button></div>
 <p class="ff-r" aria-live="polite">Marke wählen, Code eintippen, Bedeutung sehen. Oder direkt per WhatsApp an {WAH} senden.</p>
 </form></div><div class="wrap">
-<div><a class="logo" href="/" style="color:#fff">{LOGO}<span>Thermendienst</span></a><p style="margin-top:12px">Thermendienst ist eine Marke der {FIRMA}, {ADR}. Meisterbetrieb für Heizung, Sanitär und Elektro. Standort: {STANDORT}. Berlin, alle 12 Bezirke.</p></div>
+<div><a class="logo" href="/" style="color:#fff">{LOGO}<span>Thermendienst</span></a><p style="margin-top:12px">Thermendienst ist eine Marke der {FIRMA}, {ADR}. Meisterbetrieb für Heizung, Sanitär und Elektro. Standort: {STANDORT}. Berlin, alle 12 Bezirke und Umland. Termine auch an Feiertagen.</p></div>
 <div><h3>Leistungen</h3>{svc_links}<a href="/wartung">Wartung</a><a href="/hausverwaltungen">Hausverwaltungen</a></div>
 <div><h3>Service</h3><a href="/fehlercode">Fehlercode-Finder</a><a href="/termin">Termin buchen</a><a href="/status">Auftrag verfolgen</a><a href="/preise">Preise</a><a href="/fragen">Häufige Fragen</a></div>
 <div><h3>Kontakt</h3><a href="{TEL}">{TELH}</a><a href="{WA}">WhatsApp {WAH}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="/kontakt">Anfrage senden</a></div>
@@ -289,7 +289,7 @@ def build():
     # Wartung
     wfaq = [('Was kostet eine Thermenwartung?','Die Thermenwartung gibt es ab 189 € inklusive Protokoll.'),('Wie oft sollte gewartet werden?','Thermen und Heizungen einmal im Jahr, Boiler je nach Wasserhärte alle ein bis zwei Jahre.'),('Bieten Sie Wartungsverträge für Hausverwaltungen an?','Ja. Für alle Objekte zu festen Preisen, mit Protokollen pro Objekt und Wohnung.')]
     body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Wartung und Prüfung</p><h1>Thermenwartung in Berlin</h1><p class="lead">Regelmäßig gewartet heißt: weniger Ausfälle, sichere Anlagen und alle Nachweise griffbereit. Für Privatkunden, Hausverwaltungen und Gewerbe.</p>
-<div class="btns"><a class="btn btn-fire" href="/termin?thema=Wartung">Wartung buchen</a></div><ul class="pills"><li>Thermenwartung ab 189 €</li><li>Boiler entkalken ab 250 €</li></ul></div>{ph('technikraum','Wartung')}</div></section>
+<div class="btns"><a class="btn btn-fire" href="/termin?thema=Wartung">Wartung buchen</a></div><ul class="pills"><li>Thermenwartung ab 189 €</li><li>Boiler entkalken ab 250 €</li><li>Berlin und Umland</li><li>Termine auch an Feiertagen</li></ul></div>{ph('technikraum','Wartung')}</div></section>
 <section class="band"><div class="wrap"><div class="head"><div><p class="kick">Leistungen</p><h2>Was wir regelmäßig für Sie prüfen</h2></div><p>Alle Preise inkl. 19 % MwSt.</p></div>
 <div class="tools"><div class="tool"><h3>Thermenwartung</h3><p>Gastherme reinigen, Brenner und Zündung einstellen, Abgas und Dichtheit prüfen, Wartungsprotokoll. Einmal im Jahr, am besten vor dem Winter.</p></div>
 <div class="tool"><h3>Heizungswartung</h3><p>Gas-, Öl- und Brennwertheizungen: Reinigung, Einstellung, Sicherheitsprüfung und Protokoll.</p></div>
@@ -457,7 +457,7 @@ def build():
 <h2>Häufige Fragen</h2>{faq(q)}</div></section>{CTA}'''
         out[sl] = page(sl, f'Thermen-Notdienst {name}: Gastherme, Boiler, Durchlauferhitzer', f'Thermen-Notdienst in Berlin-{name}: Gastherme, Boiler und Durchlauferhitzer vom Meisterbetrieb. Preis vor Arbeitsbeginn, ab 30 Min. vor Ort.', body, schema=[BUSINESS, faq_schema(q)])
     bez_html = '<section class="band"><div class="wrap"><p class="kick">Einsatzgebiet</p><h2>In allen 12 Bezirken</h2><div class="areas">' + ''.join(f'<a href="/{sl}">{n}</a>' for sl,n in bl) + '</div></div></section>'
-    out['einsatzgebiet'] = page('einsatzgebiet','Einsatzgebiet: alle 12 Berliner Bezirke','Thermen-Notdienst in allen 12 Berliner Bezirken, ab 30 Min. vor Ort.', '<section class="ph-head"><div class="wrap"><div><p class="kick">Einsatzgebiet</p><h1>Ganz Berlin, alle 12 Bezirke</h1><p class="lead">Im Notfall ab 30 Minuten vor Ort. Wählen Sie Ihren Bezirk.</p></div></div></section>' + bez_html.replace('<p class="kick">Einsatzgebiet</p><h2>In allen 12 Bezirken</h2>','') + CTA)
+    out['einsatzgebiet'] = page('einsatzgebiet','Einsatzgebiet: Berlin und Umland','Thermen-Notdienst in allen 12 Berliner Bezirken und im Umland. In Berlin ab 30 Min. vor Ort.', '<section class="ph-head"><div class="wrap"><div><p class="kick">Einsatzgebiet</p><h1>Ganz Berlin und Umland</h1><p class="lead">Alle 12 Bezirke und das Berliner Umland. In Berlin im Notfall ab 30 Minuten vor Ort, Termine auch an Feiertagen. Wählen Sie Ihren Bezirk.</p></div></div></section>' + bez_html.replace('<p class="kick">Einsatzgebiet</p><h2>In allen 12 Bezirken</h2>','') + CTA)
 
     for k, v in out.items():
         with open(os.path.join(ROOT, k + '.html'), 'w', encoding='utf-8') as f:
