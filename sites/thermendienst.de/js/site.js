@@ -25,7 +25,7 @@ function send(form,extra,done){
   .then(function(r){return r.json()}).then(function(j){
     if(!j.ok)throw new Error(j.error||'Fehler');
     out.className='msg ok';
-    try{window.dispatchEvent(new CustomEvent('td:anfrage'))}catch(x){}
+    var th=form.querySelector('[name=thema]');if(!(th&&/K\u00fcndigung/.test(th.value)))try{window.dispatchEvent(new CustomEvent('td:anfrage'))}catch(x){}
     out.innerHTML=done?done(j):('Danke! Wir melden uns schnellstmöglich.'+(j.code?'<br>Ihr Auftragscode: <span class="code">'+esc(j.code)+'</span><br><a href="/status?code='+esc(j.code)+'">Status live verfolgen</a>':''));
     form.reset();
   }).catch(function(e){out.className='msg err';out.innerHTML='Das hat nicht geklappt ('+esc(e.message)+'). Bitte rufen Sie an: <a href="'+TEL+'">030 8269 0221</a>'})
@@ -46,7 +46,7 @@ var CALC={
  when:[['jetzt','Notfall, jetzt'],['woche','Diese Woche'],['egal','Wann es passt']],
  P:{
   not:['ab','149 €','An- und Abfahrt wie Arbeitszeit. Mo–Fr ab 18 Uhr +50 %, Wochenende und Feiertage +100 %.'],
-  tw:['ab','129 €','Reinigung, Einstellung, Abgasmessung und Wartungsprotokoll.'],
+  tw:['ab','189 €','Reinigung, Einstellung, Abgasmessung und Wartungsprotokoll.'],
   dle:['ab','380 €','Montage und Prüfung am vorhandenen Anschluss, bis 60 Min. Arbeitszeit. Gerät extra, An- und Abfahrt wie Arbeitszeit. Gesamtpreis vor Arbeitsbeginn.'],
   bk:['ab','250 €','Reinigen, Anode und Sicherheitsventil prüfen.'],
   bt:['ab','700 €','Nur Montage, Gerät extra. Das Gerät richtet sich nach Größe, Sie bekommen vorher ein Angebot.'],
