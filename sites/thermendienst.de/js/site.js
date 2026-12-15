@@ -25,6 +25,7 @@ function send(form,extra,done){
   .then(function(r){return r.json()}).then(function(j){
     if(!j.ok)throw new Error(j.error||'Fehler');
     out.className='msg ok';
+    try{window.dispatchEvent(new CustomEvent('td:anfrage'))}catch(x){}
     out.innerHTML=done?done(j):('Danke! Wir melden uns schnellstmöglich.'+(j.code?'<br>Ihr Auftragscode: <span class="code">'+esc(j.code)+'</span><br><a href="/status?code='+esc(j.code)+'">Status live verfolgen</a>':''));
     form.reset();
   }).catch(function(e){out.className='msg err';out.innerHTML='Das hat nicht geklappt ('+esc(e.message)+'). Bitte rufen Sie an: <a href="'+TEL+'">030 8269 0221</a>'})

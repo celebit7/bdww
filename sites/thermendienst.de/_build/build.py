@@ -90,7 +90,7 @@ def card_ph(slug, img, alt=''):
     return f'<div class="ph"><img src="{m[0]}" alt="{html.escape(alt)}" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="{m[1]}"></video></div>'
 
 import hashlib as _h
-VER = _h.md5((open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','css','site.css'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','js','site.js'),'rb').read())).hexdigest()[:8]
+VER = _h.md5((open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','css','site.css'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','js','site.js'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','js','consent.js'),'rb').read())).hexdigest()[:8]
 
 def page(path, title, desc, body, active='', noindex=False, schema=None):
     nav = [('/#leistungen','Leistungen'),('/preise','Preise'),('/fehlercode','Fehlercode'),('/termin','Termin')]
@@ -130,6 +130,7 @@ def page(path, title, desc, body, active='', noindex=False, schema=None):
 </div></footer>
 <nav class="bar" aria-label="Schnellkontakt"><a class="c" href="{TEL}">Anrufen<small>24/7 Sofortdienst</small></a><a class="w" href="{WA}">WhatsApp<small>Foto senden</small></a><a href="/termin">Termin<small>online buchen</small></a></nav>
 <script src="/js/site.js?v={VER}" defer></script>
+<script src="/js/consent.js?v={VER}" defer></script>
 </body></html>
 '''
 
@@ -391,7 +392,7 @@ def build():
 <h2>Hosting und Aufruf der Website</h2><p>Die Website liegt bei der ALL-INKL.COM – Neue Medien Münnich, Friedersdorf (Deutschland). Beim Aufruf speichert der Server technisch notwendige Daten wie IP-Adresse, Datum, Uhrzeit und aufgerufene Seite, um die Website sicher und stabil bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden nach spätestens 14 Tagen gelöscht. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung.</p>
 <h2>Schriftarten</h2><p>Die Schriftarten werden von unserem eigenen Server geladen. Es findet keine Verbindung zu Google oder anderen Anbietern statt.</p>
 <h2>Anfrage, Termin, Wartungs-Abo, Telefon, E-Mail und WhatsApp</h2><p>Wenn Sie uns kontaktieren, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu bearbeiten und den Auftrag durchzuführen (Art. 6 Abs. 1 lit. b DSGVO). Anfragen aus den Formularen speichern wir mit einem Auftragscode auf unserem Server und senden sie per E-Mail an unseren Betrieb. Zur Auftragsplanung nutzen wir unser Auftragssystem (Celebit). Über den Auftragscode sind nur Status, Termin, Vorname des Monteurs und ungefähre Ankunftszeit abrufbar, keine Namen oder Adressen. WhatsApp-Nachrichten an 030 7566 6759 empfangen wir über den Dienst Twilio (Twilio Inc., USA) und verteilen sie über Make (Celonis SE) an unser Team. Die Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework bzw. von EU-Standardvertragsklauseln. Bei WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp. Wir löschen die Daten, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungsfristen bestehen.</p>
-<h2>Cookies und Analyse</h2><p>Diese Website setzt derzeit keine Cookies und keine Analyse-Werkzeuge ein.</p>
+<h2 id="cookies">Cookies und Google Ads</h2><p>Google Ads Conversion-Messung (nur mit Einwilligung): Wenn Sie im Hinweisfenster „Akzeptieren“ wählen, laden wir das Google-Tag der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Damit messen wir, ob ein Anruf-Klick, ein WhatsApp-Klick oder eine Anfrage über unsere Google-Werbung zustande kam. Dabei werden Cookies gesetzt und u. a. IP-Adresse, Geräte- und Browserdaten, Zeitpunkt und aufgerufene Seiten an Google übermittelt, ggf. auch in die USA (EU-US Data Privacy Framework). Personalisierte Werbung schalten wir darüber nicht. Rechtsgrundlage: Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ohne Einwilligung wird das Google-Tag nicht geladen. Ihre Wahl speichern wir in Ihrem Browser (localStorage), damit das Fenster nicht erneut erscheint. Sie können die Einwilligung jederzeit widerrufen: <a href="#cookies" onclick="window.tdCookies&amp;&amp;tdCookies();return false">Cookie-Einstellungen öffnen</a>. Datenschutzhinweise von Google: policies.google.com/privacy.</p><p>Darüber hinaus setzt diese Website keine Cookies und keine Analyse-Werkzeuge ein.</p>
 <h2>Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem können Sie sich bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit beschweren.</p>''')
     legal('agb','Allgemeine Geschäftsbedingungen', f'''<p>Stand: Dezember 2026. Anbieter: {FIRMA}, {ADR} („wir“).</p>
 <h2>1. Geltung</h2><p>Diese AGB gelten für Reparatur-, Wartungs- und Montageaufträge sowie für das Wartungs-Abo, die über diese Website, telefonisch oder per WhatsApp vereinbart werden.</p>
