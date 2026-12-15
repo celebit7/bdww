@@ -11,6 +11,9 @@ FIRMA = 'BeDeWo Plus UG (haftungsbeschränkt)'
 ANSCHRIFT = ADR = 'Landhausstraße 31, 10717 Berlin'
 STANDORT = 'Frankfurter Allee 65, 10247 Berlin'
 MEISTERBETRIEB = 'BeDeWo Plus UG (haftungsbeschränkt)'
+AKTION_ENDE = '2026-12-20T23:59:59+01:00'  # Aktion: Wartung Festpreis 189 € inkl. Anfahrt 0 € (Berlin)
+PROMO = ('<div class="promo" data-end="' + AKTION_ENDE + '" hidden><div class="wrap"><span class="promo-t"><b>Aktion bis 20.12.:</b> Thermenwartung zum <b>Festpreis 189 €</b> – Anfahrt in Berlin <b>0 €</b></span>'
+         '<span class="promo-c" aria-live="off">noch <b data-cd>–</b></span><a class="promo-b" href="/termin?thema=Wartung">Jetzt buchen</a></div></div>')
 HERO = '/assets/img/meister.webp'  # altes Meister-Foto (Reserve)
 CDN = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3II3RdI5ZSCDxpVX8duKBt7O8ln/'
 CREW_AKTION = CDN + 'b74b4591-d698-4bb0-8c03-b1ed6cbae50f.mp4'  # 3 Monteure: Kick + Speicher
@@ -107,7 +110,7 @@ def page(path, title, desc, body, active='', noindex=False, schema=None):
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/site.css?v={VER}">{sch}
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/">{LOGO}<span>Thermendienst<small>Meisterbetrieb · Berlin</small></span></a>
-<nav class="nav">{navh}</nav><a class="hcall" href="{TEL}">{TELH}</a><button class="menu" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div></header>
+<nav class="nav">{navh}</nav><a class="hcall" href="{TEL}">{TELH}</a><button class="menu" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div>{PROMO}</header>
 <div class="drawer" id="drawer" hidden><div class="dr-in" role="dialog" aria-label="Menü"><button class="dr-x" aria-label="Menü schließen">×</button>
 <div class="dr-g"><h3>Leistungen</h3>{svc_links}<a href="/wartung">Wartung</a><a href="/hausverwaltungen">Hausverwaltungen</a></div>
 <div class="dr-g"><h3>Online erledigen</h3><a href="/fehlercode">Fehlercode-Finder</a><a href="/foto-diagnose">Foto-Diagnose</a><a href="/termin">Termin buchen</a><a href="/status">Auftrag verfolgen</a></div>
@@ -289,7 +292,7 @@ def build():
     # Wartung
     wfaq = [('Was kostet eine Thermenwartung?','Die Thermenwartung gibt es ab 189 € inklusive Protokoll. Braucht es Material, nennen wir Ihnen den Preis vorher. Sie zahlen nichts, was nicht abgesprochen ist.'),('Wie oft sollte gewartet werden?','Thermen und Heizungen einmal im Jahr, Boiler je nach Wasserhärte alle ein bis zwei Jahre.'),('Bieten Sie Wartungsverträge für Hausverwaltungen an?','Ja. Für alle Objekte zu festen Preisen, mit Protokollen pro Objekt und Wohnung.')]
     body = f'''<section class="ph-head"><div class="wrap"><div><p class="kick">Wartung und Prüfung</p><h1>Thermenwartung in Berlin</h1><p class="lead">Regelmäßig gewartet heißt: weniger Ausfälle, sichere Anlagen und alle Nachweise griffbereit. Für Privatkunden, Hausverwaltungen und Gewerbe.</p>
-<div class="btns"><a class="btn btn-fire" href="/termin?thema=Wartung">Wartung buchen</a></div><ul class="pills"><li>Thermenwartung ab 189 €</li><li>Alle Preise vorab abgesprochen</li><li>Boiler entkalken ab 250 €</li><li>Berlin und Umland</li><li>Termine auch an Feiertagen</li></ul></div>{ph('technikraum','Wartung')}</div></section>
+<div class="btns"><a class="btn btn-fire" href="/termin?thema=Wartung">Wartung buchen</a></div><div class="promo-box" data-end="{AKTION_ENDE}" hidden><p class="promo-k">Aktion bis 20. Dezember</p><p class="promo-h">Festpreis 189 € – Anfahrt in Berlin 0 €</p><p class="promo-cd">Endet in <b data-cd>–</b></p><p class="promo-f">Gilt für Thermenwartungen in Berlin, die bis 20.12.2026, 23:59 Uhr gebucht werden. Material und Reparaturen nur bei Bedarf und mit Preis vorab. Sofortdienst (innerhalb von 24 Stunden) und Wunschtermine abends, am Wochenende oder an Feiertagen wie in den <a href="/agb">AGB</a>.</p></div><ul class="pills"><li>Thermenwartung ab 189 €</li><li>Alle Preise vorab abgesprochen</li><li>Boiler entkalken ab 250 €</li><li>Berlin und Umland</li><li>Termine auch an Feiertagen</li></ul></div>{ph('technikraum','Wartung')}</div></section>
 <section class="band"><div class="wrap"><div class="head"><div><p class="kick">Leistungen</p><h2>Was wir regelmäßig für Sie prüfen</h2></div><p>Alle Preise inkl. 19 % MwSt.</p></div>
 <div class="tools"><div class="tool"><h3>Thermenwartung</h3><p>Gastherme reinigen, Brenner und Zündung einstellen, Abgas und Dichtheit prüfen, Wartungsprotokoll. Einmal im Jahr, am besten vor dem Winter.</p></div>
 <div class="tool"><h3>Heizungswartung</h3><p>Gas-, Öl- und Brennwertheizungen: Reinigung, Einstellung, Sicherheitsprüfung und Protokoll.</p></div>
