@@ -9,8 +9,11 @@
     gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied',analytics_storage:'denied'});
     var s=document.createElement('script'); s.async=1; s.src='https://www.googletagmanager.com/gtag/js?id='+ID; document.head.appendChild(s);
     gtag('js',new Date()); gtag('config',ID);
-    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]'); if(a)gtag('event','hp_anruf_klick',{send_to:ID});},true);
-    if(/danke\.html/.test(location.pathname))gtag('event','hp_anfrage',{send_to:ID});
+    /* 18.12.2026: echte Conversion mit Label (wie auf den Sani-Seiten) – vorher eigener Ereignisname, den Google Ads nicht gezaehlt hat */
+    var CONV=ID+'/Ac3vCKnVp9kcEKfet4Mr', cv=false;
+    function conv(){if(cv)return; cv=true; gtag('event','conversion',{send_to:CONV,value:1.0,currency:'EUR'});}
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href*="wa.me"]'); if(a)conv();},true);
+    if(/danke\.html/.test(location.pathname))conv();
   }
   function banner(){
     var d=document.createElement('div'); d.id='cb';
