@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="de" data-theme="default-dark" style="color-scheme:dark"><head><script>window.__hfAuthOrigin="https://auth.higgsfield.app";// Notifications only: browser permissions and iframe policies enforce access.
+(function () {
+  try {
+    if (window.__hfAccessPatched || window.parent === window) return;
+    window.__hfAccessPatched = true;
+    var viewerOrigin = null;
+    var pending = [];
+    var reported = {};
+    function flush() {
+      if (!viewerOrigin || !pending.length) return;
+      window.parent.postMessage({
+        source: "hf-app-permissions",
+        type: "permission-request",
+        capabilities: pending.slice()
+      }, viewerOrigin);
+      pending = [];
+    }
+    function report(capabilities) {
+      capabilities.forEach(function (capability) {
+        if (!reported[capability]) {
+          reported[capability] = true;
+          pending.push(capability);
+        }
+      });
+      flush();
+    }
+    window.addEventListener("message", function (event) {
+      if (event.source !== window.parent || !/^https?:\/\//.test(event.origin)) return;
+      if (!event.data || event.data.source !== "hf-app-permissions" || event.data.type !== "init") return;
+      viewerOrigin = event.origin;
+      try { flush(); } catch (error) { /* Delivery is best-effort. */ }
+    });
+    function wrap(owner, method, capabilities) {
+      // One unavailable or read-only API must not prevent other wrappers installing.
+      try {
+        if (!owner || typeof owner[method] !== "function") return;
+        var original = owner[method];
+        owner[method] = function () {
+          try {
+            report(typeof capabilities === "function" ? capabilities(arguments) : capabilities);
+          } catch (error) { /* Preserve native results even if reporting fails. */ }
+          return original.apply(this, arguments);
+        };
+      } catch (error) { /* Some browsers expose non-writable methods. */ }
+    }
+    function mediaCapabilities(args) {
+      var constraints = args[0];
+      var capabilities = [];
+      if (constraints && constraints.video) capabilities.push("camera");
+      if (constraints && constraints.audio) capabilities.push("microphone");
+      return capabilities;
+    }
+    wrap(navigator.mediaDevices, "getUserMedia", mediaCapabilities);
+    ["getUserMedia", "webkitGetUserMedia", "mozGetUserMedia"].forEach(function (method) {
+      wrap(navigator, method, mediaCapabilities);
+    });
+    wrap(navigator.mediaDevices, "getDisplayMedia", ["screen"]);
+    wrap(navigator.mediaDevices, "enumerateDevices", ["media-devices"]);
+    wrap(navigator.mediaDevices, "selectAudioOutput", ["speakers"]);
+    ["getCurrentPosition", "watchPosition"].forEach(function (method) {
+      wrap(navigator.geolocation, method, ["location"]);
+    });
+    ["read", "readText"].forEach(function (method) {
+      wrap(navigator.clipboard, method, ["clipboard-read"]);
+    });
+    ["write", "writeText"].forEach(function (method) {
+      wrap(navigator.clipboard, method, ["clipboard-write"]);
+    });
+    wrap(window.Notification, "requestPermission", ["notifications"]);
+    wrap(window.PushManager && window.PushManager.prototype, "subscribe", ["notifications"]);
+    wrap(navigator.bluetooth, "requestDevice", ["bluetooth"]);
+    wrap(navigator.usb, "requestDevice", ["usb"]);
+    wrap(navigator.serial, "requestPort", ["serial"]);
+    wrap(navigator.hid, "requestDevice", ["hid"]);
+    wrap(navigator, "requestMIDIAccess", ["midi"]);
+    ["showOpenFilePicker", "showSaveFilePicker", "showDirectoryPicker"].forEach(function (method) {
+      wrap(window, method, ["files"]);
+    });
+    wrap(window.FileSystemHandle && window.FileSystemHandle.prototype, "requestPermission", ["files"]);
+    wrap(window.Element && window.Element.prototype, "requestFullscreen", ["fullscreen"]);
+    wrap(window.Element && window.Element.prototype, "requestPointerLock", ["pointer-lock"]);
+    wrap(navigator.wakeLock, "request", ["wake-lock"]);
+    wrap(navigator.storage, "persist", ["persistent-storage"]);
+    wrap(navigator.xr, "requestSession", ["xr"]);
+    wrap(window.DeviceMotionEvent, "requestPermission", ["motion"]);
+    wrap(window.DeviceOrientationEvent, "requestPermission", ["motion"]);
+    wrap(window.Sensor && window.Sensor.prototype, "start", ["sensors"]);
+    wrap(window.Document && window.Document.prototype, "requestStorageAccess", ["storage-access"]);
+    wrap(window.Document && window.Document.prototype, "requestStorageAccessFor", ["storage-access"]);
+  } catch (error) {
+    // Instrumentation must not prevent the rest of the SDK loading.
+  }
+})();
+
+/**
+ * Approval client SDK — the browser half of the approval flow (paired with
+ * approve.html), injected into every app page. A real file, imported as text and
+ * bundled at deploy (see injected-sdk.ts + the router wrangler). Runs in the
+ * untrusted app page: plain ES5, idempotent (window.__hfPatched), fully
+ * try/catch-wrapped, installed inline+synchronous at <head> so it's present
+ * before any app code runs.
+ *
+ * There is exactly ONE approval trigger: window.hf.requestGeneration(model,
+ * params, opts). The app calls it on the user's Generate action; the modal is
+ * visible exactly while the returned promise is pending. Approve resolves the
+ * minted single-use intent id, which the app threads to its server function and
+ * the fnf SDK adapter sends as the submit body's confirmation_token; cancel
+ * rejects with a DOMException named AbortError (a user choice, not a failure).
+ * Enforcement is entirely server-side: the outbound spend gate 403s any
+ * POST /jobs/submit that doesn't carry a matching minted approval (see
+ * outbound-worker/src/spend-gate.ts), so an app that skips the call gets a
+ * self-describing failed submit, never a silent spend. This SDK never inspects
+ * request bodies and never opens a modal on its own.
+ */
+(function () {
+  try {
+    if (window.__hfPatched) return;
+    window.__hfPatched = true;
+    var of = window.fetch;
+    if (typeof of !== "function") return;
+    // Approval surface origin (auth.<zone>, serving the consent page at
+    // /approve). Preferred source: the origin the router stamps ahead of this
+    // script (injected-sdk.ts) — apps can be served on CUSTOM DOMAINS, where
+    // deriving from the page host would fabricate a non-existent
+    // auth.<customdomain>. Host derivation stays as the fallback for stale
+    // cached HTML that predates the stamp.
+    var APPROVE =
+      typeof window.__hfAuthOrigin === "string" && window.__hfAuthOrigin.indexOf("https://") === 0
+        ? window.__hfAuthOrigin
+        : "https://auth." + location.host.split(".").slice(1).join(".");
+    window.__hfFetches = window.__hfFetches || [];
+
+    // Single-flight: at most ONE approval modal at a time. A fast double-click (or
+    // an app firing two requests) would otherwise open a second scrim+iframe stacked
+    // on the first — so a second approve() while one is open returns the in-flight
+    // promise instead of opening another modal.
+    var openModal = null;
+
+    // The modal is a cross-origin iframe of auth.<zone>/approve: the app cannot
+    // read or script it, and WHO may frame the page is pinned server-side by its
+    // frame-ancestors. The page itself obtains the authoritative price from fnf
+    // before enabling Generate; app-supplied display prices are intentionally
+    // ignored. The app DOM can still restyle, shrink or overlay this iframe, and
+    // job binding does NOT cover that (a hidden but genuine click on the app's
+    // own job is still a click): the page defends itself — Generate arms only
+    // after a delay and only while the browser vouches that the card is visible
+    // and unoccluded (IntersectionObserver v2); otherwise the commit moves to a
+    // top-level popup the app cannot overlay. See approve-ui/src/redress.ts.
+    function approve(job) {
+      if (openModal) return openModal;
+      openModal = new Promise(function (resolve, reject) {
+        var grant = null;
+        var ready = false;
+        var done = false;
+        var openedAt = Date.now();
+
+        // Three parent layers so the iframe body can stay fully TRANSPARENT and
+        // still show no white edge:
+        //  - scrim: full-screen div carrying the blur (backdrop-filter samples the
+        //    real app behind it) + a dark tint.
+        //  - wrap: a rounded, overflow:hidden div that CLIPS the iframe. The iframe
+        //    overlaps the backdrop-filter scrim, so Chromium backs its layer
+        //    opaquely; the iframe's OWN border-radius doesn't reliably clip that
+        //    layer (leaving white corners), but a parent clip does. So the corners
+        //    outside the radius are clipped away → the blurred scrim shows through,
+        //    no white ring.
+        //  - frame: the iframe, fully transparent, filling wrap. Its page paints
+        //    only the card (edge-to-edge, no radius — wrap provides the rounding).
+        var scrim = document.createElement("div");
+        scrim.style.cssText =
+          "position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,0.28);" +
+          "-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)";
+        var wrap = document.createElement("div");
+        // opacity:0 until the page reports its height so the modal fades in at its
+        // final size (no empty-frame flash, no height re-center / layout shift).
+        // Round with clip-path (not just border-radius + overflow): clip-path is
+        // applied in the COMPOSITOR, so it clips the cross-origin iframe's own
+        // layer edge cleanly. border-radius/overflow only clip the shape and leave
+        // the iframe's opaque WHITE base fringing at the rounded corners (the white
+        // peek). background = card color as a second line of defense. Both the wrap
+        // and the iframe carry the clip; keep 24px in sync with the card radius.
+        wrap.style.cssText =
+          "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);" +
+          "width:min(400px,calc(100vw - 32px));height:188px;border-radius:24px;overflow:hidden;" +
+          "-webkit-clip-path:inset(0 round 24px);clip-path:inset(0 round 24px);" +
+          "background:#23262a;opacity:0;transition:opacity 0.12s ease;z-index:2147483647";
+        var frame = document.createElement("iframe");
+        // referrerPolicy="origin": the page's frame-ancestors admits a registered
+        // CUSTOM DOMAIN only when this origin arrives as the Referer (approve.ts).
+        frame.referrerPolicy = "origin";
+        frame.src = APPROVE + "/approve";
+        frame.allowTransparency = "true";
+        frame.style.cssText =
+          "display:block;width:100%;height:100%;border:0;border-radius:24px;" +
+          "-webkit-clip-path:inset(0 round 24px);clip-path:inset(0 round 24px);background:#23262a";
+        wrap.appendChild(frame);
+        var revealTimer = null;
+
+        function cleanup() {
+          if (done) return;
+          done = true;
+          clearTimeout(revealTimer);
+          window.removeEventListener("message", onMessage);
+          document.removeEventListener("keydown", onKey, true);
+          wrap.remove();
+          scrim.remove();
+        }
+
+        function beacon(outcome) {
+          if (!grant) return;
+          try {
+            var payload = JSON.stringify({
+              grant: grant,
+              outcome: outcome,
+              ms_open: Date.now() - openedAt,
+            });
+            var url = APPROVE + "/approve/outcome";
+            if (navigator.sendBeacon) {
+              navigator.sendBeacon(url, new Blob([payload], { type: "text/plain" }));
+            } else {
+              of(url, { method: "POST", body: payload, mode: "no-cors", keepalive: true }).catch(
+                function () {},
+              );
+            }
+          } catch (e) {}
+        }
+
+        // Dismiss = the same "denied" path as the modal's Cancel button, so the
+        // caller turns it into an AbortError (a cancel, not a failure).
+        function dismiss() {
+          if (done) return;
+          cleanup();
+          beacon("denied");
+          var error = new Error("hf: denied");
+          error.hfReason = "denied";
+          reject(error);
+        }
+
+        function onKey(event) {
+          if (event.key === "Escape" || event.keyCode === 27) dismiss();
+        }
+
+        function sendRequest() {
+          if (!ready || !grant || done) return;
+          frame.contentWindow.postMessage(
+            { source: "hf-approve", type: "request", grant: grant, job: job },
+            APPROVE,
+          );
+        }
+
+        function onMessage(event) {
+          if (event.origin !== APPROVE || event.source !== frame.contentWindow) return;
+          var data = event.data || {};
+          if (data.source !== "hf-approve") return;
+          // Size the clip wrapper to the page's reported card height, and reveal
+          // ONLY once sized — modal fades in at its final height (no shift/flash).
+          if (typeof data.h === "number" && data.h > 0) {
+            wrap.style.height = data.h + "px";
+            clearTimeout(revealTimer);
+            wrap.style.opacity = "1";
+          }
+          if (data.type === "ready") {
+            ready = true;
+            sendRequest();
+            return;
+          }
+          if (data.type === "pending") {
+            // The decision moved to a top-level consent window (the iframe
+            // relays its verdict and reports a closed popup as "denied"). Keep
+            // the iframe alive for it: tearing it down on the 120 s deadline
+            // orphans the popup — Cancel/Generate there could reach nobody.
+            clearTimeout(deadline);
+            deadline = setTimeout(onDeadline, 600000);
+            return;
+          }
+          if (data.type !== "result") return;
+          cleanup();
+          if (data.ok && typeof data.intentId === "string") {
+            resolve(data.intentId);
+            return;
+          }
+          beacon("denied");
+          var error = new Error("hf: " + (data.reason || "denied"));
+          error.hfReason = data.reason || "denied";
+          reject(error);
+        }
+
+        window.addEventListener("message", onMessage);
+        // Close on background (scrim) click and on Escape. The scrim sits behind
+        // the card (wrap), so a click on it is a click OUTSIDE the modal. Escape
+        // is captured on the parent; the page also handles Escape when focus is
+        // inside the iframe (see approve-ui).
+        scrim.addEventListener("click", dismiss);
+        document.addEventListener("keydown", onKey, true);
+        document.documentElement.appendChild(scrim);
+        document.documentElement.appendChild(wrap);
+        // Fallback: reveal at the default height if the page never reports its
+        // size, so the modal is never stuck hidden.
+        revealTimer = setTimeout(function () {
+          wrap.style.opacity = "1";
+        }, 500);
+
+        of("/__auth/approval-grant", { method: "POST" })
+          .then(function (r) {
+            return r
+              .json()
+              .catch(function () {
+                return {};
+              })
+              .then(function (b) {
+                return { s: r.status, b: b };
+              });
+          })
+          .then(function (x) {
+            if (!x.b || !x.b.grant) {
+              cleanup();
+              reject(
+                new Error(
+                  x.s === 401 ? "hf: not signed in" : "hf: approval unavailable (" + x.s + ")",
+                ),
+              );
+              return;
+            }
+            grant = x.b.grant;
+            sendRequest();
+          })
+          .catch(function (error) {
+            cleanup();
+            reject(error);
+          });
+
+        function onDeadline() {
+          if (done) return;
+          cleanup();
+          beacon("timeout");
+          reject(new Error("hf: approval timeout"));
+        }
+        var deadline = setTimeout(onDeadline, 120000);
+      });
+      // Release the single-flight lock once this approval settles, so the next
+      // genuine generation can open a fresh modal.
+      var release = function () {
+        openModal = null;
+      };
+      openModal.then(release, release);
+      return openModal;
+    }
+
+    // Observability-only fetch patch: request log for debugging (__hfFetches +
+    // console). No interception, no body inspection, no classification — the
+    // approval flow is driven solely by window.hf.requestGeneration.
+    window.fetch = function (input, init) {
+      try {
+        var url = typeof input === "string" ? input : (input && input.url) || String(input);
+        var method = (init && init.method) || (input && input.method) || "GET";
+        window.__hfFetches.push({ url: url, method: method, ts: Date.now() });
+        console.log("[hf-fetch]", method, url);
+      } catch (e) {}
+      return of.apply(this, arguments);
+    };
+
+    // Public SDK. The app contract (see the builder instructions and
+    // docs/generation-approval): call this on the Generate action with the SDK
+    // WIRE shape of the exact submission (wire.jobSetType + wire.params — the
+    // approval is bound server-side to the hash of {job_set_type, params} of the
+    // actual submit body), thread the resolved intent id to the server as the
+    // confirmation token, and render a cancel quietly. opts.credits is an
+    // optional display-only estimate shown in the modal. The id is a token:
+    // never logged here, and apps must not log it either.
+    window.hf = {
+      requestGeneration: function (model, params, opts) {
+        // Fail fast on a bad job identity, BEFORE any UI. The approve page
+        // (protocol.ts) silently ignores a request whose job_set_type isn't a
+        // non-empty string or whose params don't survive structured clone —
+        // which would leave the modal stuck on "Waiting for the app…" with no
+        // way to reply. A typed rejection shows the app its own bug instead.
+        if (typeof model !== "string" || !model) {
+          return Promise.reject(
+            new TypeError("hf: requestGeneration(model, params) — model must be a non-empty string"),
+          );
+        }
+        if (typeof structuredClone === "function") {
+          try {
+            structuredClone(params);
+          } catch (e) {
+            return Promise.reject(
+              new TypeError("hf: requestGeneration params must be structured-cloneable (plain JSON)"),
+            );
+          }
+        }
+        return approve({ job_set_type: model, params: params }).then(
+          function (id) {
+            console.log("[hf] approved");
+            return id;
+          },
+          // Cancel → AbortError, per the app contract ("render a quiet cancelled
+          // state"). Other failures (not signed in, unavailable, timeout) bubble
+          // as-is — those ARE failures.
+          function (e) {
+            if (e && e.hfReason === "denied") {
+              console.log("[hf] cancelled");
+              throw new DOMException("Generation cancelled", "AbortError");
+            }
+            throw e;
+          },
+        );
+      },
+    };
+  } catch (e) {}
+})();
+</script><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/assets/styles-BD6iLxec.css" data-precedence="default"/><link rel="stylesheet" href="/assets/routes-CNXtvISG.css" data-precedence="default"/><title>Innenausbau Berlin | BeDeWo Plus Meisterbetrieb</title><meta name="author" content="BeDeWo Plus UG"/><meta property="og:title" content="Innenausbau Berlin | BeDeWo Plus Meisterbetrieb"/><meta property="og:description" content="Planung, 3D, Elektro, Sanitär, Heizung, Trockenbau, Maler, Türen und Möbelmontage aus einer Hand. Festpreis vorab, kostenlose Besichtigung in Berlin."/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="/assets/og.jpg"/><meta name="twitter:image" content="/assets/og.jpg"/><meta name="description" content="Innenausbau in Berlin aus einer Hand: Planung, 3D, Elektro, Sanitär, Heizung, Trockenbau, Maler, Fliesen, Türen und Möbelmontage. Meisterbetrieb, Festpreis vorab, 24/7 Notdienst."/><link rel="modulepreload" href="/assets/index-QNrZAfCh.js"/><link rel="modulepreload" href="/assets/routes-DVnyEvcI.js"/><link rel="modulepreload" href="/assets/anfrage.functions-UCrRnZjb.js"/><link rel="modulepreload" href="/assets/site-chrome-COLPqmI4.js"/><link rel="icon" href="/favicon.svg"/><link rel="canonical" href="https://bedewo-plus.de/"/></head><body><!--$--><div class="ia-page"><div class="ia-intro" aria-hidden="true"><div class="ia-intro__word"><span style="animation-delay:0s">B</span><span style="animation-delay:0.05s">e</span><span style="animation-delay:0.1s">D</span><span style="animation-delay:0.15000000000000002s">e</span><span style="animation-delay:0.2s">W</span><span style="animation-delay:0.25s">o</span><span style="animation-delay:0.30000000000000004s"> </span><span style="animation-delay:0.35000000000000003s">P</span><span style="animation-delay:0.4s">l</span><span style="animation-delay:0.45s">u</span><span style="animation-delay:0.5s">s</span></div><div class="ia-intro__sub">Innenausbau · Berlin</div><div class="ia-intro__bar"></div></div><header class="ia-header "><a class="ia-logo" href="/" aria-label="BeDeWo Plus Innenausbau, Startseite"><span class="ia-logo__mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><rect x="2" y="2" width="36" height="36" rx="6" class="ia-logo__frame"></rect><path d="M11 29V11h9.5a5 5 0 0 1 0 10H11m9.5 0H22a4 4 0 0 1 0 8H11" class="ia-logo__b"></path><rect x="27" y="9" width="4" height="4" class="ia-logo__dot"></rect></svg></span><span class="ia-logo__text"><strong>BeDeWo Plus</strong><em>Innenausbau</em></span></a><nav class="ia-nav " aria-label="Hauptnavigation"><a href="#leistungen">Leistungen</a><a href="#fuer-wen">Für wen</a><a href="#referenzen">Referenzen</a><a href="#ablauf">Ablauf</a><a href="#faq">Fragen</a><a class="ia-nav__contact" href="#kontakt">Anfrage</a></nav><a class="cta-header-call" href="tel:+493082692202"><span class="cta-header-call__dot" aria-hidden="true"></span>030 8269 2202</a><button class="ia-burger" type="button" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span></button></header><main><section class="ia-hero" aria-label="BeDeWo Plus Innenausbau"><video class="ia-hero__video" src="/assets/hero/hero.mp4" poster="/assets/hero/hero-poster.jpg" autoPlay="" muted="" loop="" playsInline="" preload="auto" aria-hidden="true"></video><div class="ia-hero__shade" aria-hidden="true"></div><div class="ia-hero__content"><p class="ia-hero__eyebrow">Meisterbetrieb für Innenausbau · Berlin</p><p class="ia-hero__brand" aria-label="BeDeWo Plus"><span style="animation-delay:1.6s" aria-hidden="true">B</span><span style="animation-delay:1.645s" aria-hidden="true">e</span><span style="animation-delay:1.6900000000000002s" aria-hidden="true">D</span><span style="animation-delay:1.735s" aria-hidden="true">e</span><span style="animation-delay:1.78s" aria-hidden="true">W</span><span style="animation-delay:1.8250000000000002s" aria-hidden="true">o</span><span style="animation-delay:1.87s" aria-hidden="true"> </span><span style="animation-delay:1.915s" aria-hidden="true">P</span><span style="animation-delay:1.96s" aria-hidden="true">l</span><span style="animation-delay:2.005s" aria-hidden="true">u</span><span style="animation-delay:2.05s" aria-hidden="true">s</span></p><p class="ia-hero__claim">Alles innen. <em>Aus einer Hand.</em></p><div class="ia-hero__ctas"><a class="cta-hero-top" href="#kontakt" data-magnetic="">Kostenlose Besichtigung</a><a class="cta-hero-top-call" href="tel:+493082692202">030 8269 2202</a></div></div><a class="ia-hero__cue" href="#rohbau"><span>Scrollen und zusehen, wie Ihr Raum entsteht</span><i aria-hidden="true"></i></a></section><section class="scroll-scrub" style="--ss-accent:#F2C230;--ss-bg:#0B2A30;--ss-ink:#F3F2EE;--ss-muted:#C3D0CE"><div class="scroll-scrub__stage"><div aria-hidden="true" class="scroll-scrub__media"><figure class="scroll-scrub__layer scroll-scrub__layer--scene" data-scroll-scrub-layer="" style="--ss-mobile-position:50% 50%;--ss-object-position:50% 50%"><picture class="scroll-scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcSet="/assets/world/leg-01-mobile-poster.jpg"/><img alt="" class="scroll-scrub__poster" decoding="async" fetchPriority="high" loading="eager" src="/assets/world/leg-01-poster.jpg"/></picture></figure><figure class="scroll-scrub__layer scroll-scrub__layer--scene" data-scroll-scrub-layer="" style="--ss-mobile-position:50% 50%;--ss-object-position:50% 50%"><picture class="scroll-scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcSet="/assets/world/leg-02-mobile-poster.jpg"/><img alt="" class="scroll-scrub__poster" decoding="async" fetchPriority="auto" loading="lazy" src="/assets/world/leg-02-poster.jpg"/></picture></figure><figure class="scroll-scrub__layer scroll-scrub__layer--scene" data-scroll-scrub-layer="" style="--ss-mobile-position:50% 50%;--ss-object-position:50% 50%"><picture class="scroll-scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcSet="/assets/world/leg-03-mobile-poster.jpg"/><img alt="" class="scroll-scrub__poster" decoding="async" fetchPriority="auto" loading="lazy" src="/assets/world/leg-03-poster.jpg"/></picture></figure><figure class="scroll-scrub__layer scroll-scrub__layer--scene" data-scroll-scrub-layer="" style="--ss-mobile-position:50% 50%;--ss-object-position:50% 50%"><picture class="scroll-scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcSet="/assets/world/leg-04-mobile-poster.jpg"/><img alt="" class="scroll-scrub__poster" decoding="async" fetchPriority="auto" loading="lazy" src="/assets/world/leg-04-poster.jpg"/></picture></figure><figure class="scroll-scrub__layer scroll-scrub__layer--scene" data-scroll-scrub-layer="" style="--ss-mobile-position:50% 50%;--ss-object-position:50% 50%"><picture class="scroll-scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcSet="/assets/world/leg-05-mobile-poster.jpg"/><img alt="" class="scroll-scrub__poster" decoding="async" fetchPriority="auto" loading="lazy" src="/assets/world/leg-05-poster.jpg"/></picture></figure></div><div aria-hidden="true" class="scroll-scrub__progress"><span></span></div><nav aria-label="Scroll chapters" class="scroll-scrub__route"><button aria-current="step" class="scroll-scrub__route-button" type="button"><span>Elektro</span></button><button class="scroll-scrub__route-button" type="button"><span>Sanitär</span></button><button class="scroll-scrub__route-button" type="button"><span>Trockenbau</span></button><button class="scroll-scrub__route-button" type="button"><span>Maler</span></button><button class="scroll-scrub__route-button" type="button"><span>Übergabe</span></button></nav></div><div class="scroll-scrub__story"><article class="scroll-scrub__chapter" data-align="left" data-scroll-scrub-band="" id="rohbau" style="min-height:140dvh"><div class="scroll-scrub__chapter-pin"><div class="scroll-scrub__copy"><p class="scroll-scrub__kicker">Schritt 1 · Elektroinstallation</p><h1 class="scroll-scrub__title">Aus Rohbau wird Zuhause. Zuerst kommt der Strom.</h1><p class="scroll-scrub__body">Unsere Elektromeister verlegen neue Leitungen, setzen Dosen und bauen die Unterverteilung auf. Sauber geplant, bevor eine Wand zugeht.</p><ul class="scroll-scrub__tags"><li>Neuinstallation</li><li>Smart Home</li><li>Prüfprotokoll</li></ul></div></div></article><article class="scroll-scrub__chapter" data-align="right" data-scroll-scrub-band="" id="sanitaer" style="min-height:140dvh"><div class="scroll-scrub__chapter-pin"><div class="scroll-scrub__copy"><p class="scroll-scrub__kicker">Schritt 2 · Sanitär und Heizung</p><h2 class="scroll-scrub__title">Wasser und Wärme. Vom eigenen Meister.</h2><p class="scroll-scrub__body">Neue Wasser- und Heizungsleitungen, Vorwandelemente fürs Bad, Fußbodenheizung. Wir sind Meisterbetrieb in Elektro und SHK, alles bleibt in einer Hand.</p><ul class="scroll-scrub__tags"><li>Badsanierung</li><li>Leitungen</li><li>Fußbodenheizung</li></ul></div></div></article><article class="scroll-scrub__chapter" data-align="left" data-scroll-scrub-band="" id="trockenbau" style="min-height:140dvh"><div class="scroll-scrub__chapter-pin"><div class="scroll-scrub__copy"><p class="scroll-scrub__kicker">Schritt 3 · Trockenbau</p><h2 class="scroll-scrub__title">Wände zu. Millimetergenau.</h2><p class="scroll-scrub__body">Ständerwerk, Platten, Schallschutz. Neue Raumaufteilung und abgehängte Decken, ausgerichtet mit dem Laser.</p><ul class="scroll-scrub__tags"><li>Ständerwände</li><li>Decken</li><li>Schallschutz</li></ul></div></div></article><article class="scroll-scrub__chapter" data-align="right" data-scroll-scrub-band="" id="maler" style="min-height:140dvh"><div class="scroll-scrub__chapter-pin"><div class="scroll-scrub__copy"><p class="scroll-scrub__kicker">Schritt 4 · Malerarbeiten</p><h2 class="scroll-scrub__title">Farbe, die bleibt.</h2><p class="scroll-scrub__body">Spachteln, schleifen, streichen. Saubere Kanten, abgedeckte Böden und Farben, die Sie vorher in 3D gesehen haben.</p><ul class="scroll-scrub__tags"><li>Spachteln bis Q3</li><li>Anstrich</li><li>Akzentwände</li></ul></div></div></article><article class="scroll-scrub__chapter" data-align="left" data-scroll-scrub-band="" id="uebergabe" style="min-height:140dvh"><div class="scroll-scrub__chapter-pin"><div class="scroll-scrub__copy"><p class="scroll-scrub__kicker">Schritt 5 · Möbel und Übergabe</p><h2 class="scroll-scrub__title">Licht an. Einziehen.</h2><p class="scroll-scrub__body">Böden, Einbauschränke, Türen und Möbel montiert. Wir übergeben mit Protokoll, den ganzen Weg haben Sie live in unserer App verfolgt.</p><ul class="scroll-scrub__tags"><li>Möbelmontage</li><li>Abnahme mit Protokoll</li><li>Festpreis</li></ul><div class="scroll-scrub__actions"><a class="cta-hero-primary" href="#kontakt">Kostenlose Besichtigung anfragen</a><a class="cta-hero-final" href="#leistungen">Alle Leistungen ansehen</a></div></div></div></article></div></section><section class="ia-proof" aria-label="Warum BeDeWo Plus"><div class="ia-proof__item"><span class="ia-proof__k">4,9</span><span class="ia-proof__l">von 5 Sternen bei Google</span><span class="ia-proof__s">136 Bewertungen</span></div><div class="ia-proof__item"><span class="ia-proof__k">2</span><span class="ia-proof__l">Meisterbetriebe unter einem Dach</span><span class="ia-proof__s">Elektro und SHK</span></div><div class="ia-proof__item"><span class="ia-proof__k">0</span><span class="ia-proof__l">Subunternehmer</span><span class="ia-proof__s">nur eigene Monteure</span></div><div class="ia-proof__item"><span class="ia-proof__k">1</span><span class="ia-proof__l">Ansprechpartner</span><span class="ia-proof__s">für alle Gewerke</span></div></section><div class="ia-marquee" aria-hidden="true"><div class="ia-marquee__track"><div class="ia-marquee__row"><span>BeDeWo Plus<i aria-hidden="true">✦</i></span><span>Innenausbau<i aria-hidden="true">✦</i></span><span>Meisterbetrieb<i aria-hidden="true">✦</i></span><span>Elektro<i aria-hidden="true">✦</i></span><span>Sanitär<i aria-hidden="true">✦</i></span><span>Heizung<i aria-hidden="true">✦</i></span><span>Trockenbau<i aria-hidden="true">✦</i></span><span>Maler<i aria-hidden="true">✦</i></span><span>Fliesen<i aria-hidden="true">✦</i></span><span>3D-Planung<i aria-hidden="true">✦</i></span><span>Möbelmontage<i aria-hidden="true">✦</i></span><span>KNX Smart Home<i aria-hidden="true">✦</i></span><span>24/7 Notdienst<i aria-hidden="true">✦</i></span><span>Berlin<i aria-hidden="true">✦</i></span></div><div class="ia-marquee__row"><span>BeDeWo Plus<i aria-hidden="true">✦</i></span><span>Innenausbau<i aria-hidden="true">✦</i></span><span>Meisterbetrieb<i aria-hidden="true">✦</i></span><span>Elektro<i aria-hidden="true">✦</i></span><span>Sanitär<i aria-hidden="true">✦</i></span><span>Heizung<i aria-hidden="true">✦</i></span><span>Trockenbau<i aria-hidden="true">✦</i></span><span>Maler<i aria-hidden="true">✦</i></span><span>Fliesen<i aria-hidden="true">✦</i></span><span>3D-Planung<i aria-hidden="true">✦</i></span><span>Möbelmontage<i aria-hidden="true">✦</i></span><span>KNX Smart Home<i aria-hidden="true">✦</i></span><span>24/7 Notdienst<i aria-hidden="true">✦</i></span><span>Berlin<i aria-hidden="true">✦</i></span></div></div></div><section class="ia-sos" aria-label="24/7 Notdienst"><div class="ia-sos__media"><img src="/assets/img/notdienst.jpg" alt="Notdienst-Elektriker von BeDeWo Plus bei der Arbeit" loading="lazy" width="1200" height="900"/></div><div class="ia-sos__copy"><p class="ia-sos__live"><span aria-hidden="true"></span> Jetzt erreichbar · 24/7</p><h2 class="ia-h2 ia-h2--light ia-reveal">Notfall? Wir sind schon unterwegs.</h2><p>Stromausfall, Kurzschluss, Wasserrohrbruch. Unser Notdienst ist rund um die Uhr für Sie da, auch am Wochenende und an Feiertagen. In Berlin ab 30 Minuten vor Ort.</p><p class="ia-sos__note">Bei Verkehr, Baustellen oder gesperrten Straßen kann es länger dauern.</p><a class="cta-sos" href="tel:+493082692202" data-magnetic="">Notdienst anrufen: 030 8269 2202</a></div></section><section class="ia-services" id="leistungen"><div class="ia-services__head"><h2 class="ia-h2 ia-reveal">Alle Gewerke. Ein Vertrag.</h2><p class="ia-lead">Alles, was innen passiert, planen und bauen wir selbst. Sie sparen sich die Suche nach fünf Firmen und das Abstimmen dazwischen.</p><div class="ia-filter" role="tablist" aria-label="Leistungen filtern"><button type="button" role="tab" aria-selected="true" class="ia-filter__btn">Alle</button><button type="button" role="tab" aria-selected="false" class="ia-filter__btn">Planung</button><button type="button" role="tab" aria-selected="false" class="ia-filter__btn">Technik</button><button type="button" role="tab" aria-selected="false" class="ia-filter__btn">Ausbau</button></div></div><ul class="ia-services__grid"><li class="ia-card ia-rise" id="wirtschaftlichkeit"><div class="ia-card__img"><img src="/assets/img/wirtschaftlichkeit.jpg" alt="Kostenplanung mit Grundriss, Tablet und Maßband" loading="lazy" width="1200" height="900"/><span class="ia-card__tag">Planung</span></div><div class="ia-card__body"><h3>Wirtschaftlichkeitsberechnung</h3><p>Bevor ein Euro fließt, rechnen wir: Was kostet der Umbau, was bringt er an Miete, Wert oder Energieeinsparung, und wann hat er sich bezahlt gemacht?</p><ul class="ia-card__points"><li>Kosten je Gewerk</li><li>Mehrwert und Mietpotenzial</li><li>Amortisation in Jahren</li></ul></div></li><li class="ia-card ia-rise" id="innenausbauplanung"><div class="ia-card__img"><img src="/assets/img/innenausbauplanung.jpg" alt="Grundriss auf einer Werkbank in einem leeren Altbauzimmer" loading="lazy" width="1200" height="900"/><span class="ia-card__tag">Planung</span></div><div class="ia-card__body"><h3>Innenausbauplanung</h3><p>Aufmaß vor Ort, Raumkonzept, Ablauf aller Gewerke und ein fester Zeitplan. Sie wissen vorher, wer wann was macht.</p><ul class="ia-card__points"><li>Aufmaß und Bestandsaufnahme</li><li>Gewerke-Zeitplan</li><li>Materialauswahl</li></ul></div></li><li class="ia-card ia-rise" id="3d-planung"><div class="ia-card__img"><img src="/assets/img/planung-3d.jpg" alt="Tablet mit 3D-Ansicht einer Wohnung neben Material- und Farbmustern" loading="lazy" width="1200" height="900"/><span class="ia-card__tag">Planung</span></div><div class="ia-card__body"><h3>3D-Planung</h3><p>Sehen Sie Ihre neuen Räume, bevor die erste Wand steht. Farben, Licht, Möbel und Bad als 3D-Ansicht, so lange angepasst, bis es passt.</p><ul class="ia-card__points"><li>3D-Ansichten jedes Raums</li><li>Varianten zum Vergleich</li><li>Grundlage für den Festpreis</li></ul></div></li><li class="ia-card ia-rise" id="elektro"><div class="ia-card__img"><video class="ia-loop" src="/assets/loops/elektro.mp4" poster="/assets/img/elektro.jpg" muted="" loop="" playsInline="" preload="none" aria-label="Elektriker montiert einen Lichtschalter an einer frisch verputzten Wand"></video><span class="ia-card__tag">Technik</span></div><div class="ia-card__body"><h3>Elektroinstallation</h3><p>Neue Leitungen, Zählerkasten und Unterverteilung, Steckdosen, Licht, Herdanschluss und Wallbox. KNX-Smart-Home vom zertifizierten Meisterbetrieb.</p><ul class="ia-card__points"><li>Neuinstallation und Zählerkasten</li><li>KNX Smart Home und Wallbox</li><li>Prüfprotokoll nach DIN VDE</li></ul></div></li><li class="ia-card ia-rise" id="sanitaer"><div class="ia-card__img"><video class="ia-loop" src="/assets/loops/sanitaer.mp4" poster="/assets/img/sanitaer.jpg" muted="" loop="" playsInline="" preload="none" aria-label="Renoviertes Altbau-Bad mit bodengleicher Dusche und petrolgrünen Fliesen"></video><span class="ia-card__tag">Technik</span></div><div class="ia-card__body"><h3>Sanitär und Bad</h3><p>Vom neuen Strang bis zur bodengleichen Dusche. Bad, Küche und Gäste-WC aus Meisterhand, inklusive Fliesen-Anschluss und Armaturen.</p><ul class="ia-card__points"><li>Badsanierung komplett</li><li>Wasser- und Abwasserleitungen</li><li>Vorwandinstallation</li></ul></div></li><li class="ia-card ia-rise" id="heizung"><div class="ia-card__img"><img src="/assets/img/heizung.jpg" alt="Verlegte Fußbodenheizungsrohre und ein moderner Heizkörper" loading="lazy" width="1200" height="900"/><span class="ia-card__tag">Technik</span></div><div class="ia-card__body"><h3>Heizung</h3><p>Fußbodenheizung, neue Heizkörper, Verteiler und hydraulischer Abgleich. Warm, leise und sparsam.</p><ul class="ia-card__points"><li>Fußbodenheizung</li><li>Heizkörpertausch</li><li>Hydraulischer Abgleich</li></ul></div></li><li class="ia-card ia-rise" id="trockenbau"><div class="ia-card__img"><video class="ia-loop" src="/assets/loops/trockenbau.mp4" poster="/assets/img/trockenbau.jpg" muted="" loop="" playsInline="" preload="none" aria-label="Trockenbauwand mit Metallständern, Dämmung und Laserlinie"></video><span class="ia-card__tag">Ausbau</span></div><div class="ia-card__body"><h3>Trockenbau</h3><p>Neue Wände, abgehängte Decken, Vorsatzschalen, Schall- und Brandschutz. Schnell, sauber und ohne lange Trocknungszeiten.</p><ul class="ia-card__points"><li>Ständerwände und Decken</li><li>Schallschutz</li><li>Dachgeschossausbau innen</li></ul></div></li><li class="ia-card ia-rise" id="maler"><div class="ia-card__img"><video class="ia-loop" src="/assets/loops/maler.mp4" poster="/assets/img/maler.jpg" muted="" loop="" playsInline="" preload="none" aria-label="Maler rollt petrolgrüne Farbe an eine Wand mit exakter Kante"></video><span class="ia-card__tag">Ausbau</span></div><div class="ia-card__body"><h3>Malerarbeiten</h3><p>Spachteln bis Q3, streichen, lackieren, tapezieren. Saubere Kanten, abgedeckte Böden und pünktliche Übergabe.</p><ul class="ia-card__points"><li>Wände und Decken</li><li>Lackierarbeiten</li><li>Renovierung bei Auszug</li></ul></div></li><li class="ia-card ia-rise" id="schliesstechnik"><div class="ia-card__img"><img src="/assets/img/schliesstechnik.jpg" alt="Neue Wohnungstür mit schwarzem Drücker und modernem Schließzylinder" loading="lazy" width="1200" height="900"/><span class="ia-card__tag">Ausbau</span></div><div class="ia-card__body"><h3>Türen und Schließtechnik</h3><p>Innentüren, Wohnungseingangstüren, Schließzylinder, Schließanlagen und elektronische Schlösser. Eingebaut und eingestellt.</p><ul class="ia-card__points"><li>Türmontage</li><li>Schließanlagen</li><li>Elektronische Zugänge</li></ul></div></li><li class="ia-card ia-rise" id="fliesen"><div class="ia-card__img"><video class="ia-loop" src="/assets/loops/fliesen.mp4" poster="/assets/img/fliesen.jpg" muted="" loop="" playsInline="" preload="none" aria-label="Fliesenleger von BeDeWo Plus verlegt Großformatfliesen im Bad"></video><span class="ia-card__tag">Ausbau</span></div><div class="ia-card__body"><h3>Fliesen</h3><p>Bad, Küche und Böden. Großformate, bodengleiche Duschen, dichte Abdichtung und saubere Fugen. Präzise verlegt und langlebig.</p><ul class="ia-card__points"><li>Bad und Dusche</li><li>Küchenspiegel</li><li>Bodenfliesen und Großformat</li></ul></div></li><li class="ia-card ia-rise" id="abriss"><div class="ia-card__img"><video class="ia-loop" src="/assets/loops/abriss.mp4" poster="/assets/img/abriss.jpg" muted="" loop="" playsInline="" preload="none" aria-label="Rückbau alter Fliesen in einer Berliner Altbauwohnung"></video><span class="ia-card__tag">Ausbau</span></div><div class="ia-card__body"><h3>Abriss und Entsorgung</h3><p>Fachgerechter Rückbau im Innenbereich: alte Fliesen, Wände, Böden und Leitungen raus, Schutt sortiert und umweltgerecht entsorgt.</p><ul class="ia-card__points"><li>Rückbau innen</li><li>Staubarm und sauber</li><li>Umweltgerechte Entsorgung</li></ul></div></li><li class="ia-card ia-rise" id="notdienst"><div class="ia-card__img"><img src="/assets/img/notdienst.jpg" alt="Elektriker mit Stirnlampe prüft nachts einen Sicherungskasten" loading="lazy" width="1200" height="900"/><span class="ia-card__tag">Technik</span></div><div class="ia-card__body"><h3>24/7 Notdienst</h3><p>Stromausfall, Kurzschluss, Wasserrohrbruch. Rund um die Uhr erreichbar, auch am Wochenende und an Feiertagen.</p><ul class="ia-card__points"><li>Tag und Nacht erreichbar</li><li>Strom und Wasser</li><li>Hilfe bei Versicherungsfällen</li></ul></div></li><li class="ia-card ia-rise" id="moebelmontage"><div class="ia-card__img"><video class="ia-loop" src="/assets/loops/moebel.mp4" poster="/assets/img/moebel.jpg" muted="" loop="" playsInline="" preload="none" aria-label="Handwerker richtet die Tür eines Einbauschranks aus"></video><span class="ia-card__tag">Ausbau</span></div><div class="ia-card__body"><h3>Möbelmontage</h3><p>Küchen, Einbauschränke, Regale und Büromöbel. Aufgebaut, ausgerichtet, angeschlossen. Auch für Möbel, die Sie selbst gekauft haben.</p><ul class="ia-card__points"><li>Küchenmontage mit Anschluss</li><li>Einbauschränke</li><li>Büro- und Praxismöbel</li></ul></div></li></ul></section><section class="ia-groups" id="fuer-wen"><h2 class="ia-h2 ia-h2--light ia-reveal">Für wen wir bauen</h2><div class="ia-groups__tabs" role="tablist" aria-label="Zielgruppen"><button type="button" role="tab" aria-selected="true" class="ia-groups__tab">Eigentümer und Käufer</button><button type="button" role="tab" aria-selected="false" class="ia-groups__tab">Vermieter und Hausverwaltungen</button><button type="button" role="tab" aria-selected="false" class="ia-groups__tab">Mieter</button><button type="button" role="tab" aria-selected="false" class="ia-groups__tab">Gewerbe und Praxen</button><button type="button" role="tab" aria-selected="false" class="ia-groups__tab">Investoren</button></div><div class="ia-groups__panel" role="tabpanel"><div class="ia-groups__img"><video class="ia-loop" src="/assets/loops/wohnen.mp4" poster="/assets/img/wohnen.jpg" muted="" loop="" playsInline="" preload="none" aria-label="Fertig sanierter Altbau-Wohnraum mit petrolgrüner Akzentwand"></video></div><div class="ia-groups__copy"><h3>Frisch gekauft? Wir machen die Wohnung einzugsfertig.</h3><p>Vom Altbau mit alter Elektrik bis zur Neubauwohnung ohne Ausstattung: Sie bekommen einen Ansprechpartner für alles, einen Festpreis und einen festen Einzugstermin.</p><ul><li>Komplettsanierung aus einer Hand</li><li>3D-Planung vor dem Start</li><li>Fester Einzugstermin</li></ul><a class="cta-groups" data-magnetic="" href="#kontakt">Projekt besprechen</a></div></div></section><section class="ia-vn" id="referenzen"><div class="ia-vn__head"><h2 class="ia-h2 ia-reveal">Echte Projekte. Echte Fotos.</h2><p class="ia-lead">Aufgenommen von unseren Monteuren auf Berliner Baustellen. Ziehen Sie den Regler und sehen Sie den Unterschied.</p></div><div class="ia-vn__grid"><figure class="ia-vn__item ia-rise"><div class="ia-cmp" style="--pos:50%"><img src="/assets/real/kasten-nachher.jpg" alt="Sicherungskasten nachher" loading="lazy" width="738" height="680"/><div class="ia-cmp__before"><img src="/assets/real/kasten-vorher.jpg" alt="Sicherungskasten vorher" loading="lazy" width="738" height="680"/></div><span class="ia-cmp__tag ia-cmp__tag--v">Vorher</span><span class="ia-cmp__tag ia-cmp__tag--n">Nachher</span><span class="ia-cmp__handle" aria-hidden="true"></span><input type="range" min="0" max="100" aria-label="Vorher-Nachher-Vergleich Sicherungskasten" value="50"/></div><figcaption><strong>Sicherungskasten</strong><span>Von verschmort zu sicher</span></figcaption></figure><figure class="ia-vn__item ia-rise"><div class="ia-cmp" style="--pos:50%"><img src="/assets/real/steckdose-nachher.jpg" alt="Steckdosen und Verkabelung nachher" loading="lazy" width="738" height="680"/><div class="ia-cmp__before"><img src="/assets/real/steckdose-vorher.jpg" alt="Steckdosen und Verkabelung vorher" loading="lazy" width="738" height="680"/></div><span class="ia-cmp__tag ia-cmp__tag--v">Vorher</span><span class="ia-cmp__tag ia-cmp__tag--n">Nachher</span><span class="ia-cmp__handle" aria-hidden="true"></span><input type="range" min="0" max="100" aria-label="Vorher-Nachher-Vergleich Steckdosen und Verkabelung" value="50"/></div><figcaption><strong>Steckdosen und Verkabelung</strong><span>Fachgerechter Austausch</span></figcaption></figure><figure class="ia-vn__item ia-rise"><div class="ia-cmp" style="--pos:50%"><img src="/assets/real/decke-nachher.jpg" alt="Beleuchtung und Decke nachher" loading="lazy" width="738" height="680"/><div class="ia-cmp__before"><img src="/assets/real/decke-vorher.jpg" alt="Beleuchtung und Decke vorher" loading="lazy" width="738" height="680"/></div><span class="ia-cmp__tag ia-cmp__tag--v">Vorher</span><span class="ia-cmp__tag ia-cmp__tag--n">Nachher</span><span class="ia-cmp__handle" aria-hidden="true"></span><input type="range" min="0" max="100" aria-label="Vorher-Nachher-Vergleich Beleuchtung und Decke" value="50"/></div><figcaption><strong>Beleuchtung und Decke</strong><span>Gewerbefläche, Montage komplett</span></figcaption></figure></div><div class="ia-vn__team"><figure class="ia-rise"><img src="/assets/real/team-elektro.jpg" alt="Monteur von BeDeWo Plus an einer Unterverteilung im Flur" loading="lazy" width="600" height="438"/><figcaption>Unterverteilung im Bestand, Berlin</figcaption></figure><figure class="ia-rise"><img src="/assets/real/team-verteiler.jpg" alt="Monteur von BeDeWo Plus verdrahtet einen Verteiler" loading="lazy" width="600" height="438"/><figcaption>Verteilerbau mit Prüfprotokoll</figcaption></figure><div class="ia-vn__quote"><p>Jeder Schritt wird fotografiert und in der CELEBIT-App dokumentiert.</p><a class="cta-vn" href="#kontakt">Ihr Projekt anfragen</a></div></div></section><section class="ia-plan" id="planung"><div class="ia-plan__copy"><h2 class="ia-h2 ia-reveal">Erst planen und rechnen. Dann bauen.</h2><p class="ia-lead">Die meisten Umbauten werden teuer, weil vorher niemand gerechnet hat. Bei uns steht am Anfang ein Plan, den Sie sehen und verstehen.</p><ol class="ia-plan__list"><li><strong>Wirtschaftlichkeitsberechnung</strong><span>Kosten, Mehrwert, erzielbare Miete und die Zeit bis zur Amortisation, schwarz auf weiß.</span></li><li><strong>Innenausbauplan</strong><span>Aufmaß, Raumaufteilung, Leitungswege und die Reihenfolge aller Gewerke.</span></li><li><strong>3D-Plan</strong><span>Ihre Räume als 3D-Ansicht mit Farben, Licht und Möbeln, bevor gebaut wird.</span></li></ol><a class="cta-plan" data-magnetic="" href="#kontakt">Planung anfragen</a></div><div class="ia-plan__visual"><img src="/assets/img/planung-3d.jpg" alt="3D-Planung einer Wohnung auf Tablet und Laptop" loading="lazy" width="1200" height="900"/><img class="ia-plan__inset" src="/assets/img/wirtschaftlichkeit.jpg" alt="Kostenplanung mit Taschenrechner und Grundriss" loading="lazy" width="1200" height="900"/></div></section><section class="ia-steps" id="ablauf"><h2 class="ia-h2 ia-reveal">So läuft Ihr Projekt</h2><ol class="ia-steps__list"><li><span class="ia-steps__n">01</span><h3>Anfrage</h3><p>Formular, Anruf oder WhatsApp. Wir melden uns schnell zurück und klären das Wichtigste.</p></li><li><span class="ia-steps__n">02</span><h3>Besichtigung</h3><p>Kostenlos vor Ort in Berlin. Wir messen auf, prüfen den Bestand und hören zu.</p></li><li><span class="ia-steps__n">03</span><h3>Plan und Festpreis</h3><p>Raumkonzept, auf Wunsch in 3D, und ein Festpreis mit einkalkulierter Zeitreserve.</p></li><li><span class="ia-steps__n">04</span><h3>Umsetzung</h3><p>Eigene Monteure, ein Bauleiter, ein Zeitplan. Den Stand sehen Sie live in unserer App.</p></li><li><span class="ia-steps__n">05</span><h3>Übergabe</h3><p>Gemeinsame Abnahme mit Protokoll, Prüfnachweisen und Fotodokumentation.</p></li></ol></section><section class="ia-appx" id="app"><div class="ia-appx__copy"><h2 class="ia-h2 ia-h2--light ia-reveal">Ihre Baustelle in der Hosentasche.</h2><p>Mit unserer eigenen App CELEBIT sehen Sie jederzeit, was passiert: feste Preise, den Live-Standort Ihres Monteurs, Foto-Nachweise und alle Unterlagen. Sicher gespeichert und immer abrufbar.</p><ul><li><strong>Feste Preise</strong><span>Transparent vorab, Sie zahlen nie mehr als vereinbart.</span></li><li><strong>Wo bleibt mein Monteur?</strong><span>Live-Standort und Ankunftszeit in Echtzeit.</span></li><li><strong>Foto-Nachweise</strong><span>Jede Arbeit dokumentiert und einsehbar.</span></li><li><strong>Alles an einem Ort</strong><span>Aufträge, Protokolle und Rechnungen digital.</span></li></ul></div><div class="ia-phone" aria-hidden="true"><div class="ia-phone__screen"><div class="ia-phone__bar">CELEBIT</div><div class="ia-phone__map"><span class="ia-phone__route"></span><span class="ia-phone__van"></span><span class="ia-phone__home"></span></div><div class="ia-phone__card"><small>Ihr Monteur ist unterwegs</small><strong>Ankunft in 18 Minuten</strong><em>BeDeWo Plus Fachteam</em></div><div class="ia-phone__row"><span>Festpreis-Auftrag</span><b>gespeichert ✓</b></div><div class="ia-phone__row"><span>Foto-Nachweis</span><b>verfügbar</b></div><div class="ia-phone__row"><span>Unterlagen</span><b>abrufbereit</b></div></div></div></section><section class="ia-price" aria-label="Preise"><div class="ia-price__inner"><p class="ia-price__label">Sanierung und Innenausbau</p><p class="ia-price__value">ab <strong>4.000</strong> Euro</p><p class="ia-price__note">Besichtigung und Beratung kostenlos. Danach erhalten Sie einen schriftlichen Festpreis mit einkalkulierter Zeitreserve.</p><a class="cta-price" data-magnetic="" href="#kontakt">Festpreis anfragen</a></div></section><section class="ia-reviews" id="bewertungen"><div class="ia-reviews__head"><p class="ia-reviews__score"><strong>4,9</strong><span class="ia-stars" aria-label="4,9 von 5 Sternen">★★★★★</span><em>136 Google-Bewertungen · Stand August 2026</em></p><h2 class="ia-h2 ia-reveal">Das sagen unsere Kunden</h2></div><div class="ia-reviews__grid"><blockquote class="ia-review ia-rise"><span class="ia-stars" aria-hidden="true">★★★★★</span><p>Wir haben angerufen, weil wir in ein Kabel gebohrt haben. Das Team kam noch am selben Tag. Alles fachlich hervorragend gerichtet und auch menschlich absolut empfehlenswert.</p><cite>Google-Rezension</cite></blockquote><blockquote class="ia-review ia-rise"><span class="ia-stars" aria-hidden="true">★★★★★</span><p>Super nett und hilfsbereit! Sie konnten mein Problem noch am Telefon lösen, das macht sonst niemand! Ich komme ab jetzt auch bei größeren Stromproblemen zu euch.</p><cite>Google-Rezension</cite></blockquote><blockquote class="ia-review ia-rise"><span class="ia-stars" aria-hidden="true">★★★★★</span><p>Nach dem Stromausfall war die Firma innerhalb einer Stunde da, obwohl es schon abends war. Problem sehr schnell und effektiv gelöst. Danke!</p><cite>Jens, Google-Rezension</cite></blockquote></div><p class="ia-reviews__note">Wir zeigen ausschließlich Bewertungen, die Kundinnen und Kunden selbst bei Google veröffentlicht haben. Wir löschen keine negativen Bewertungen und bezahlen keine Bewertungen. Grundlage sind unsere Google-Unternehmensprofile.</p></section><section class="ia-area" id="einsatzgebiet"><div><h2 class="ia-h2 ia-reveal">Sind wir in Ihrer Nähe?</h2><p class="ia-lead">Zuhause in Berlin und Brandenburg, mit Teams bundesweit im Einsatz. Geben Sie Ihre Postleitzahl ein.</p><form class="ia-area__form"><input inputMode="numeric" maxLength="5" placeholder="PLZ, z. B. 10717" aria-label="Postleitzahl" value=""/><button class="cta-area" type="submit">Prüfen</button></form><p class="ia-area__res" role="status"></p></div><ul class="ia-area__cities" aria-label="Einsatzorte"><li class="is-home">Berlin</li><li class="">Potsdam</li><li class="">Hamburg</li><li class="">München</li><li class="">Köln</li><li class="">Frankfurt</li><li class="">Stuttgart</li><li class="">Düsseldorf</li><li class="">Leipzig</li><li class="">Dresden</li><li class="">Hannover</li><li class="">Bremen</li></ul></section><section class="ia-faq" id="faq"><h2 class="ia-h2 ia-reveal">Häufige Fragen</h2><div class="ia-faq__list"><details><summary>Haben Sie einen Notdienst?</summary><p>Ja, rund um die Uhr, auch am Wochenende und an Feiertagen. Rufen Sie 030 8269 2202 an. In Berlin sind wir ab 30 Minuten vor Ort, bei Verkehr, Baustellen oder gesperrten Straßen kann es länger dauern.</p></details><details><summary>Sind Ihre Arbeiten versichert?</summary><p>Ja, alle Leistungen sind versichert. Bei Versicherungsfällen wie Wasser- oder Brandschäden unterstützen wir Sie zusätzlich bei der Abwicklung.</p></details><details><summary>Was kostet ein Innenausbau?</summary><p>Das hängt von Fläche, Zustand und Wünschen ab. Sanierungen beginnen bei uns ab 4.000 Euro. Nach der kostenlosen Besichtigung erhalten Sie einen schriftlichen Festpreis.</p></details><details><summary>Machen Sie wirklich alle Gewerke selbst?</summary><p>Elektro, Sanitär und Heizung führen wir als Meisterbetrieb selbst aus, ebenso Trockenbau, Maler, Türen und Möbelmontage. Sie haben einen Vertrag und einen Ansprechpartner.</p></details><details><summary>Wie schnell können Sie starten?</summary><p>Die Besichtigung ist in der Regel innerhalb weniger Tage möglich. Den verbindlichen Starttermin nennen wir Ihnen mit dem Angebot.</p></details><details><summary>Bleibt der Festpreis wirklich fest?</summary><p>Ja, für den vereinbarten Leistungsumfang. Nur wenn Sie während des Baus zusätzliche Wünsche haben, sprechen wir vorher über den Mehrpreis.</p></details><details><summary>Arbeiten Sie auch für Gewerbe und Hausverwaltungen?</summary><p>Ja. Büros, Praxen, Läden, Gastronomie und Wohnungsbestände gehören zu unserem Alltag. Für Verwaltungen bieten wir Rahmenverträge und Dokumentation je Einheit.</p></details><details><summary>Was ist eine Wirtschaftlichkeitsberechnung?</summary><p>Eine Rechnung, die Umbaukosten mit dem Nutzen vergleicht: höhere Miete, höherer Verkaufswert oder geringere Energiekosten. So sehen Sie vorher, wann sich die Investition bezahlt macht.</p></details></div></section><section class="ia-contact" id="kontakt"><div class="ia-contact__intro"><h2 class="ia-h2 ia-h2--light ia-reveal">Kostenlose Besichtigung anfragen</h2><p>Beschreiben Sie kurz Ihr Vorhaben. Wir rufen zurück und vereinbaren einen Termin vor Ort.</p><ul class="ia-contact__direct"><li><a class="cta-direct-tel" href="tel:+493082692202"><span>Telefon</span>030 8269 2202</a></li><li><a class="cta-direct-wa" href="https://wa.me/493075666759" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span>030 7566 6759</a></li><li><a class="cta-direct-mail" href="mailto:info@bdw-plus.de"><span>E-Mail</span>info@bdw-plus.de</a></li></ul><p class="ia-contact__addr">BeDeWo Plus UG, Landhausstraße 31, 10717 Berlin</p></div><form class="ia-form"><div class="ia-form__row"><label>Name*<input required="" minLength="2" autoComplete="name" name="name"/></label><label>Telefon*<input type="tel" required="" minLength="5" autoComplete="tel" name="telefon"/></label></div><div class="ia-form__row"><label>E-Mail<input type="email" autoComplete="email" name="email"/></label><label>PLZ des Objekts<input inputMode="numeric" maxLength="10" name="plz"/></label></div><div class="ia-form__row"><label>Objekt<select name="objekt"><option selected="">Wohnung</option><option>Haus</option><option>Büro oder Praxis</option><option>Laden oder Gastronomie</option><option>Mehrere Einheiten</option></select></label><label>Fläche in m²<input inputMode="numeric" maxLength="20" name="flaeche"/></label></div><fieldset class="ia-form__chips"><legend>Was brauchen Sie?</legend><label><input type="checkbox" name="leistungen" value="Komplettsanierung"/><span>Komplettsanierung</span></label><label><input type="checkbox" name="leistungen" value="Wirtschaftlichkeitsberechnung"/><span>Wirtschaftlichkeitsberechnung</span></label><label><input type="checkbox" name="leistungen" value="Innenausbauplanung"/><span>Innenausbauplanung</span></label><label><input type="checkbox" name="leistungen" value="3D-Planung"/><span>3D-Planung</span></label><label><input type="checkbox" name="leistungen" value="Elektro"/><span>Elektro</span></label><label><input type="checkbox" name="leistungen" value="Sanitär und Bad"/><span>Sanitär und Bad</span></label><label><input type="checkbox" name="leistungen" value="Heizung"/><span>Heizung</span></label><label><input type="checkbox" name="leistungen" value="Trockenbau"/><span>Trockenbau</span></label><label><input type="checkbox" name="leistungen" value="Malerarbeiten"/><span>Malerarbeiten</span></label><label><input type="checkbox" name="leistungen" value="Türen und Schließtechnik"/><span>Türen und Schließtechnik</span></label><label><input type="checkbox" name="leistungen" value="Möbelmontage"/><span>Möbelmontage</span></label><label><input type="checkbox" name="leistungen" value="Fliesen"/><span>Fliesen</span></label><label><input type="checkbox" name="leistungen" value="Abriss und Entsorgung"/><span>Abriss und Entsorgung</span></label><label><input type="checkbox" name="leistungen" value="Notdienst"/><span>Notdienst</span></label></fieldset><label>Ihre Nachricht<textarea name="nachricht" rows="4" maxLength="3000"></textarea></label><input class="ia-hp" tabindex="-1" autoComplete="off" aria-hidden="true" name="website"/><label class="ia-form__consent"><input type="checkbox" required="" name="datenschutz"/><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Details in der<!-- --> <a href="https://bedewo-plus.de/datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.</span></label><button class="cta-submit" data-magnetic="" type="submit">Anfrage senden</button></form></section></main><footer class="ia-footer"><div class="ia-footer__brand"><a class="ia-logo" href="/" aria-label="BeDeWo Plus Innenausbau, Startseite"><span class="ia-logo__mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><rect x="2" y="2" width="36" height="36" rx="6" class="ia-logo__frame"></rect><path d="M11 29V11h9.5a5 5 0 0 1 0 10H11m9.5 0H22a4 4 0 0 1 0 8H11" class="ia-logo__b"></path><rect x="27" y="9" width="4" height="4" class="ia-logo__dot"></rect></svg></span><span class="ia-logo__text"><strong>BeDeWo Plus</strong><em>Innenausbau</em></span></a><p>Innenausbau, Sanierung und Haustechnik in Berlin. Meisterbetrieb für Elektro und SHK.</p></div><div class="ia-footer__cols"><div><h4>Kontakt</h4><p>Landhausstraße 31<br/>10717 Berlin</p><p><a href="tel:+493082692202">030 8269 2202</a><br/><a href="mailto:info@bdw-plus.de">info@bdw-plus.de</a></p></div><div><h4>Unsere Betriebe</h4><p><a href="https://hauptstadt-elektriker.de" target="_blank" rel="noopener noreferrer">Hauptstadt Elektriker</a><br/><a href="https://sani-heizungsmann.de" target="_blank" rel="noopener noreferrer">Sani Heizungsmann</a></p></div><div><h4>Rechtliches</h4><p><a href="https://bedewo-plus.de/impressum.html">Impressum</a><br/><a href="https://bedewo-plus.de/datenschutz.html">Datenschutz</a><br/><a href="https://bedewo-plus.de/widerruf.html">Widerrufsbelehrung</a></p></div></div><p class="ia-footer__giant" aria-hidden="true">BeDeWo Plus</p><p class="ia-footer__copy">© <!-- -->2026<!-- --> BeDeWo Plus UG (haftungsbeschränkt)</p></footer></div><!--/$--><script class="$tsr" id="$tsr-stream-barrier">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-QNrZAfCh.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-QNrZAfCh.js"}}]},"/":$R[8]={preloads:$R[9]=["/assets/routes-DVnyEvcI.js","/assets/anfrage.functions-UCrRnZjb.js","/assets/site-chrome-COLPqmI4.js"],css:$R[10]=["/assets/routes-CNXtvISG.css"]}}},matches:$R[11]=[$R[12]={i:"__root__ ",u:1790723831509,s:"success",ssr:!0},$R[13]={i:"  ",u:1790723831509,s:"success",ssr:!0}],lastMatchId:"  "})($R["tsr"]);$_TSR.e();document.currentScript.remove()</script><script type="module" async="" src="/assets/index-QNrZAfCh.js"></script></body></html>
