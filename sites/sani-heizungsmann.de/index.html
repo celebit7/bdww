@@ -804,6 +804,7 @@ document.addEventListener('click', function (e) {
     var h=a.getAttribute('href')||'';
     if(h.indexOf('tel:')===0||h.indexOf('wa.me')>-1||h.toLowerCase().indexOf('whatsapp')>-1){conv();}
   });
+  window.addEventListener('sani:anfrage',conv);
 })();
 </script>
 	<script>
@@ -815,7 +816,7 @@ document.addEventListener('click', function (e) {
     var b=f.querySelector('button');b.disabled=true;i.textContent='Wird gesendet …';
     fetch('/anfrage.php',{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
       .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw 0;});})
-      .then(function(){f.reset();i.textContent='Danke! Ihre Anfrage ist angekommen. Wir melden uns bei Ihnen.';})
+      .then(function(){try{window.dispatchEvent(new CustomEvent('sani:anfrage'))}catch(x){}f.reset();i.textContent='Danke! Ihre Anfrage ist angekommen. Wir melden uns bei Ihnen.';})
       .catch(function(){i.textContent='Das hat leider nicht geklappt. Bitte rufen Sie uns an: 030 25559736.';})
       .then(function(){b.disabled=false;});
   });
