@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <!-- Tracking + Consent (Google Ads AW-11549929255) -->
+    <script src="/tracking.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elektriker Berlin – Hauptstadt Elektriker | 24/7 Notdienst & Elektroinstallation</title>
+<meta name="description" content="Hauptstadt Elektriker – Meister- & Ingenieurbetrieb aus Berlin. Elektroinstallation, Wallbox, Beleuchtung, Zählerkasten & 24/7 Notdienst. Kein Vermittler. Ab 30 Min. vor Ort. Über 25 Jahre Erfahrung, bundesweit vertreten. Herdanschluss zum Festpreis 189 €.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#071a33;--navy-2:#0b2545;--navy-3:#123a6b;--blue:#1d6fe0;--blue-soft:#e8f1fd;
+  --gold:#ffc21a;--gold-d:#e9a900;--ink:#0e1b2c;--body-ink:#33435a;--muted:#6b7a90;
+  --line:#e7edf5;--bg:#f5f8fc;--white:#fff;
+  --head:'Plus Jakarta Sans',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
+  --shadow:0 18px 50px rgba(9,32,63,.10);--shadow-sm:0 8px 24px rgba(9,32,63,.08);
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--body-ink);background:var(--bg);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,.logo{font-family:var(--head);color:var(--ink);letter-spacing:-.02em;line-height:1.12;font-weight:800}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-d)}
+.eyebrow.light{color:var(--gold)}
+.section{padding:92px 0}
+.section h2{font-size:clamp(1.8rem,3.7vw,2.7rem);margin:.35em 0 .5em}
+.lead{font-size:1.1rem;color:var(--muted);max-width:640px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--head);font-weight:700;font-size:1rem;border-radius:100px;padding:15px 30px;border:2px solid transparent;cursor:pointer;transition:.22s ease;white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 10px 24px rgba(255,194,26,.35)}
+.btn-gold:hover{background:var(--gold-d);transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,194,26,.45)}
+.btn-dark{background:var(--navy-2);color:#fff}.btn-dark:hover{background:var(--navy-3);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--navy-2);background:#fff}
+.btn-ghost.light{color:#fff;border-color:rgba(255,255,255,.28)}.btn-ghost.light:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-lg{padding:17px 36px;font-size:1.05rem}
+.mobile-only{display:none}
+
+/* Topbar */
+.topbar{background:var(--navy);color:#bcd2ee;font-size:.85rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 24px;flex-wrap:wrap}
+.topbar b{color:#fff}
+.topbar a{color:#fff;font-weight:700}
+
+/* Header */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:.25s}
+header.nav.scrolled{box-shadow:0 6px 24px rgba(9,32,63,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:18px}
+.logo{display:flex;align-items:center;gap:12px;font-size:1.22rem;font-weight:800;color:var(--navy)}
+.logo .mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--navy-2),var(--blue));display:grid;place-items:center;color:var(--gold);font-size:1.4rem;box-shadow:0 8px 18px rgba(29,111,224,.3)}
+.menu{display:flex;align-items:center;gap:28px}
+.menu a.link{font-weight:600;font-size:.96rem;color:var(--body-ink);position:relative;padding:4px 0}
+.menu a.link::after{content:"";position:absolute;left:0;bottom:-3px;width:0;height:2px;background:var(--gold);transition:.25s}
+.menu a.link:hover{color:var(--navy)}.menu a.link:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.nav-phone{display:flex;align-items:center;gap:8px;font-family:var(--head);font-weight:800;color:var(--navy)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:26px;height:2.5px;background:var(--navy);border-radius:2px;transition:.25s}
+
+/* Hero */
+.hero{position:relative;background:radial-gradient(1100px 520px at 78% -10%,rgba(29,111,224,.35),transparent 60%),radial-gradient(700px 500px at 8% 110%,rgba(255,194,26,.14),transparent 55%),linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 55%,#0d2c54 100%);color:#eaf2ff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(80% 70% at 60% 20%,#000,transparent 75%);opacity:.5}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;padding-top:70px;padding-bottom:80px}
+.hero h1{color:#fff;font-size:clamp(2.15rem,4.9vw,3.6rem);margin:.35em 0 .45em}
+.hero h1 .hl{color:var(--gold)}
+.hero p.sub{font-size:1.16rem;color:#c4d6f0;max-width:540px;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.hero-trust{display:flex;gap:9px 22px;flex-wrap:wrap;color:#a9c2e6;font-size:.92rem;font-weight:600}
+.hero-trust span{display:inline-flex;align-items:center;gap:8px}
+.hero-trust .ck{color:var(--gold)}
+/* hero visual */
+.hero-visual{position:relative}
+.hero-photo{border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12);aspect-ratio:4/3.2;background:#0a2540}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-badge{position:absolute;left:-18px;bottom:26px;background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
+.hero-badge .ic{width:44px;height:44px;border-radius:12px;background:var(--blue-soft);display:grid;place-items:center;font-size:1.3rem}
+.hero-badge b{font-family:var(--head);font-size:1.05rem;color:var(--navy);display:block}
+.hero-badge small{color:var(--muted);font-size:.82rem}
+.hero-rating{position:absolute;right:-10px;top:-16px;background:#fff;border-radius:14px;padding:10px 16px;box-shadow:var(--shadow);text-align:center}
+.hero-rating .stars{color:var(--gold);font-size:.95rem;letter-spacing:1px}
+.hero-rating b{font-family:var(--head);color:var(--navy);font-size:1.15rem}
+.hero-rating small{display:block;color:var(--muted);font-size:.72rem}
+
+/* Stats bar */
+.stats{background:var(--navy-2);color:#fff;position:relative;z-index:2}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:30px 24px}
+.stat{text-align:center;padding:8px}
+.stat .n{font-family:var(--head);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.5rem);color:var(--gold);line-height:1}
+.stat .l{color:#bcd2ee;font-size:.92rem;margin-top:6px;font-weight:600}
+
+/* USP band */
+.usp{background:#fff;border-bottom:1px solid var(--line)}
+.usp .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:34px 24px}
+.usp .u{display:flex;gap:14px;align-items:flex-start}
+.usp .u .ic{flex:none;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--navy-2),var(--blue));color:var(--gold);display:grid;place-items:center;font-size:1.25rem}
+.usp .u b{font-family:var(--head);color:var(--navy);font-size:1.02rem;display:block;margin-bottom:2px}
+.usp .u p{font-size:.92rem;color:var(--muted);line-height:1.5}
+
+/* generic cards grid */
+.grid{display:grid;gap:22px}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.g-2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;box-shadow:var(--shadow-sm);transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d5e2f2}
+.card .ic{width:56px;height:56px;border-radius:15px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:1.55rem;margin-bottom:16px}
+.card h3{font-size:1.2rem;color:var(--navy);margin-bottom:8px}
+.card p{font-size:.96rem;color:var(--muted)}
+.card .price{margin-top:14px;display:inline-block;font-family:var(--head);font-weight:700;font-size:.86rem;color:var(--navy);background:#fff7e0;border:1px solid #ffe6a3;padding:5px 12px;border-radius:100px}
+
+/* Sofort-Service */
+.sofort{background:linear-gradient(160deg,#0b2545,#0d2c54);color:#eaf2ff;position:relative;overflow:hidden}
+.sofort::after{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-160px;background:radial-gradient(circle,rgba(255,194,26,.16),transparent 62%)}
+.sofort .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.sofort h2{color:#fff}
+.sofort .lead{color:#bcd2ee}
+.feat-list{display:grid;gap:16px;margin-top:8px}
+.feat{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
+.feat .ic{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(255,194,26,.15);color:var(--gold);display:grid;place-items:center;font-size:1.3rem}
+.feat b{font-family:var(--head);color:#fff;display:block;font-size:1rem;margin-bottom:2px}
+.feat p{color:#b7cbe8;font-size:.9rem}
+
+/* App phone mockup */
+.app-visual{display:flex;justify-content:center}
+.phone{width:290px;background:#fff;border-radius:36px;padding:14px;box-shadow:0 40px 80px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15)}
+.phone .screen{background:linear-gradient(180deg,#0b2545,#123a6b);border-radius:26px;padding:20px 18px;color:#fff;min-height:470px;position:relative;overflow:hidden}
+.phone .p-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#b7cbe8}
+.phone .p-title{font-family:var(--head);font-weight:800;font-size:1.15rem;margin:16px 0 4px}
+.phone .p-map{margin-top:14px;height:150px;border-radius:16px;background:linear-gradient(135deg,#16406f,#1d6fe0);position:relative;overflow:hidden}
+.phone .p-map::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:26px 26px}
+.phone .pin{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:16px;height:16px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 6px rgba(255,194,26,.3),0 0 0 14px rgba(255,194,26,.14)}
+.phone .p-eta{margin-top:14px;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.phone .p-eta .d{width:40px;height:40px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-family:var(--head);font-weight:800}
+.phone .p-eta b{font-family:var(--head);font-size:.95rem}
+.phone .p-eta small{color:#b7cbe8;font-size:.78rem}
+.phone .p-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.06);border-radius:12px;padding:11px 14px;margin-top:10px;font-size:.85rem}
+.phone .p-row b{font-family:var(--head)}
+.phone .p-row .ok{color:#5fe0a0}
+
+/* Section tinted */
+.tint{background:#fff}
+/* team */
+.team-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:.25s}
+.team-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.team-card .ph{aspect-ratio:4/3;overflow:hidden;background:#dbe6f3}
+.team-card .ph img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.team-card:hover .ph img{transform:scale(1.05)}
+.team-card .b{padding:18px 20px}
+.team-card b{font-family:var(--head);color:var(--navy);font-size:1.05rem}
+.team-card span{color:var(--muted);font-size:.9rem}
+
+/* projects gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery a{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#dbe6f3;box-shadow:var(--shadow-sm)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:.45s}
+.gallery a:hover img{transform:scale(1.07)}
+.gallery a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,26,51,.5),transparent 55%);opacity:0;transition:.3s}
+.gallery a:hover::after{opacity:1}
+
+/* Nähe check */
+.naehe{background:linear-gradient(160deg,#0b2545,#0e3162);color:#eaf2ff}
+.naehe h2{color:#fff}.naehe .lead{color:#bcd2ee}
+.plz-box{display:flex;gap:10px;max-width:440px;margin:24px 0 14px}
+.plz-box input{flex:1;padding:15px 18px;border-radius:100px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:1rem;font-family:var(--body)}
+.plz-box input::placeholder{color:#9fb6d6}
+.plz-box input:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.12)}
+#plz-result{min-height:26px;font-weight:600}
+#plz-result .ok{color:#63e6a4}#plz-result .no{color:#ffd27a}
+.districts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.districts span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);color:#cfe0f7;padding:6px 13px;border-radius:100px;font-size:.85rem}
+.google-card{background:#fff;color:var(--ink);border-radius:20px;padding:26px;box-shadow:var(--shadow);text-align:center}
+.google-card .g{font-family:var(--head);font-weight:800;font-size:1.4rem;color:var(--navy)}
+.google-card .g b{color:#4285F4}.google-card .g i{color:#EA4335;font-style:normal}.google-card .g u{color:#FBBC05;text-decoration:none}.google-card .g s{color:#34A853;text-decoration:none}
+.google-card .stars{color:var(--gold);font-size:1.5rem;letter-spacing:2px;margin:8px 0}
+.google-card .score{font-family:var(--head);font-weight:800;font-size:2.4rem;color:var(--navy);line-height:1}
+
+/* Ablauf timeline */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{position:relative;padding-top:8px}
+.step .n{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--navy-2),var(--blue));color:var(--gold);font-family:var(--head);font-weight:800;font-size:1.3rem;display:grid;place-items:center;margin-bottom:14px}
+.step h4{color:var(--navy);font-size:1.12rem;margin-bottom:6px}
+.step p{font-size:.94rem;color:var(--muted)}
+
+/* Notdienst band */
+.emergency{background:linear-gradient(135deg,#8a1414,#c62828);color:#fff}
+.emergency .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:48px 24px}
+.emergency h2{color:#fff;font-size:clamp(1.5rem,3vw,2.1rem)}
+.emergency p{color:#ffdada;max-width:560px}
+.emergency .call{background:#fff;color:#c62828;font-size:1.3rem;font-weight:800;font-family:var(--head);padding:16px 30px;border-radius:100px;display:inline-flex;gap:10px;align-items:center;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+
+/* testimonials */
+.quote{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm)}
+.quote .stars{color:var(--gold);letter-spacing:2px;margin-bottom:10px}
+.quote p{color:var(--ink);font-size:1.02rem;font-style:italic}
+.quote .who{margin-top:16px;display:flex;align-items:center;gap:12px}
+.quote .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--navy-2),var(--blue));color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:800}
+.quote .who b{font-family:var(--head);color:var(--navy);display:block;font-size:.95rem}
+.quote .who small{color:var(--muted)}
+
+/* Contact */
+.contact{background:linear-gradient(160deg,#f5f8fc,#e9f0fa)}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.contact-info .item{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
+.contact-info .ic{flex:none;width:48px;height:48px;border-radius:13px;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:1.3rem;box-shadow:var(--shadow-sm)}
+.contact-info b{font-family:var(--head);color:var(--navy);display:block}
+.contact-info a,.contact-info span{color:var(--body-ink)}
+.form-card{background:#fff;border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:16px}
+.field label{font-family:var(--head);font-weight:600;font-size:.88rem;color:var(--navy);display:block;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;font-family:var(--body);font-size:.98rem;color:var(--ink);background:#fbfdff;transition:.2s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(29,111,224,.1)}
+.field textarea{min-height:120px;resize:vertical}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--muted);margin-bottom:18px}
+.consent input{margin-top:3px}
+
+/* Footer */
+footer{background:var(--navy);color:#9db4d1;padding:60px 0 26px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-grid .logo{color:#fff;margin-bottom:14px}
+footer h5{font-family:var(--head);color:#fff;font-size:1rem;margin-bottom:14px}
+footer a{color:#9db4d1;display:block;padding:4px 0;transition:.2s}footer a:hover{color:var(--gold)}
+footer .fp{max-width:320px;font-size:.92rem;line-height:1.6}
+.foot-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;font-size:.86rem}
+.foot-bottom a{display:inline}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+html:not(.js) .reveal{opacity:1;transform:none}
+
+/* Floating call btn (mobile) */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--gold);color:var(--navy);width:60px;height:60px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 12px 30px rgba(255,194,26,.5)}
+
+/* Responsive */
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero-visual{max-width:460px;margin:0 auto}
+  .sofort .wrap{grid-template-columns:1fr;gap:34px}
+  .contact-grid{grid-template-columns:1fr;gap:28px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .g-3{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .usp .wrap{grid-template-columns:1fr}
+  .menu,.nav-phone{display:none}
+  .nav-cta>.btn-gold{display:none}
+  .burger{display:flex}
+  .menu.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;padding:18px 24px;gap:12px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .menu.open a.link{padding:8px 0;font-size:1.05rem}
+  .menu.open .mobile-only{display:block}
+  .menu.open .btn-gold.mobile-only{display:inline-flex;width:100%;justify-content:center;margin-top:4px}
+  .menu.open a.link.mobile-only{color:var(--navy);font-weight:700}
+  .fab{display:flex}
+}
+@media(max-width:620px){
+  .section{padding:64px 0}
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:20px}
+  .g-3,.g-2,.gallery,.steps,.foot-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .hero-cta{flex-direction:column}.hero-cta .btn{width:100%}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Electrician","name":"Hauptstadt Elektriker","url":"https://hauptstadt-elektriker.de/","telephone":"+493083799963","description":"Meister- & Ingenieurbetrieb mit über 25 Jahren Erfahrung. Elektroinstallation, Herdanschluss zum Festpreis 189 €, 24/7 Notdienst. In Berlin ab 30 Minuten vor Ort, bundesweit vertreten.","areaServed":[{"@type":"City","name":"Berlin"},{"@type":"Country","name":"Deutschland"}],"priceRange":"€€","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},"makesOffer":{"@type":"Offer","name":"Herdanschluss Berlin","price":"189.00","priceCurrency":"EUR"}}</script><link rel="stylesheet" href="/mobile-fix.css">
+<style>
+/* ===== Kopfleiste ===== */
+.hn{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #e7edf5}
+.hn-in{max-width:1320px;margin:0 auto;padding:0 28px;height:78px;display:flex;align-items:center;gap:30px}
+.hn-logo{display:inline-flex;align-items:center;gap:11px;font-family:var(--head);font-weight:800;font-size:1.12rem;color:var(--navy);letter-spacing:-.02em;flex:0 0 auto}
+.hn-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(150deg,#1d6fe0,#0b2545);color:var(--gold);display:grid;place-items:center;font-size:1.05rem;box-shadow:0 6px 16px rgba(11,37,69,.28)}
+.hn-logo b{font-weight:800;color:var(--blue)}
+.hn-nav{display:flex;align-items:center;gap:24px;flex:0 0 auto}
+.hn-nav a{font-family:var(--head);font-weight:600;font-size:.95rem;color:#33435a;position:relative;padding:6px 0;white-space:nowrap;transition:color .18s}
+.hn-nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.hn-nav a:hover{color:var(--navy)}
+.hn-nav a:hover::after{transform:scaleX(1)}
+.hn-nav a.akt{color:var(--navy)}
+.hn-nav a.akt::after{transform:scaleX(1)}
+.hn-right{display:flex;align-items:center;gap:16px;flex:0 0 auto;margin-left:auto}
+.hn-tel{display:inline-flex;align-items:center;gap:10px;color:var(--navy);font-family:var(--head);font-weight:800;font-size:1rem;white-space:nowrap}
+.hn-tel .ic{width:34px;height:34px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:.95rem;flex:0 0 auto}
+.hn-tel small{display:block;font-family:var(--body);font-weight:500;font-size:.72rem;color:#21a06a;letter-spacing:.01em}
+.hn-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--navy);font-family:var(--head);font-weight:700;font-size:.93rem;padding:12px 22px;border-radius:100px;white-space:nowrap;transition:.2s;box-shadow:0 8px 20px rgba(255,194,26,.32)}
+.hn-btn:hover{background:var(--gold-d);transform:translateY(-1px)}
+.hn-burger{display:none;width:44px;height:44px;border:1px solid #e0e8f3;background:#fff;border-radius:12px;cursor:pointer;padding:0;place-items:center}
+.hn-burger span{display:block;width:18px;height:2px;background:var(--navy);border-radius:2px;margin:3px auto;transition:.2s}
+.hn.offen .hn-burger span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.hn.offen .hn-burger span:nth-child(2){opacity:0}
+.hn.offen .hn-burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.hn-panel{display:none;border-top:1px solid #e7edf5;background:#fff;padding:14px 20px 22px}
+.hn-panel a.pl{display:block;font-family:var(--head);font-weight:600;font-size:1.02rem;color:var(--navy);padding:13px 4px;border-bottom:1px solid #f0f4fa}
+.hn-panel .pbtns{display:grid;gap:10px;margin-top:16px}
+.hn-panel .pbtns a{display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;border-radius:100px;font-family:var(--head);font-weight:700}
+.hn-panel .p-tel{background:var(--navy);color:#fff}
+.hn-panel .p-ang{background:var(--gold);color:var(--navy)}
+.hn.offen .hn-panel{display:block}
+
+.hn-logo>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media (max-width:1400px){ .hn-in{gap:22px} .hn-nav{gap:20px} .hn-nav a{font-size:.92rem} }
+@media (max-width:1260px){ .hn-tel small{display:none} .hn-nav{gap:16px} .hn-btn{padding:11px 18px;font-size:.9rem} }
+@media (max-width:1180px){
+  .hn-nav{display:none}
+  .hn-logo{flex:1 1 auto;min-width:0}
+  .hn-burger{display:grid}
+  .hn-in{gap:14px;height:68px;padding:0 18px}
+  .hn-right{margin-left:auto}
+}
+@media (max-width:600px){
+  .hn-btn{display:none}
+  .hn-tel{font-size:.95rem}
+  .hn-logo{font-size:1rem}
+}
+@media (max-width:420px){
+  .hn-tel span.nr{display:none}
+  .hn-tel{gap:0}
+  .hn-in{padding:0 14px;gap:10px}
+  .hn-mark{width:32px;height:32px}
+}
+
+/* ===== Hero mit Foto ===== */
+.hh{background:linear-gradient(150deg,#0b2545 0%,#0e3162 55%,#123a6b 100%);color:#eaf2ff;position:relative;overflow:hidden;padding:70px 0 84px}
+.hh::before{content:'';position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 15%,rgba(255,194,26,.13),transparent 60%);pointer-events:none}
+.hh .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+.hh h1{color:#fff;font-size:clamp(2.1rem,4.3vw,3.4rem);margin:.28em 0 .4em}
+.hh h1 .hl{color:var(--gold);display:block}
+.hh .sub{font-size:1.12rem;color:#c3d7f2;max-width:540px}
+.hh-cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 26px}
+.hh-trust{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.93rem;color:#cfe0f7}
+.hh-trust span{display:inline-flex;align-items:center;gap:8px}
+.hh-trust .ck{width:20px;height:20px;border-radius:50%;background:rgba(99,230,164,.16);color:#63e6a4;display:grid;place-items:center;font-size:.75rem;flex:0 0 auto}
+.hh-siegel{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;align-items:center}
+.hh-siegel svg{width:62px;height:62px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+
+.hh-visual{position:relative}
+.hh-photo{border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
+.hh-photo img,.hh-photo video{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}
+.hh-chip{position:absolute;right:-14px;top:26px;background:var(--gold);color:var(--navy);font-family:var(--head);font-weight:800;padding:12px 20px;border-radius:100px;box-shadow:0 14px 30px rgba(255,194,26,.4);font-size:.95rem}
+.hh-eta{position:absolute;right:18px;bottom:-22px;background:#fff;color:var(--navy);border-radius:18px;padding:14px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
+.hh-eta b{font-family:var(--head);font-size:1.35rem;line-height:1;display:block}
+.hh-eta small{color:var(--muted);font-size:.8rem}
+.hh-eta .dot{width:11px;height:11px;border-radius:50%;background:#21c07a;box-shadow:0 0 0 5px rgba(33,192,122,.18)}
+
+/* ===== Notfall-Band ===== */
+.nf{position:relative;color:#fff;padding:96px 0;background:#07182e;overflow:hidden}
+.nf-bg{position:absolute;inset:0}
+.nf-bg img,.nf-bg video{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.nf-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,15,30,.95) 0%,rgba(5,15,30,.86) 42%,rgba(5,15,30,.42) 100%)}
+.nf .wrap{position:relative}
+.nf-inner{max-width:640px}
+.nf h2{color:#fff;font-size:clamp(1.9rem,3.9vw,2.9rem);margin:.3em 0 .45em}
+.nf p.lead{color:#d3e2f6}
+.nf-list{display:grid;gap:12px;margin:26px 0 30px}
+.nf-list div{display:flex;gap:12px;align-items:flex-start;font-size:1rem;color:#e6eefb}
+.nf-list .ic{width:26px;height:26px;border-radius:8px;background:rgba(255,194,26,.16);color:var(--gold);display:grid;place-items:center;flex:0 0 auto;font-size:.85rem}
+.nf-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.nf-note{font-size:.9rem;color:#a9c1e0;margin-top:16px}
+.nf-puls{display:inline-flex;align-items:center;gap:9px;background:rgba(255,59,59,.16);border:1px solid rgba(255,110,110,.4);color:#ffb3b3;padding:7px 15px;border-radius:100px;font-family:var(--head);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.nf-puls i{width:8px;height:8px;border-radius:50%;background:#ff5a5a;font-style:normal;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.5)}}
+
+@media (max-width:980px){
+  .hh .wrap{grid-template-columns:1fr;gap:44px}
+    .hh-eta{position:static;margin-top:18px;display:inline-flex}
+  .hh-chip{right:12px}
+  .nf-bg::after{background:linear-gradient(180deg,rgba(5,15,30,.72) 0%,rgba(5,15,30,.94) 55%)}
+  .nf{padding:70px 0}
+}
+@media (max-width:520px){
+  .hh{padding:48px 0 60px}
+  .hh-siegel svg{width:52px;height:52px}
+}
+
+/* ============================================================
+   Mobil-Fix  |  hauptstadt-elektriker.de
+   Stand: 07.09.2026
+   Zweck: beseitigt das seitliche Verrutschen (horizontales
+   Scrollen) auf Handys von 320 bis 430 px Breite.
+   Einbau: diese Datei ins Web-Verzeichnis legen und in JEDER
+   HTML-Datei als LETZTE Zeile vor </head> einbinden:
+     <link rel="stylesheet" href="/mobile-fix.css">
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+  /* 0) Grundschutz gegen seitliches Scrollen */
+  html, body { max-width: 100%; overflow-x: hidden; }
+  img, video, iframe, table, pre { max-width: 100% !important; height: auto; }
+
+  /* 1) Hauptursache: zwei Blöcke stehen per Inline-Style fest
+        auf zwei Spalten und brechen deshalb auf dem Handy nicht um
+        (Abschnitt "Ihre Service-App" und "Elektriker in Ihrer Nähe") */
+  #app   > .wrap,
+  #naehe > .wrap { grid-template-columns: 1fr !important; gap: 28px !important; }
+
+  /* 2) Raster- und Flex-Kinder dürfen schmaler werden als ihr Inhalt */
+  .wrap > *, .grid > *, .contact-grid > * { min-width: 0 !important; }
+  .wrap, .container { max-width: 100% !important; }
+
+  /* 3) Kontaktbereich: Formularkarte und Kontaktliste waren 380 px breit */
+  .contact-grid { grid-template-columns: 1fr !important; }
+  .form-card    { padding: 22px !important; }
+  .consent      { flex-wrap: wrap !important; }
+  .consent, .consent * { min-width: 0 !important; overflow-wrap: anywhere; }
+
+  /* 4) Zeilen umbrechen statt schieben */
+  .menu, .nav-cta, .feat-list { flex-wrap: wrap !important; max-width: 100% !important; }
+  h1, h2, h3, p, a, li, span, b, label { overflow-wrap: break-word; }
+
+  /* 5) Buttons und Formularfelder passen sich der Breite an */
+  .btn { max-width: 100% !important; white-space: normal !important; text-align: center; }
+  form { flex-wrap: wrap !important; }
+  input, select, textarea { max-width: 100% !important; min-width: 0 !important; }
+}
+
+/* 6) Sehr schmale Geräte (iPhone SE u. ä.) */
+@media (max-width: 380px) {
+  .wrap    { padding-left: 16px !important; padding-right: 16px !important; }
+  .nav-cta { gap: 8px !important; }
+}
+
+</style>
+</head>
+<body>
+<script>document.documentElement.className='js';</script>
+
+<!-- Topbar -->
+<div class="topbar"><div class="wrap">
+  <span>⚡ <b>Meister- &amp; Ingenieurbetrieb</b> aus Berlin · kein Vermittlungsunternehmen · bundesweit vertreten</span>
+  <span>24/7 Notdienst: <a href="tel:+493083799963">030 83799963</a></span>
+</div></div>
+
+<!-- Header -->
+<header class="hn" id="hn">
+  <div class="hn-in">
+    <a class="hn-logo" href="/"><span class="hn-mark">⚡</span><span>Hauptstadt&nbsp;<b>Elektriker</b></span></a>
+    <nav class="hn-nav">
+      <a href="#notfall" class="akt">Notdienst</a>
+      <a href="#leistungen">Leistungen</a>
+      <a href="/einsatzgebiet.html">Einsatzgebiet</a>
+      <a href="/ratgeber.html">Ratgeber</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="hn-right">
+      <a class="hn-tel" href="tel:+493083799963"><span class="ic">📞</span><span><span class="nr">030 83799963</span><small>24/7 erreichbar</small></span></a>
+      <a class="hn-btn" href="#kontakt">Angebot anfragen</a>
+      <button class="hn-burger" id="hnBurger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="hn-panel">
+    <a class="pl" href="#notfall">Notdienst</a>
+    <a class="pl" href="#leistungen">Leistungen</a>
+    <a class="pl" href="/einsatzgebiet.html">Einsatzgebiet</a>
+    <a class="pl" href="/ratgeber.html">Ratgeber</a>
+    <a class="pl" href="#kontakt">Kontakt</a>
+    <div class="pbtns">
+      <a class="p-tel" href="tel:+493083799963">📞 030 83799963 anrufen</a>
+      <a class="p-ang" href="#kontakt">Angebot anfragen</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hh">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow light">⚡ Meisterbetrieb aus Berlin · seit über 25 Jahren</span>
+      <h1>Ihr Elektriker in Berlin<span class="hl">ab 30 Minuten vor Ort.</span></h1>
+      <p class="sub">Eigene Monteure, keine Subunternehmer, keine Vermittlung. Wir kommen mit
+      Meisterbrief, Messgerät und Prüfprotokoll – und sagen Ihnen den Preis, bevor wir anfangen.</p>
+
+      <div class="hh-cta">
+        <a class="btn btn-gold btn-lg" href="tel:+493083799963">📞 030 83799963</a>
+        <a class="btn btn-ghost light btn-lg" href="#">Kostenlos anfragen</a>
+      </div>
+
+      <div class="hh-trust">
+        <span><i class="ck">✓</i> Anfahrt 0 € in ganz Berlin</span>
+        <span><i class="ck">✓</i> Festpreis vorab</span>
+        <span><i class="ck">✓</i> 24/7 Notdienst</span>
+      </div>
+
+      <div class="hh-siegel">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="MEISTERBETRIEB ELEKTROTECHNIK">
+  <defs>
+    <linearGradient id="g-handwerk-signet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123a6b"/><stop offset="1" stop-color="#0b2545"/>
+    </linearGradient>
+    <path id="oben-handwerk-signet" d="M 20,64 A 44,44 0 0,1 108,64"/>
+    <path id="unten-handwerk-signet" d="M 18,64 A 46,46 0 0,0 110,64"/>
+  </defs>
+  <path d="M64.00,2.00L67.79,6.12L72.09,2.53L75.32,7.11L80.05,4.11L82.64,9.08L87.73,6.72L89.65,11.98L95.00,10.31L96.22,15.77L101.74,14.81L102.24,20.39L107.84,20.16L107.61,25.76L113.19,26.26L112.23,31.78L117.69,33.00L116.02,38.35L121.28,40.27L118.92,45.36L123.89,47.95L120.89,52.68L125.47,55.91L121.88,60.21L126.00,64.00L121.88,67.79L125.47,72.09L120.89,75.32L123.89,80.05L118.92,82.64L121.28,87.73L116.02,89.65L117.69,95.00L112.23,96.22L113.19,101.74L107.61,102.24L107.84,107.84L102.24,107.61L101.74,113.19L96.22,112.23L95.00,117.69L89.65,116.02L87.73,121.28L82.64,118.92L80.05,123.89L75.32,120.89L72.09,125.47L67.79,121.88L64.00,126.00L60.21,121.88L55.91,125.47L52.68,120.89L47.95,123.89L45.36,118.92L40.27,121.28L38.35,116.02L33.00,117.69L31.78,112.23L26.26,113.19L25.76,107.61L20.16,107.84L20.39,102.24L14.81,101.74L15.77,96.22L10.31,95.00L11.98,89.65L6.72,87.73L9.08,82.64L4.11,80.05L7.11,75.32L2.53,72.09L6.12,67.79L2.00,64.00L6.12,60.21L2.53,55.91L7.11,52.68L4.11,47.95L9.08,45.36L6.72,40.27L11.98,38.35L10.31,33.00L15.77,31.78L14.81,26.26L20.39,25.76L20.16,20.16L25.76,20.39L26.26,14.81L31.78,15.77L33.00,10.31L38.35,11.98L40.27,6.72L45.36,9.08L47.95,4.11L52.68,7.11L55.91,2.53L60.21,6.12Z" fill="#e9a900"/>
+  <circle cx="64" cy="64" r="58" fill="url(#g-handwerk-signet)"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#ffc21a" stroke-width="1.4"/>
+  <circle cx="64" cy="64" r="37.5" fill="none" stroke="#ffc21a" stroke-width="0.9" stroke-opacity=".55"/>
+  <g font-family="Plus Jakarta Sans,Segoe UI,system-ui,sans-serif" font-weight="700" fill="#ffc21a" font-size="8.2" letter-spacing="1.5">
+    <text><textPath href="#oben-handwerk-signet" startOffset="50%" text-anchor="middle">MEISTERBETRIEB</textPath></text>
+    <text><textPath href="#unten-handwerk-signet" startOffset="50%" text-anchor="middle">ELEKTROTECHNIK</textPath></text>
+  </g>
+  <circle cx="20.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <circle cx="107.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <g>
+  <path d="M64 42 85 49v17c0 11.5-8.5 20.5-21 24-12.5-3.5-21-12.5-21-24V49z" fill="none" stroke="#ffc21a" stroke-width="2.4"/>
+  <text x="64" y="73" text-anchor="middle" font-family="Plus Jakarta Sans,Segoe UI,system-ui,sans-serif"
+        font-size="24" font-weight="800" fill="#fff">M</text>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="EINGETRAGENER INSTALLATEUR BERLIN">
+  <defs>
+    <linearGradient id="g-stromnetz-berlin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123a6b"/><stop offset="1" stop-color="#0b2545"/>
+    </linearGradient>
+    <path id="oben-stromnetz-berlin" d="M 20,64 A 44,44 0 0,1 108,64"/>
+    <path id="unten-stromnetz-berlin" d="M 18,64 A 46,46 0 0,0 110,64"/>
+  </defs>
+  <path d="M64.00,2.00L67.79,6.12L72.09,2.53L75.32,7.11L80.05,4.11L82.64,9.08L87.73,6.72L89.65,11.98L95.00,10.31L96.22,15.77L101.74,14.81L102.24,20.39L107.84,20.16L107.61,25.76L113.19,26.26L112.23,31.78L117.69,33.00L116.02,38.35L121.28,40.27L118.92,45.36L123.89,47.95L120.89,52.68L125.47,55.91L121.88,60.21L126.00,64.00L121.88,67.79L125.47,72.09L120.89,75.32L123.89,80.05L118.92,82.64L121.28,87.73L116.02,89.65L117.69,95.00L112.23,96.22L113.19,101.74L107.61,102.24L107.84,107.84L102.24,107.61L101.74,113.19L96.22,112.23L95.00,117.69L89.65,116.02L87.73,121.28L82.64,118.92L80.05,123.89L75.32,120.89L72.09,125.47L67.79,121.88L64.00,126.00L60.21,121.88L55.91,125.47L52.68,120.89L47.95,123.89L45.36,118.92L40.27,121.28L38.35,116.02L33.00,117.69L31.78,112.23L26.26,113.19L25.76,107.61L20.16,107.84L20.39,102.24L14.81,101.74L15.77,96.22L10.31,95.00L11.98,89.65L6.72,87.73L9.08,82.64L4.11,80.05L7.11,75.32L2.53,72.09L6.12,67.79L2.00,64.00L6.12,60.21L2.53,55.91L7.11,52.68L4.11,47.95L9.08,45.36L6.72,40.27L11.98,38.35L10.31,33.00L15.77,31.78L14.81,26.26L20.39,25.76L20.16,20.16L25.76,20.39L26.26,14.81L31.78,15.77L33.00,10.31L38.35,11.98L40.27,6.72L45.36,9.08L47.95,4.11L52.68,7.11L55.91,2.53L60.21,6.12Z" fill="#e9a900"/>
+  <circle cx="64" cy="64" r="58" fill="url(#g-stromnetz-berlin)"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#ffc21a" stroke-width="1.4"/>
+  <circle cx="64" cy="64" r="37.5" fill="none" stroke="#ffc21a" stroke-width="0.9" stroke-opacity=".55"/>
+  <g font-family="Plus Jakarta Sans,Segoe UI,system-ui,sans-serif" font-weight="700" fill="#ffc21a" font-size="8.2" letter-spacing="1.5">
+    <text><textPath href="#oben-stromnetz-berlin" startOffset="50%" text-anchor="middle">EINGETRAGENER</textPath></text>
+    <text><textPath href="#unten-stromnetz-berlin" startOffset="50%" text-anchor="middle">INSTALLATEUR BERLIN</textPath></text>
+  </g>
+  <circle cx="20.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <circle cx="107.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <g>
+  <path d="M70 40 48 68h13l-3 22 22-30H67z" fill="#ffc21a"/>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="ANERKANNTER AUSBILDUNGSBETRIEB">
+  <defs>
+    <linearGradient id="g-wir-bilden-aus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123a6b"/><stop offset="1" stop-color="#0b2545"/>
+    </linearGradient>
+    <path id="oben-wir-bilden-aus" d="M 20,64 A 44,44 0 0,1 108,64"/>
+    <path id="unten-wir-bilden-aus" d="M 18,64 A 46,46 0 0,0 110,64"/>
+  </defs>
+  <path d="M64.00,2.00L67.79,6.12L72.09,2.53L75.32,7.11L80.05,4.11L82.64,9.08L87.73,6.72L89.65,11.98L95.00,10.31L96.22,15.77L101.74,14.81L102.24,20.39L107.84,20.16L107.61,25.76L113.19,26.26L112.23,31.78L117.69,33.00L116.02,38.35L121.28,40.27L118.92,45.36L123.89,47.95L120.89,52.68L125.47,55.91L121.88,60.21L126.00,64.00L121.88,67.79L125.47,72.09L120.89,75.32L123.89,80.05L118.92,82.64L121.28,87.73L116.02,89.65L117.69,95.00L112.23,96.22L113.19,101.74L107.61,102.24L107.84,107.84L102.24,107.61L101.74,113.19L96.22,112.23L95.00,117.69L89.65,116.02L87.73,121.28L82.64,118.92L80.05,123.89L75.32,120.89L72.09,125.47L67.79,121.88L64.00,126.00L60.21,121.88L55.91,125.47L52.68,120.89L47.95,123.89L45.36,118.92L40.27,121.28L38.35,116.02L33.00,117.69L31.78,112.23L26.26,113.19L25.76,107.61L20.16,107.84L20.39,102.24L14.81,101.74L15.77,96.22L10.31,95.00L11.98,89.65L6.72,87.73L9.08,82.64L4.11,80.05L7.11,75.32L2.53,72.09L6.12,67.79L2.00,64.00L6.12,60.21L2.53,55.91L7.11,52.68L4.11,47.95L9.08,45.36L6.72,40.27L11.98,38.35L10.31,33.00L15.77,31.78L14.81,26.26L20.39,25.76L20.16,20.16L25.76,20.39L26.26,14.81L31.78,15.77L33.00,10.31L38.35,11.98L40.27,6.72L45.36,9.08L47.95,4.11L52.68,7.11L55.91,2.53L60.21,6.12Z" fill="#e9a900"/>
+  <circle cx="64" cy="64" r="58" fill="url(#g-wir-bilden-aus)"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#ffc21a" stroke-width="1.4"/>
+  <circle cx="64" cy="64" r="37.5" fill="none" stroke="#ffc21a" stroke-width="0.9" stroke-opacity=".55"/>
+  <g font-family="Plus Jakarta Sans,Segoe UI,system-ui,sans-serif" font-weight="700" fill="#ffc21a" font-size="8.2" letter-spacing="1.5">
+    <text><textPath href="#oben-wir-bilden-aus" startOffset="50%" text-anchor="middle">ANERKANNTER</textPath></text>
+    <text><textPath href="#unten-wir-bilden-aus" startOffset="50%" text-anchor="middle">AUSBILDUNGSBETRIEB</textPath></text>
+  </g>
+  <circle cx="20.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <circle cx="107.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <g>
+  <path d="M64 44 89 55 64 66 39 55z" fill="#ffc21a"/>
+  <path d="M48 59v11c0 5.5 7.5 9 16 9s16-3.5 16-9V59" fill="none" stroke="#fff" stroke-width="2.6"/>
+  <path d="M86 57v12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="86" cy="72" r="2.8" fill="#fff"/>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="HANDWERKSROLLE EINGETRAGEN">
+  <defs>
+    <linearGradient id="g-hwk-berlin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123a6b"/><stop offset="1" stop-color="#0b2545"/>
+    </linearGradient>
+    <path id="oben-hwk-berlin" d="M 20,64 A 44,44 0 0,1 108,64"/>
+    <path id="unten-hwk-berlin" d="M 18,64 A 46,46 0 0,0 110,64"/>
+  </defs>
+  <path d="M64.00,2.00L67.79,6.12L72.09,2.53L75.32,7.11L80.05,4.11L82.64,9.08L87.73,6.72L89.65,11.98L95.00,10.31L96.22,15.77L101.74,14.81L102.24,20.39L107.84,20.16L107.61,25.76L113.19,26.26L112.23,31.78L117.69,33.00L116.02,38.35L121.28,40.27L118.92,45.36L123.89,47.95L120.89,52.68L125.47,55.91L121.88,60.21L126.00,64.00L121.88,67.79L125.47,72.09L120.89,75.32L123.89,80.05L118.92,82.64L121.28,87.73L116.02,89.65L117.69,95.00L112.23,96.22L113.19,101.74L107.61,102.24L107.84,107.84L102.24,107.61L101.74,113.19L96.22,112.23L95.00,117.69L89.65,116.02L87.73,121.28L82.64,118.92L80.05,123.89L75.32,120.89L72.09,125.47L67.79,121.88L64.00,126.00L60.21,121.88L55.91,125.47L52.68,120.89L47.95,123.89L45.36,118.92L40.27,121.28L38.35,116.02L33.00,117.69L31.78,112.23L26.26,113.19L25.76,107.61L20.16,107.84L20.39,102.24L14.81,101.74L15.77,96.22L10.31,95.00L11.98,89.65L6.72,87.73L9.08,82.64L4.11,80.05L7.11,75.32L2.53,72.09L6.12,67.79L2.00,64.00L6.12,60.21L2.53,55.91L7.11,52.68L4.11,47.95L9.08,45.36L6.72,40.27L11.98,38.35L10.31,33.00L15.77,31.78L14.81,26.26L20.39,25.76L20.16,20.16L25.76,20.39L26.26,14.81L31.78,15.77L33.00,10.31L38.35,11.98L40.27,6.72L45.36,9.08L47.95,4.11L52.68,7.11L55.91,2.53L60.21,6.12Z" fill="#e9a900"/>
+  <circle cx="64" cy="64" r="58" fill="url(#g-hwk-berlin)"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#ffc21a" stroke-width="1.4"/>
+  <circle cx="64" cy="64" r="37.5" fill="none" stroke="#ffc21a" stroke-width="0.9" stroke-opacity=".55"/>
+  <g font-family="Plus Jakarta Sans,Segoe UI,system-ui,sans-serif" font-weight="700" fill="#ffc21a" font-size="8.2" letter-spacing="1.5">
+    <text><textPath href="#oben-hwk-berlin" startOffset="50%" text-anchor="middle">HANDWERKSROLLE</textPath></text>
+    <text><textPath href="#unten-hwk-berlin" startOffset="50%" text-anchor="middle">EINGETRAGEN</textPath></text>
+  </g>
+  <circle cx="20.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <circle cx="107.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <g>
+  <path d="M48 80 L70 58" stroke="#ffc21a" stroke-width="5" stroke-linecap="round"/>
+  <rect x="66" y="40" width="21" height="12" rx="3" fill="#ffc21a" transform="rotate(45 76.5 46)"/>
+</g>
+</svg>
+
+      </div>
+    </div>
+
+    <div class="hh-visual">
+      <div class="hh-photo"><video class="mv" muted loop playsinline preload="none" poster="/video/hero-poster.jpg" data-webm="/video/hero-web.webm" data-mp4="/video/hero-web.mp4" aria-label="Monteur von Hauptstadt Elektriker installiert einen Deckenauslass in einem Berliner Altbau"></video></div>
+      <span class="hh-chip">24/7 erreichbar</span>
+      <div class="hh-eta"><span class="dot"></span><span><b>30 Min.</b><small>Ankunft in Berlin</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="nf" id="notfall">
+  <div class="nf-bg"><video class="mv" muted loop playsinline preload="none" poster="/video/notfall-poster.jpg" data-webm="/video/notfall-web.webm" data-mp4="/video/notfall-web.mp4" aria-label="Zwei Monteure arbeiten nachts an einer Verteilung"></video></div>
+  <div class="wrap">
+    <div class="nf-inner">
+      <span class="nf-puls"><i></i> Notdienst aktiv</span>
+      <h2>Kein Strom? Sicherung fliegt raus? Wir sind schon unterwegs.</h2>
+      <p class="lead">Nachts, am Wochenende, an Feiertagen – der Notdienst läuft rund um die Uhr.
+      Sie sprechen sofort mit einem Monteur, nicht mit einer Zentrale.</p>
+
+      <div class="nf-list">
+        <div><i class="ic">⚡</i><span><b>Stromausfall in Wohnung oder Haus</b> – wir finden den Fehler, statt nur die Sicherung wieder reinzudrücken.</span></div>
+        <div><i class="ic">🔥</i><span><b>Es riecht verschmort, FI löst aus</b> – Anlage wird stromlos gesetzt, gemessen und dokumentiert.</span></div>
+        <div><i class="ic">🏢</i><span><b>Hausverwaltung, Gewerbe, Ladenlokal</b> – Störungsdienst mit fester Ansprechperson.</span></div>
+      </div>
+
+      <div class="nf-cta">
+        <a class="btn btn-gold btn-lg" href="tel:+493083799963">📞 Jetzt 030 83799963 anrufen</a>
+        <a class="btn btn-ghost light" href="#">Wie der Notdienst abläuft</a>
+      </div>
+      <p class="nf-note">Anfahrt 0 € · Storno kostenlos, solange der Monteur nicht losgefahren ist · Meisterbetrieb, kein Vermittler</p>
+    </div>
+  </div>
+</section>
+
+<section class="section app" id="app">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center">
+    <div class="app-visual reveal">
+      <div class="phone"><div class="screen">
+        <div class="p-top"><span>Hauptstadt Elektriker</span><span>●●●</span></div>
+        <div class="p-title">Ihr Monteur ist unterwegs</div>
+        <div class="p-map"><div class="pin"></div></div>
+        <div class="p-eta"><div class="d">18′</div><div><b>Ankunft in 18 Minuten</b><small>Monteur: Team Berlin-Mitte</small></div></div>
+        <div class="p-row"><span>Festpreis Auftrag</span><b>gespeichert ✓</b></div>
+        <div class="p-row"><span>Foto-Nachweis</span><b class="ok">verfügbar</b></div>
+        <div class="p-row"><span>Alle Unterlagen</span><b class="ok">abrufbereit</b></div>
+      </div></div>
+    </div>
+    <div>
+      <span class="eyebrow">Ihre Service-App</span>
+      <h2>Volle Transparenz — alles in einer App</h2>
+      <p class="lead">Kostenlos registrieren und jederzeit sehen, was passiert: feste Preise, der Live-Standort Ihres Monteurs, Foto-Nachweise und alle Unterlagen — sicher gespeichert und immer abrufbereit.</p>
+      <div class="grid g-2" style="margin-top:22px">
+        <div><b style="font-family:var(--head);color:var(--navy)">💶 Feste Preise</b><p style="color:var(--muted);font-size:.92rem">Transparent vorab — Sie zahlen nie mehr als vereinbart.</p></div>
+        <div><b style="font-family:var(--head);color:var(--navy)">📍 Wo bleibt mein Monteur?</b><p style="color:var(--muted);font-size:.92rem">Live-Standort und Ankunftszeit in Echtzeit verfolgen.</p></div>
+        <div><b style="font-family:var(--head);color:var(--navy)">📸 Foto-Nachweise</b><p style="color:var(--muted);font-size:.92rem">Dokumentation jeder Arbeit — jederzeit einsehbar.</p></div>
+        <div><b style="font-family:var(--head);color:var(--navy)">🗂️ Immer zugreifbar</b><p style="color:var(--muted);font-size:.92rem">Alle Aufträge sicher gespeichert — Folgeaufträge in Sekunden.</p></div>
+      </div>
+      <a class="btn btn-dark btn-lg" href="https://celebit.de" target="_blank" rel="noopener" style="margin-top:26px">Kostenlos registrieren →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Leistungen -->
+<section class="section tint" id="leistungen">
+  <div class="wrap center">
+    <span class="eyebrow">Alles rund um Ihre Elektrik</span>
+    <h2>Unsere Leistungen</h2>
+    <p class="lead">Von der einzelnen Steckdose bis zur kompletten Sanierung — sauber, normgerecht und mit Festpreis.</p>
+  </div>
+  <div class="wrap grid g-3" style="margin-top:44px">
+    <div class="card reveal"><span class="ic">🔌</span><h3>Elektroinstallation</h3><p>Neubau, Umbau und Erweiterung — normgerecht verkabelt für Zuhause und Gewerbe.</p><span class="price">Preis auf Anfrage</span></div>
+    <div class="card reveal"><span class="ic">🍳</span><h3>Herdanschluss – Festpreis 189&nbsp;€</h3><p style="font-size:.88em;opacity:.75;margin:0 0 6px">189 &euro; inkl. MwSt. &middot; 158,82 &euro; netto</p><p>Fachgerechter Anschluss von Herd und Kochfeld — sicher und geprüft. Festpreis, wenn eine normgerechte Anschlussdose vorhanden ist &ndash; fehlt sie, nennen wir Ihnen den Aufpreis vor Beginn der Arbeit.</p><span class="price">Preis auf Anfrage</span></div>
+    <div class="card reveal"><span class="ic">💡</span><h3>Beleuchtung &amp; LED</h3><p>Lichtplanung, LED-Umrüstung und smarte Beleuchtung für jeden Raum.</p><span class="price">Preis auf Anfrage</span></div>
+    <div class="card reveal"><span class="ic">🚗</span><h3>E-Ladestation / Wallbox</h3><p>Installation Ihrer Ladestation für E-Autos — inkl. Beratung zur Förderung.</p><span class="price">Preis auf Anfrage</span></div>
+    <div class="card reveal"><span class="ic">⚡</span><h3>Zählerkasten &amp; Unterverteiler</h3><p>Modernisierung veralteter Verteilungen nach aktuellem Sicherheitsstandard.</p><span class="price">Preis auf Anfrage</span></div>
+    <div class="card reveal"><span class="ic">🏠</span><h3>Elektro-Sanierung</h3><p>Komplette Sanierung von Wohnungen, Häusern und Büroflächen.</p><span class="price">Preis auf Anfrage</span></div><p style="grid-column:1/-1;color:var(--muted);font-size:.88rem;margin-top:8px">Alle Preise verstehen sich inklusive der gesetzlichen Umsatzsteuer. Ma&szlig;geschneiderte Arbeiten kalkulieren wir vorab und nennen den Preis, bevor wir beginnen.</p>
+  </div>
+</section>
+
+<!-- Warum -->
+<section class="section" id="warum">
+  <div class="wrap center">
+    <span class="eyebrow">Warum Hauptstadt Elektriker</span>
+    <h2>Handwerk, auf das Sie sich verlassen können</h2>
+  </div>
+  <div class="wrap grid g-3" style="margin-top:40px">
+    <div class="card reveal"><span class="ic">💶</span><h3>Faire Festpreise</h3><p>Sie erhalten vorab einen klaren Festpreis — transparent und ohne versteckte Kosten.</p></div>
+    <div class="card reveal"><span class="ic">⏱️</span><h3>Schnell vor Ort</h3><p>In Berlin ist unser Monteur ab 30 Minuten vor Ort — auch im Notfall. Bei Verkehr oder Baustellen kann es länger dauern.</p></div>
+    <div class="card reveal"><span class="ic">🛡️</span><h3>Meisterqualität</h3><p>Eingetragene Meister mit Installationsausweis der Stromnetz Berlin — normgerecht dokumentiert.</p></div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section tint" id="team">
+  <div class="wrap center">
+    <span class="eyebrow">Unser Team</span>
+    <h2>Menschen, die für Sie anpacken</h2>
+    <p class="lead">Ein eingespieltes Team aus 32 Fachkräften — freundlich, zuverlässig und sauber bei der Arbeit.</p>
+  </div>
+  <div class="wrap grid g-3" style="margin-top:40px">
+    <div class="team-card reveal"><div class="ph"><img src="team-1.jpg" alt="Elektriker-Team Berlin"></div><div class="b"><b>Unser Monteur-Team</b><br><span>Eingetragene Meister &amp; Fachkräfte</span></div></div>
+    <div class="team-card reveal"><div class="ph"><img src="team-2.jpg" alt="Elektriker bei der Arbeit"></div><div class="b"><b>Im Einsatz für Sie</b><br><span>Sauber, pünktlich, zuverlässig</span></div></div>
+    <div class="team-card reveal"><div class="ph"><img src="team-3.jpg" alt="Elektriker Team Hauptstadt Elektriker"></div><div class="b"><b>Erfahrung aus 2.300+ Projekten</b><br><span>Handwerk mit Herz</span></div></div>
+  </div>
+</section>
+
+<!-- Projekte -->
+<section class="section" id="projekte">
+  <div class="wrap center">
+    <span class="eyebrow">Referenzen</span>
+    <h2>Echte Projekte aus Berlin</h2>
+    <p class="lead">Ein Einblick in unsere tägliche Arbeit — von der Wallbox bis zum kompletten Zählerschrank.</p>
+  </div>
+  <div class="wrap gallery" style="margin-top:40px">
+    <a href="#" class="reveal"><img src="work-1.jpg" alt="Elektro-Projekt Berlin 1"></a>
+    <a href="#" class="reveal"><img src="work-2.jpg" alt="Elektro-Projekt Berlin 2"></a>
+    <a href="#" class="reveal"><img src="work-3.jpg" alt="Elektro-Projekt Berlin 3"></a>
+    <a href="#" class="reveal"><img src="work-4.jpg" alt="Elektro-Projekt Berlin 4"></a>
+    <a href="#" class="reveal"><img src="work-5.jpg" alt="Elektro-Projekt Berlin 5"></a>
+    <a href="#" class="reveal"><img src="work-6.jpg" alt="Elektro-Projekt Berlin 6"></a>
+  </div>
+</section>
+
+<!-- Nähe check -->
+<section class="section naehe" id="naehe">
+  <div class="wrap" style="display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center">
+    <div>
+      <span class="eyebrow light">📍 Standort-Check</span>
+      <h2>Sind wir in Ihrer Nähe?</h2>
+      <p class="lead">Geben Sie Ihre Postleitzahl ein — in Berlin ist unser Monteur ab 30 Minuten vor Ort – bei Verkehr, Baustellen oder gesperrten Straßen kann es länger dauern. Wir sind sogar ganz in Ihrer Nähe.</p>
+      <div class="plz-box">
+        <input type="text" id="plz" inputmode="numeric" maxlength="5" placeholder="Ihre PLZ, z. B. 10717" onkeydown="if(event.key==='Enter')checkPlz()">
+        <button class="btn btn-gold" onclick="checkPlz()">Prüfen</button>
+      </div>
+      <div id="plz-result"></div>
+      <div class="districts">
+        <span>Mitte</span><span>Charlottenburg</span><span>Wilmersdorf</span><span>Schöneberg</span><span>Kreuzberg</span><span>Prenzlauer Berg</span><span>Friedrichshain</span><span>Steglitz</span><span>Tempelhof</span><span>Neukölln</span><span>Pankow</span><span>Reinickendorf</span><span>Spandau</span><span>Zehlendorf</span><span>Lichtenberg</span><span>Köpenick</span><span>Treptow</span><span>Marzahn</span><span>Hellersdorf</span><span>Wedding</span><span>Moabit</span><span>+ Berliner Umland</span>
+      </div>
+    </div>
+    <div class="google-card reveal">
+      <div class="g"><b>G</b><i>o</i><u>o</u><s>g</s><b>l</b><i>e</i></div>
+      <div class="stars">★★★★★</div>
+      <div class="score">5,0</div><p style="color:var(--muted);margin:6px 0 4px"><strong>111 Bewertungen</strong> in unseren Google-Unternehmensprofilen<br>Wilmersdorf, Kreuzberg und Potsdam &middot; Stand: August 2026</p>
+      <p style="color:var(--muted);margin:6px 0 16px;font-size:.86rem">Wir zeigen ausschlie&szlig;lich Bewertungen, die Kundinnen und Kunden selbst bei Google ver&ouml;ffentlicht haben. Google pr&uuml;ft dabei, dass jede Bewertung von einem Google-Konto stammt; eine dar&uuml;ber hinausgehende Pr&uuml;fung durch uns findet nicht statt. Wir l&ouml;schen keine negativen Bewertungen und bezahlen keine Bewertungen.</p>
+      <a class="btn btn-ghost" href="https://www.google.com/search?q=Hauptstadt+Elektriker+Berlin" target="_blank" rel="noopener">Auf Google ansehen</a>
+    </div>
+  </div>
+</section>
+
+<!-- Ablauf -->
+<section class="section tint" id="ablauf">
+  <div class="wrap center">
+    <span class="eyebrow">So einfach geht's</span>
+    <h2>In vier Schritten zum Ziel</h2>
+  </div>
+  <div class="wrap steps" style="margin-top:44px">
+    <div class="step reveal"><div class="n">1</div><h4>Anfrage</h4><p>Sie rufen an oder füllen das Formular aus – schildern kurz Ihr Anliegen.</p></div>
+    <div class="step reveal"><div class="n">2</div><h4>Angebot</h4><p>Wir schauen uns die Aufgabe an und nennen Ihnen einen fairen Festpreis.</p></div>
+    <div class="step reveal"><div class="n">3</div><h4>Ausführung</h4><p>Zum vereinbarten Termin erledigen wir die Arbeit sauber und pünktlich.</p></div>
+    <div class="step reveal"><div class="n">4</div><h4>Abnahme</h4><p>Prüfung, Dokumentation und Übergabe – alles sicher und normgerecht.</p></div>
+  </div>
+</section>
+
+<!-- Notdienst -->
+<section class="emergency">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow light">24/7 Notdienst</span>
+      <h2>In Notfällen zählt jede Minute</h2>
+      <p>Stromausfall, Kurzschluss oder Sicherung fliegt raus? Wir sind auch an Wochenenden und Feiertagen für Sie da.</p>
+    </div>
+    <a class="call" href="tel:+493083799963">📞 030 83799963</a>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section" id="stimmen">
+  <div class="wrap center">
+    <span class="eyebrow">Kundenstimmen</span>
+    <h2>Das sagen unsere Kunden</h2>
+  </div>
+  <div class="wrap grid g-3" style="margin-top:40px">
+    <div class="quote reveal"><div class="stars">★★★★★</div><p>„Super schnell da, sauber gearbeitet und der Preis war genau wie vorher besprochen. Absolut empfehlenswert!"</p><div class="who"><span class="av">M</span><div><b>M. Schneider</b><small>Berlin-Mitte</small></div></div></div>
+    <div class="quote reveal"><div class="stars">★★★★★</div><p>„Wallbox professionell installiert und alles erklärt. Freundliches Team, faire Beratung zur Förderung."</p><div class="who"><span class="av">A</span><div><b>A. Yılmaz</b><small>Charlottenburg</small></div></div></div>
+    <div class="quote reveal"><div class="stars">★★★★★</div><p>„Am Sonntagabend Sicherung raus – nach 20 Minuten war der Monteur da. Rettung! Vielen Dank."</p><div class="who"><span class="av">K</span><div><b>K. Wagner</b><small>Prenzlauer Berg</small></div></div></div>
+  </div>
+</section>
+
+<!-- Kontakt -->
+<!-- =========================================================
+     SIEGEL-BLOCK  |  Hauptstadt Elektriker / BeDeWo Plus
+     Einbau: diesen kompletten Block an die gewuenschte Stelle
+     der HTML-Datei kopieren (z. B. vor dem Kontaktbereich).
+     Er bringt CSS und Grafiken selbst mit - keine Bilddateien noetig.
+     Alle Klassen beginnen mit he-, damit nichts kollidiert.
+
+     OPTIONAL - offizielle Logos: Sobald du eine Freigabe hast, die
+     Datei unter diesem Namen in /siegel/ legen, dann wird sie statt
+     des eigenen Siegels angezeigt:
+        /siegel/handwerk-signet.svg   /siegel/stromnetz-berlin.svg
+        /siegel/wir-bilden-aus.svg    /siegel/hwk-berlin.svg
+     Fehlt die Datei, bleibt das eigene Siegel stehen - nie ein
+     kaputtes Bild. PNG geht auch, dann Endung im src aendern.
+     ========================================================= -->
+<style>
+.he-siegel,.he-siegel *{box-sizing:border-box}
+.he-siegel{padding:72px 0;background:#f5f8fc;max-width:100%;overflow-x:hidden}
+.he-siegel .he-wrap{max-width:1200px;margin:0 auto;padding:0 24px;width:100%}
+.he-siegel .he-head{text-align:center;margin-bottom:34px}
+.he-siegel .he-eyebrow{display:inline-block;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:#e9a900}
+.he-siegel h2{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;color:#0e1b2c;font-size:clamp(1.6rem,3.4vw,2.4rem);margin:.3em 0 .35em}
+.he-siegel .he-lead{color:#6b7a90;max-width:640px;margin:0 auto}
+.he-siegel-grid{display:grid;gap:22px;grid-template-columns:repeat(4,1fr)}
+.he-siegel-card{background:#fff;border:1px solid #e7edf5;border-radius:20px;padding:30px 24px;box-shadow:0 8px 24px rgba(9,32,63,.08);text-align:center;transition:.25s}
+.he-siegel-card:hover{transform:translateY(-5px);box-shadow:0 18px 50px rgba(9,32,63,.10);border-color:#d5e2f2}
+.he-siegel-ic{width:96px;height:96px;margin:0 auto 16px}
+.he-siegel-ic svg{width:100%;height:100%;display:block}
+.he-siegel-ic img.he-echt{width:100%;height:100%;object-fit:contain;display:block}
+.he-siegel-ic img.he-echt + .he-ersatz{display:none}
+.he-siegel-ic .he-ersatz{display:block;width:100%;height:100%}
+.he-siegel-card h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;color:#0b2545;font-size:1.05rem;margin:0 0 8px}
+.he-siegel-card p{font-size:.93rem;color:#6b7a90;margin:0;line-height:1.6}
+.he-siegel .he-note{text-align:center;font-size:.85rem;color:#6b7a90;margin-top:26px}
+@media (max-width:1100px){.he-siegel-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.he-siegel-grid{grid-template-columns:1fr}.he-siegel{padding:56px 0}}
+</style>
+
+<section class="he-siegel">
+  <div class="he-wrap">
+    <div class="he-head">
+      <span class="he-eyebrow">Nachweise</span>
+      <h2>Gepr&uuml;ft, eingetragen, im Netz zugelassen</h2>
+      <p class="he-lead">Vier Nachweise, die ein Vermittlungsportal nicht vorlegen kann.</p>
+    </div>
+    <div class="he-siegel-grid">
+      <div class="he-siegel-card">
+        <div class="he-siegel-ic">
+          <img class="he-echt" src="/siegel/handwerk-signet.svg" alt="Meisterbetrieb Elektrotechnik" loading="lazy" onerror="this.remove()">
+          <span class="he-ersatz"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="MEISTERBETRIEB ELEKTROTECHNIK">
+  <defs>
+    <linearGradient id="g-handwerk-signet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123a6b"/><stop offset="1" stop-color="#0b2545"/>
+    </linearGradient>
+    <path id="oben-handwerk-signet" d="M 20,64 A 44,44 0 0,1 108,64"/>
+    <path id="unten-handwerk-signet" d="M 18,64 A 46,46 0 0,0 110,64"/>
+  </defs>
+  <path d="M64.00,2.00L67.79,6.12L72.09,2.53L75.32,7.11L80.05,4.11L82.64,9.08L87.73,6.72L89.65,11.98L95.00,10.31L96.22,15.77L101.74,14.81L102.24,20.39L107.84,20.16L107.61,25.76L113.19,26.26L112.23,31.78L117.69,33.00L116.02,38.35L121.28,40.27L118.92,45.36L123.89,47.95L120.89,52.68L125.47,55.91L121.88,60.21L126.00,64.00L121.88,67.79L125.47,72.09L120.89,75.32L123.89,80.05L118.92,82.64L121.28,87.73L116.02,89.65L117.69,95.00L112.23,96.22L113.19,101.74L107.61,102.24L107.84,107.84L102.24,107.61L101.74,113.19L96.22,112.23L95.00,117.69L89.65,116.02L87.73,121.28L82.64,118.92L80.05,123.89L75.32,120.89L72.09,125.47L67.79,121.88L64.00,126.00L60.21,121.88L55.91,125.47L52.68,120.89L47.95,123.89L45.36,118.92L40.27,121.28L38.35,116.02L33.00,117.69L31.78,112.23L26.26,113.19L25.76,107.61L20.16,107.84L20.39,102.24L14.81,101.74L15.77,96.22L10.31,95.00L11.98,89.65L6.72,87.73L9.08,82.64L4.11,80.05L7.11,75.32L2.53,72.09L6.12,67.79L2.00,64.00L6.12,60.21L2.53,55.91L7.11,52.68L4.11,47.95L9.08,45.36L6.72,40.27L11.98,38.35L10.31,33.00L15.77,31.78L14.81,26.26L20.39,25.76L20.16,20.16L25.76,20.39L26.26,14.81L31.78,15.77L33.00,10.31L38.35,11.98L40.27,6.72L45.36,9.08L47.95,4.11L52.68,7.11L55.91,2.53L60.21,6.12Z" fill="#e9a900"/>
+  <circle cx="64" cy="64" r="58" fill="url(#g-handwerk-signet)"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#ffc21a" stroke-width="1.4"/>
+  <circle cx="64" cy="64" r="37.5" fill="none" stroke="#ffc21a" stroke-width="0.9" stroke-opacity=".55"/>
+  <g font-family="Plus Jakarta Sans,Segoe UI,system-ui,sans-serif" font-weight="700" fill="#ffc21a" font-size="8.2" letter-spacing="1.5">
+    <text><textPath href="#oben-handwerk-signet" startOffset="50%" text-anchor="middle">MEISTERBETRIEB</textPath></text>
+    <text><textPath href="#unten-handwerk-signet" startOffset="50%" text-anchor="middle">ELEKTROTECHNIK</textPath></text>
+  </g>
+  <circle cx="20.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <circle cx="107.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <g>
+  <path d="M64 42 85 49v17c0 11.5-8.5 20.5-21 24-12.5-3.5-21-12.5-21-24V49z" fill="none" stroke="#ffc21a" stroke-width="2.4"/>
+  <text x="64" y="73" text-anchor="middle" font-family="Plus Jakarta Sans,Segoe UI,system-ui,sans-serif"
+        font-size="24" font-weight="800" fill="#fff">M</text>
+</g>
+</svg>
+</span>
+        </div>
+        <h3>Zertifizierter Meisterbetrieb</h3>
+        <p>Elektrotechnikermeister im Betrieb – jede Anlage wird nach Meisterstandard ausgeführt und abgenommen.</p>
+      </div>
+      <div class="he-siegel-card">
+        <div class="he-siegel-ic">
+          <img class="he-echt" src="/siegel/stromnetz-berlin.svg" alt="Eingetragener Installateur Berlin" loading="lazy" onerror="this.remove()">
+          <span class="he-ersatz"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="EINGETRAGENER INSTALLATEUR BERLIN">
+  <defs>
+    <linearGradient id="g-stromnetz-berlin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123a6b"/><stop offset="1" stop-color="#0b2545"/>
+    </linearGradient>
+    <path id="oben-stromnetz-berlin" d="M 20,64 A 44,44 0 0,1 108,64"/>
+    <path id="unten-stromnetz-berlin" d="M 18,64 A 46,46 0 0,0 110,64"/>
+  </defs>
+  <path d="M64.00,2.00L67.79,6.12L72.09,2.53L75.32,7.11L80.05,4.11L82.64,9.08L87.73,6.72L89.65,11.98L95.00,10.31L96.22,15.77L101.74,14.81L102.24,20.39L107.84,20.16L107.61,25.76L113.19,26.26L112.23,31.78L117.69,33.00L116.02,38.35L121.28,40.27L118.92,45.36L123.89,47.95L120.89,52.68L125.47,55.91L121.88,60.21L126.00,64.00L121.88,67.79L125.47,72.09L120.89,75.32L123.89,80.05L118.92,82.64L121.28,87.73L116.02,89.65L117.69,95.00L112.23,96.22L113.19,101.74L107.61,102.24L107.84,107.84L102.24,107.61L101.74,113.19L96.22,112.23L95.00,117.69L89.65,116.02L87.73,121.28L82.64,118.92L80.05,123.89L75.32,120.89L72.09,125.47L67.79,121.88L64.00,126.00L60.21,121.88L55.91,125.47L52.68,120.89L47.95,123.89L45.36,118.92L40.27,121.28L38.35,116.02L33.00,117.69L31.78,112.23L26.26,113.19L25.76,107.61L20.16,107.84L20.39,102.24L14.81,101.74L15.77,96.22L10.31,95.00L11.98,89.65L6.72,87.73L9.08,82.64L4.11,80.05L7.11,75.32L2.53,72.09L6.12,67.79L2.00,64.00L6.12,60.21L2.53,55.91L7.11,52.68L4.11,47.95L9.08,45.36L6.72,40.27L11.98,38.35L10.31,33.00L15.77,31.78L14.81,26.26L20.39,25.76L20.16,20.16L25.76,20.39L26.26,14.81L31.78,15.77L33.00,10.31L38.35,11.98L40.27,6.72L45.36,9.08L47.95,4.11L52.68,7.11L55.91,2.53L60.21,6.12Z" fill="#e9a900"/>
+  <circle cx="64" cy="64" r="58" fill="url(#g-stromnetz-berlin)"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#ffc21a" stroke-width="1.4"/>
+  <circle cx="64" cy="64" r="37.5" fill="none" stroke="#ffc21a" stroke-width="0.9" stroke-opacity=".55"/>
+  <g font-family="Plus Jakarta Sans,Segoe UI,system-ui,sans-serif" font-weight="700" fill="#ffc21a" font-size="8.2" letter-spacing="1.5">
+    <text><textPath href="#oben-stromnetz-berlin" startOffset="50%" text-anchor="middle">EINGETRAGENER</textPath></text>
+    <text><textPath href="#unten-stromnetz-berlin" startOffset="50%" text-anchor="middle">INSTALLATEUR BERLIN</textPath></text>
+  </g>
+  <circle cx="20.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <circle cx="107.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <g>
+  <path d="M70 40 48 68h13l-3 22 22-30H67z" fill="#ffc21a"/>
+</g>
+</svg>
+</span>
+        </div>
+        <h3>Im Installateurverzeichnis eingetragen</h3>
+        <p>Eingetragen im Installateurverzeichnis von Stromnetz Berlin – nur eingetragene Betriebe dürfen am Netz arbeiten.</p>
+      </div>
+      <div class="he-siegel-card">
+        <div class="he-siegel-ic">
+          <img class="he-echt" src="/siegel/wir-bilden-aus.svg" alt="Anerkannter Ausbildungsbetrieb" loading="lazy" onerror="this.remove()">
+          <span class="he-ersatz"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="ANERKANNTER AUSBILDUNGSBETRIEB">
+  <defs>
+    <linearGradient id="g-wir-bilden-aus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123a6b"/><stop offset="1" stop-color="#0b2545"/>
+    </linearGradient>
+    <path id="oben-wir-bilden-aus" d="M 20,64 A 44,44 0 0,1 108,64"/>
+    <path id="unten-wir-bilden-aus" d="M 18,64 A 46,46 0 0,0 110,64"/>
+  </defs>
+  <path d="M64.00,2.00L67.79,6.12L72.09,2.53L75.32,7.11L80.05,4.11L82.64,9.08L87.73,6.72L89.65,11.98L95.00,10.31L96.22,15.77L101.74,14.81L102.24,20.39L107.84,20.16L107.61,25.76L113.19,26.26L112.23,31.78L117.69,33.00L116.02,38.35L121.28,40.27L118.92,45.36L123.89,47.95L120.89,52.68L125.47,55.91L121.88,60.21L126.00,64.00L121.88,67.79L125.47,72.09L120.89,75.32L123.89,80.05L118.92,82.64L121.28,87.73L116.02,89.65L117.69,95.00L112.23,96.22L113.19,101.74L107.61,102.24L107.84,107.84L102.24,107.61L101.74,113.19L96.22,112.23L95.00,117.69L89.65,116.02L87.73,121.28L82.64,118.92L80.05,123.89L75.32,120.89L72.09,125.47L67.79,121.88L64.00,126.00L60.21,121.88L55.91,125.47L52.68,120.89L47.95,123.89L45.36,118.92L40.27,121.28L38.35,116.02L33.00,117.69L31.78,112.23L26.26,113.19L25.76,107.61L20.16,107.84L20.39,102.24L14.81,101.74L15.77,96.22L10.31,95.00L11.98,89.65L6.72,87.73L9.08,82.64L4.11,80.05L7.11,75.32L2.53,72.09L6.12,67.79L2.00,64.00L6.12,60.21L2.53,55.91L7.11,52.68L4.11,47.95L9.08,45.36L6.72,40.27L11.98,38.35L10.31,33.00L15.77,31.78L14.81,26.26L20.39,25.76L20.16,20.16L25.76,20.39L26.26,14.81L31.78,15.77L33.00,10.31L38.35,11.98L40.27,6.72L45.36,9.08L47.95,4.11L52.68,7.11L55.91,2.53L60.21,6.12Z" fill="#e9a900"/>
+  <circle cx="64" cy="64" r="58" fill="url(#g-wir-bilden-aus)"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#ffc21a" stroke-width="1.4"/>
+  <circle cx="64" cy="64" r="37.5" fill="none" stroke="#ffc21a" stroke-width="0.9" stroke-opacity=".55"/>
+  <g font-family="Plus Jakarta Sans,Segoe UI,system-ui,sans-serif" font-weight="700" fill="#ffc21a" font-size="8.2" letter-spacing="1.5">
+    <text><textPath href="#oben-wir-bilden-aus" startOffset="50%" text-anchor="middle">ANERKANNTER</textPath></text>
+    <text><textPath href="#unten-wir-bilden-aus" startOffset="50%" text-anchor="middle">AUSBILDUNGSBETRIEB</textPath></text>
+  </g>
+  <circle cx="20.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <circle cx="107.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <g>
+  <path d="M64 44 89 55 64 66 39 55z" fill="#ffc21a"/>
+  <path d="M48 59v11c0 5.5 7.5 9 16 9s16-3.5 16-9V59" fill="none" stroke="#fff" stroke-width="2.6"/>
+  <path d="M86 57v12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="86" cy="72" r="2.8" fill="#fff"/>
+</g>
+</svg>
+</span>
+        </div>
+        <h3>Anerkannter Ausbildungsbetrieb</h3>
+        <p>Wir bilden eigene Elektroniker aus – Nachwuchs aus dem eigenen Haus statt Subunternehmer.</p>
+      </div>
+      <div class="he-siegel-card">
+        <div class="he-siegel-ic">
+          <img class="he-echt" src="/siegel/hwk-berlin.svg" alt="In der Handwerksrolle eingetragen" loading="lazy" onerror="this.remove()">
+          <span class="he-ersatz"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="HANDWERKSROLLE EINGETRAGEN">
+  <defs>
+    <linearGradient id="g-hwk-berlin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123a6b"/><stop offset="1" stop-color="#0b2545"/>
+    </linearGradient>
+    <path id="oben-hwk-berlin" d="M 20,64 A 44,44 0 0,1 108,64"/>
+    <path id="unten-hwk-berlin" d="M 18,64 A 46,46 0 0,0 110,64"/>
+  </defs>
+  <path d="M64.00,2.00L67.79,6.12L72.09,2.53L75.32,7.11L80.05,4.11L82.64,9.08L87.73,6.72L89.65,11.98L95.00,10.31L96.22,15.77L101.74,14.81L102.24,20.39L107.84,20.16L107.61,25.76L113.19,26.26L112.23,31.78L117.69,33.00L116.02,38.35L121.28,40.27L118.92,45.36L123.89,47.95L120.89,52.68L125.47,55.91L121.88,60.21L126.00,64.00L121.88,67.79L125.47,72.09L120.89,75.32L123.89,80.05L118.92,82.64L121.28,87.73L116.02,89.65L117.69,95.00L112.23,96.22L113.19,101.74L107.61,102.24L107.84,107.84L102.24,107.61L101.74,113.19L96.22,112.23L95.00,117.69L89.65,116.02L87.73,121.28L82.64,118.92L80.05,123.89L75.32,120.89L72.09,125.47L67.79,121.88L64.00,126.00L60.21,121.88L55.91,125.47L52.68,120.89L47.95,123.89L45.36,118.92L40.27,121.28L38.35,116.02L33.00,117.69L31.78,112.23L26.26,113.19L25.76,107.61L20.16,107.84L20.39,102.24L14.81,101.74L15.77,96.22L10.31,95.00L11.98,89.65L6.72,87.73L9.08,82.64L4.11,80.05L7.11,75.32L2.53,72.09L6.12,67.79L2.00,64.00L6.12,60.21L2.53,55.91L7.11,52.68L4.11,47.95L9.08,45.36L6.72,40.27L11.98,38.35L10.31,33.00L15.77,31.78L14.81,26.26L20.39,25.76L20.16,20.16L25.76,20.39L26.26,14.81L31.78,15.77L33.00,10.31L38.35,11.98L40.27,6.72L45.36,9.08L47.95,4.11L52.68,7.11L55.91,2.53L60.21,6.12Z" fill="#e9a900"/>
+  <circle cx="64" cy="64" r="58" fill="url(#g-hwk-berlin)"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#ffc21a" stroke-width="1.4"/>
+  <circle cx="64" cy="64" r="37.5" fill="none" stroke="#ffc21a" stroke-width="0.9" stroke-opacity=".55"/>
+  <g font-family="Plus Jakarta Sans,Segoe UI,system-ui,sans-serif" font-weight="700" fill="#ffc21a" font-size="8.2" letter-spacing="1.5">
+    <text><textPath href="#oben-hwk-berlin" startOffset="50%" text-anchor="middle">HANDWERKSROLLE</textPath></text>
+    <text><textPath href="#unten-hwk-berlin" startOffset="50%" text-anchor="middle">EINGETRAGEN</textPath></text>
+  </g>
+  <circle cx="20.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <circle cx="107.5" cy="64" r="1.7" fill="#ffc21a"/>
+  <g>
+  <path d="M48 80 L70 58" stroke="#ffc21a" stroke-width="5" stroke-linecap="round"/>
+  <rect x="66" y="40" width="21" height="12" rx="3" fill="#ffc21a" transform="rotate(45 76.5 46)"/>
+</g>
+</svg>
+</span>
+        </div>
+        <h3>Eingetragen bei der Handwerkskammer</h3>
+        <p>Eingetragen in der Handwerksrolle der Handwerkskammer Berlin – geprüfter Handwerksbetrieb, kein Vermittler.</p>
+      </div>
+    </div>
+    <p class="he-note">BeDeWo Plus UG (haftungsbeschr&auml;nkt) &middot; Handwerkskammer Berlin &middot; Amtsgericht Charlottenburg HRB 267639 B</p>
+  </div>
+</section>
+
+
+<section class="section contact" id="kontakt">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:44px">
+      <span class="eyebrow">Kontakt</span>
+      <h2>Jetzt unverbindlich anfragen</h2>
+      <p class="lead">Schildern Sie kurz Ihr Anliegen — wir melden uns in der Regel innerhalb von 2 Stunden mit einem fairen Festpreis.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="item"><span class="ic">📞</span><div><b>Telefon (24/7)</b><a href="tel:+493083799963">030 83799963</a></div></div>
+        <div class="item"><span class="ic">✉️</span><div><b>E-Mail</b><a href="mailto:info@bdw-plus.de">info@bdw-plus.de</a></div></div>
+        <div class="item"><span class="ic">📍</span><div><b>Einsatzgebiet</b><span>Ganz Berlin &amp; Umland — ab 30 Min. vor Ort</span></div></div>
+        <div class="item"><span class="ic">🛡️</span><div><b>Ihr Vorteil</b><span>Meister- &amp; Ingenieurbetrieb · kein Vermittler · Festpreis-Garantie</span></div></div>
+      </div>
+      <form class="form-card" action="kontakt.php" method="post">
+        <div class="form-row">
+          <div class="field"><label>Name *</label><input type="text" name="username" required placeholder="Ihr Name"></div>
+          <div class="field"><label>Telefon</label><input type="tel" name="phone" placeholder="Für Rückruf"></div>
+        </div>
+        <div class="field"><label>E-Mail</label><input type="email" name="email" placeholder="ihre@email.de"></div>
+        <div class="field"><label>Ihr Anliegen *</label><textarea name="message" required placeholder="Beschreiben Sie kurz, worum es geht…"></textarea></div>
+        <label class="consent"><input type="checkbox" required> Ich habe die <a href="datenschutz.html" target="_blank" style="color:var(--blue)">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Daten einverstanden.</label>
+        <button type="submit" class="btn btn-gold btn-lg" style="width:100%">Anfrage absenden →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<section style="padding:44px 20px;text-align:center;background:#f7f7f8"><h2 style="margin-bottom:6px">Elektro-Notfall? Ein Anruf genügt.</h2><p style="color:#555;margin-bottom:18px">24/7 Notdienst in ganz Berlin – ab 30 Minuten vor Ort.</p><video controls preload="metadata" playsinline style="width:100%;max-width:340px;border-radius:12px;background:#000" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3II3RdI5ZSCDxpVX8duKBt7O8ln/fec58d05-3a1b-4f49-8517-0f514a48fb8d.mp4"></video></section>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/"><span class="mark">⚡</span> Hauptstadt&nbsp;Elektriker</a>
+        <p class="fp">Ihr eingetragener Meister- &amp; Ingenieurbetrieb für Elektroinstallation, Wallbox, Beleuchtung und 24/7 Notdienst in Berlin. Kein Vermittlungsunternehmen.</p>
+      </div>
+      <div>
+        <h5>Leistungen</h5>
+        <a href="#leistungen">Elektroinstallation</a>
+        <a href="#leistungen">E-Ladestation / Wallbox</a>
+        <a href="#leistungen">Beleuchtung &amp; LED</a>
+        <a href="#leistungen">Zählerkasten</a>
+        <a href="#leistungen">Elektro-Sanierung</a>
+      </div>
+      <div>
+        <h5>Kontakt</h5>
+        <a href="tel:+493083799963">📞 030 83799963</a>
+        <a href="mailto:info@bdw-plus.de">✉️ info@bdw-plus.de</a>
+        <a href="/einsatzgebiet.html">Einsatzgebiet</a>
+        <a href="#kontakt">Angebot anfragen</a>
+        <a href="https://celebit.de" target="_blank" rel="noopener">Service-App (celebit.de)</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Hauptstadt Elektriker · BeDeWo Plus UG (haftungsbeschränkt) · Landhausstraße 31, 10717 Berlin</span>
+      <span><a href="impressum.html">Impressum</a> &nbsp;·&nbsp; <a href="datenschutz.html">Datenschutz</a> &middot; <a href="widerruf.html">Widerrufsbelehrung</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+493083799963" aria-label="Anrufen">📞</a>
+
+<script>
+// Sticky header shadow
+const nav=document.getElementById('hn');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10));
+// Mobile menu
+/* alte Kopfleiste entfernt - Menue laeuft jetzt ueber #hnBurger */
+document.querySelectorAll('.hn-panel a').forEach(a=>a.addEventListener('click',()=>document.getElementById('hn').classList.remove('offen')));
+
+// Count-up
+function animateCount(el){
+  const target=+el.dataset.count, suf=el.dataset.suffix||'';
+  const dur=1500, t0=performance.now();
+  function tick(now){
+    const p=Math.min((now-t0)/dur,1);
+    const val=Math.floor((1-Math.pow(1-p,3))*target);
+    el.textContent=val.toLocaleString('de-DE')+suf;
+    if(p<1)requestAnimationFrame(tick);else el.textContent=target.toLocaleString('de-DE')+suf;
+  }
+  requestAnimationFrame(tick);
+}
+// Reveal + count observer
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll?.('[data-count]').forEach(c=>{if(!c.dataset.done){c.dataset.done=1;animateCount(c);}});
+      if(e.target.dataset&&e.target.dataset.count&&!e.target.dataset.done){e.target.dataset.done=1;animateCount(e.target);}
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
+// Safety net: reveal everything after 3s
+setTimeout(()=>{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));document.querySelectorAll('[data-count]').forEach(c=>{if(!c.dataset.done){c.dataset.done=1;animateCount(c);}});},3000);
+
+// PLZ check
+function checkPlz(){
+  const el=document.getElementById('plz');
+  const r=document.getElementById('plz-result');
+  const v=(el.value||'').trim();
+  if(!/^\d{5}$/.test(v)){r.innerHTML='<span class="no">Bitte geben Sie eine gültige 5-stellige PLZ ein.</span>';return;}
+  const n=+v;
+  // Berlin: 10115–14199
+  if(n>=10115&&n<=14199){
+    r.innerHTML='<span class="ok">✔ Perfekt — wir sind ganz in Ihrer Nähe! Anfahrt 30 Minuten. Rufen Sie an: <a href="tel:+493083799963" style="color:#63e6a4;text-decoration:underline">030 83799963</a></span>';
+  } else if((n>=14200&&n<=16999)||(n>=12000&&n<=13999)){
+    r.innerHTML='<span class="ok">✔ Wir kommen auch ins Berliner Umland zu Ihnen. Rufen Sie uns kurz an: <a href="tel:+493083799963" style="color:#63e6a4;text-decoration:underline">030 83799963</a></span>';
+  } else {
+    r.innerHTML='<span class="no">Ihre PLZ liegt etwas außerhalb — rufen Sie uns an, wir finden eine Lösung: <a href="tel:+493083799963" style="color:#ffd27a;text-decoration:underline">030 83799963</a></span>';
+  }
+}
+</script>
+<script>
+
+/* Bewegte Bilder: laden erst kurz vor dem Sichtbarwerden.
+   Bei Datensparmodus, langsamer Verbindung oder wenn der Nutzer
+   weniger Animation wuenscht, bleibt einfach das Standbild stehen. */
+(function(){
+  var v = [].slice.call(document.querySelectorAll('video.mv'));
+  if(!v.length) return;
+  var sparen = false;
+  try{
+    var c = navigator.connection;
+    sparen = (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) ||
+             (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }catch(e){}
+  if(sparen) return;
+  if(!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(eintraege){
+    eintraege.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target; io.unobserve(el);
+      ['webm','mp4'].forEach(function(art){
+        var q = el.dataset[art]; if(!q) return;
+        var s = document.createElement('source');
+        s.src = q; s.type = 'video/' + art; el.appendChild(s);
+      });
+      el.load();
+      var pr = el.play(); if(pr && pr.catch) pr.catch(function(){});
+    });
+  }, {rootMargin: '300px'});
+  v.forEach(function(el){ io.observe(el); });
+})();
+
+var hn=document.getElementById('hn'),bg=document.getElementById('hnBurger');
+if(bg)bg.addEventListener('click',function(){
+  var auf=hn.classList.toggle('offen');
+  bg.setAttribute('aria-expanded',auf?'true':'false');
+});
+</script>
+</body>
+</html>
