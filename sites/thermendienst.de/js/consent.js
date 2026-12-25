@@ -2,7 +2,9 @@
    Conversions: Anruf-Klick, WhatsApp-Klick, gesendete Anfrage/Termin (Event "td:anfrage" aus site.js). */
 (function(){
   var ID='AW-11549929255', K='td_consent', v=null;
-  var L={anruf:ID+'/Q1VQCO6Z2uocEKfet4Mr', whatsapp:ID+'/dr8dCPGZ2uocEKfet4Mr', anfrage:ID+'/VsnOCPSZ2uocEKfet4Mr'};
+  /* 25.12.2026: Label der aktiven Aktion "Website – Anruf & WhatsApp" (wie Sani/Herdprofi). Die alten SANI-Labels gibt es im Konto nicht als aktive Aktion. */
+  var CONV=ID+'/Ac3vCKnVp9kcEKfet4Mr', cv=false;
+  function conv(){if(cv)return; cv=true; gtag('event','conversion',{send_to:CONV,value:1.0,currency:'EUR'});}
   try{v=localStorage.getItem(K)}catch(e){}
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments)} window.gtag=gtag;
@@ -14,11 +16,10 @@
     document.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('a[href]'); if(!a)return;
       var h=a.getAttribute('href')||'';
-      if(h.indexOf('tel:')===0)gtag('event','conversion',{send_to:L.anruf});
-      else if(h.indexOf('wa.me/')>-1||h.indexOf('whatsapp')>-1)gtag('event','conversion',{send_to:L.whatsapp});
+      if(h.indexOf('tel:')===0||h.indexOf('wa.me/')>-1||h.indexOf('whatsapp')>-1)conv();
     },true);
-    window.addEventListener('td:anfrage',function(){gtag('event','conversion',{send_to:L.anfrage})});
-    if(/^\/danke/.test(location.pathname))gtag('event','conversion',{send_to:L.anfrage});
+    window.addEventListener('td:anfrage',conv);
+    if(/^\/danke/.test(location.pathname))conv();
   }
   function banner(){
     var d=document.createElement('div'); d.id='cb';
